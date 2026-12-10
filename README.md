@@ -1,13 +1,6 @@
 <!-- HEADER -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:111827,100:1E293B&height=200&section=header&text=Hizbullah%20Hasan%20Ibrahim&fontSize=42&fontColor=FFFFFF&fontAlignY=38&desc=HZB%20%E2%80%A2%20Frontend%20Developer%20%26%20UI%2FUX%20Designer&descAlignY=58&descSize=16&descColor=38BDF8&animation=fadeIn" alt="Hizbullah Hasan Ibrahim banner" width="100%" />
-</p>
-
-<!-- DYNAMIC TYPING SUBTITLE -->
-<p align="center">
-  <a href="https://github.com/HizbullahHasanIbrahim/Porto-Pixel">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&lines=Frontend+%26+Full-Stack+Builder;UI%2FUX+Designer+%26+Prototyper;Interactive+Web+Developer;Turning+Coffee+into+Clean+Interfaces" alt="Typing SVG" />
-  </a>
+  <img src="./assets/banner.svg" alt="Hizbullah Hasan Ibrahim - Frontend Developer & UI/UX Designer" width="100%" />
 </p>
 
 <!-- SOCIALS & PORTFOLIO -->
