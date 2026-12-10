@@ -1,4 +1,62 @@
-<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="880" height="224" viewBox="0 0 880 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="editor-clip">
+      <rect x="484" y="24" width="360" height="176" rx="8" />
+    </clipPath>
+    <style>
+      .sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="0.5" y="0.5" width="879" height="223" rx="12" fill="#11151C" stroke="#2B313B" stroke-width="1" />
+
+  
+  <text x="36" y="106" class="sans" font-size="28" font-weight="600" letter-spacing="-0.5" fill="#F0F6FC">Hizbullah Hasan Ibrahim</text>
+  <text x="36" y="136" class="sans" font-size="14" font-weight="400" fill="#9EAAB8">Frontend developer · UI/UX designer · Full-stack builder</text>
+
+  
+  <g clip-path="url(#editor-clip)">
+    <rect x="484" y="24" width="360" height="176" fill="#161B22" />
+    <rect x="484" y="24" width="360" height="32" fill="#1C2128" />
+    <line x1="484" y1="56" x2="844" y2="56" stroke="#2B313B" stroke-width="1" />
+
+    
+    <circle cx="502" cy="40" r="3.5" fill="#30363D" />
+    <circle cx="514" cy="40" r="3.5" fill="#30363D" />
+    <circle cx="526" cy="40" r="3.5" fill="#30363D" />
+    <text x="828" y="44" text-anchor="end" class="mono" font-size="12" fill="#7D8590">hzb.profile.ts</text>
+
+    
+    <g class="mono" font-size="12" fill="#6E7681" text-anchor="end">
+      <text x="512" y="78">1</text>
+      <text x="512" y="96">2</text>
+      <text x="512" y="114">3</text>
+      <text x="512" y="132">4</text>
+      <text x="512" y="150">5</text>
+      <text x="512" y="168">6</text>
+      <text x="512" y="186">7</text>
+    </g>
+
+    
+    <g class="mono" font-size="12.5">
+      <text x="528" y="78"><tspan fill="#D2A8FF">const</tspan><tspan fill="#F0F6FC"> developer </tspan><tspan fill="#38BDF8">=</tspan><tspan fill="#8B949E"> {</tspan></text>
+      <text x="544" y="96"><tspan fill="#79C0FF">alias</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"HZB"</tspan><tspan fill="#8B949E">,</tspan></text>
+      <text x="544" y="114"><tspan fill="#79C0FF">craft</tspan><tspan fill="#8B949E">: [</tspan><tspan fill="#7EE787">"Frontend"</tspan><tspan fill="#8B949E">, </tspan><tspan fill="#7EE787">"UI/UX"</tspan><tspan fill="#8B949E">],</tspan></text>
+      <text x="544" y="132"><tspan fill="#79C0FF">focus</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"Clean architecture"</tspan><tspan fill="#8B949E">,</tspan></text>
+      <text x="544" y="150"><tspan fill="#79C0FF">motion</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"Subtle &amp; tactile"</tspan><tspan fill="#8B949E">,</tspan></text>
+      <text x="544" y="168"><tspan fill="#79C0FF">status</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#38BDF8">"Building"</tspan></text>
+      <text x="528" y="186" fill="#8B949E">};</text>
+    </g>
+  </g>
+  <rect x="484.5" y="24.5" width="359" height="175" rx="7.5" stroke="#2B313B" stroke-width="1" />
+</svg><svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#090D16" />
