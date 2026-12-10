@@ -25,20 +25,6 @@
   <img src="./assets/focus.svg" alt="Focus Areas - Design, Engineering, and Interactive Web Craft" width="100%" />
 </p>
 
-<br />
-
-<!-- GITHUB ANALYTICS -->
-<table align="center" width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://streak-stats.demolab.com/?user=HizbullahHasanIbrahim&background=0B1120&border=1E293B&stroke=1E293B&ring=38BDF8&fire=38BDF8&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=38BDF8&sideLabels=94A3B8&dates=64748B&border_radius=12" alt="GitHub contribution streak" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=HizbullahHasanIbrahim&include_all_commits=true&count_private=true&layout=compact&bg_color=0B1120&title_color=38BDF8&text_color=94A3B8&border_color=1E293B&border_radius=12" alt="Top Languages" width="100%" />
-    </td>
-  </tr>
-</table>
-
 <!-- FOOTER -->
 <p align="center">
   <img src="./assets/footer.svg" alt="HZB Footer" width="100%" />
