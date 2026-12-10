@@ -112,7 +112,7 @@
 
       <g class="mono" font-size="12.5">
         <text x="804" y="93"><tspan fill="#C084FC">const</tspan><tspan fill="#E2E8F0"> developer </tspan><tspan fill="#38BDF8">=</tspan><tspan fill="#94A3B8"> {</tspan></text>
-        <text x="822" y="115"><tspan fill="#7DD3FC">alias</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"HZB"</tspan><tspan fill="#94A3B8">,</tspan></text>
+        <text x="822" y="115"><tspan fill="#7DD3FC">alias</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"HIZHI"</tspan><tspan fill="#94A3B8">,</tspan></text>
         <text x="822" y="137"><tspan fill="#7DD3FC">craft</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#34D399">"Frontend"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#34D399">"UI/UX"</tspan><tspan fill="#94A3B8">],</tspan></text>
         <text x="822" y="159"><tspan fill="#7DD3FC">focus</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"Clean Architecture"</tspan><tspan fill="#94A3B8">,</tspan></text>
         <text x="822" y="181"><tspan fill="#7DD3FC">motion</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"Subtle &amp; Tactile"</tspan><tspan fill="#94A3B8">,</tspan></text>
