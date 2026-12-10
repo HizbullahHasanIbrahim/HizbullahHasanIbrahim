@@ -1,33 +1,19 @@
-<svg width="1200" height="64" viewBox="0 0 1200 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="880" height="48" viewBox="0 0 880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="f-beam" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
-    </linearGradient>
-    <clipPath id="f-clip">
-      <rect width="1200" height="64" rx="14" />
-    </clipPath>
     <style>
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      @keyframes fSlide {
-        0% { transform: translateX(1240px); opacity: 0; }
-        15% { opacity: 1; }
-        85% { opacity: 1; }
-        100% { transform: translateX(-340px); opacity: 0; }
+      .sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       }
-      .f-beam { animation: fSlide 6s ease-in-out infinite; }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
     </style>
   </defs>
 
-  <g clip-path="url(#f-clip)">
-    <rect width="1200" height="64" fill="#0B1120" />
-    <rect class="f-beam" x="0" y="62" width="320" height="2" fill="url(#f-beam)" />
+  <rect x="0.5" y="0.5" width="879" height="47" rx="12" fill="#11151C" stroke="#2B313B" stroke-width="1" />
 
-    <circle cx="32" cy="32" r="3.5" fill="#38BDF8" />
-    <text x="48" y="36" class="mono" font-size="12" font-weight="600" letter-spacing="1" fill="#E2E8F0">HZB<tspan fill="#475569">  //  </tspan><tspan fill="#94A3B8" font-weight="400">Hizbullah Hasan Ibrahim</tspan></text>
+  <circle cx="28" cy="24" r="3" fill="#38BDF8" />
+  <text x="40" y="28" class="mono" font-size="12.5" font-weight="500" fill="#F0F6FC">HZB<tspan fill="#7D8590" font-weight="400">  ·  Frontend &amp; UI/UX</tspan></text>
 
-    <text x="1168" y="36" text-anchor="end" class="mono" font-size="11" letter-spacing="1.2" fill="#64748B">CLEAN ARCHITECTURE  ·  TACTILE INTERFACES</text>
-  </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="62.5" rx="13.5" stroke="#1E293B" stroke-width="1.4" />
+  <text x="856" y="28" text-anchor="end" class="sans" font-size="12.5" font-weight="400" fill="#9EAAB8">Clean architecture, tactile interfaces</text>
 </svg>
