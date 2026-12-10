@@ -1,84 +1,33 @@
-<svg width="1200" height="220" viewBox="0 0 1200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="176" viewBox="0 0 1200 176" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="c1-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 20) rotate(45) scale(200 240)">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="c2-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(456 20) rotate(45) scale(200 240)">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="c3-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(862 20) rotate(45) scale(200 240)">
-      <stop offset="0%" stop-color="#34D399" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
-    </radialGradient>
-
-    <clipPath id="clip1"><rect x="0" y="0" width="388" height="220" rx="16" /></clipPath>
-    <clipPath id="clip2"><rect x="406" y="0" width="388" height="220" rx="16" /></clipPath>
-    <clipPath id="clip3"><rect x="812" y="0" width="388" height="220" rx="16" /></clipPath>
-
     <style>
-      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
     </style>
   </defs>
 
   
-  <g clip-path="url(#clip1)">
-    <rect x="0" y="0" width="388" height="220" rx="16" fill="#0B1120" />
-    <rect x="0" y="0" width="388" height="220" fill="url(#c1-glow)" />
-    <rect x="26" y="24" width="36" height="36" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" />
-    
-    <path d="M44 35 L53 39.5 L44 44 L35 39.5 Z" stroke="#38BDF8" stroke-width="1.6" stroke-linejoin="round" />
-    <path d="M35 44.5 L44 49 L53 44.5" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="0.5" y="0.5" width="623" height="175" rx="16" fill="#111622" stroke="#F8FAFC" stroke-opacity="0.08" stroke-width="1" />
+  <circle cx="36" cy="40" r="3.5" fill="#38BDF8" />
+  <text x="50" y="45" class="mono" font-size="14" font-weight="500" fill="#7C8EA6">01</text>
 
-    <text x="362" y="46" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#38BDF8" fill-opacity="0.75">01 / DESIGN</text>
-    <text x="26" y="96" class="sans" font-size="18" font-weight="700" fill="#F8FAFC">Design &amp; Experience</text>
-    <text x="26" y="124" class="sans" font-size="13.5" fill="#94A3B8">UI/UX prototyping, tactile web motion,</text>
-    <text x="26" y="145" class="sans" font-size="13.5" fill="#94A3B8">and cohesive visual design systems.</text>
-
-    <line x1="26" y1="176" x2="362" y2="176" stroke="#1E293B" stroke-width="1" />
-    <text x="26" y="199" class="mono" font-size="11" letter-spacing="0.8" fill="#64748B">PROTOTYPE  ·  MOTION  ·  SYSTEMS</text>
-  </g>
-  <rect x="0.75" y="0.75" width="386.5" height="218.5" rx="15.5" stroke="#1E293B" stroke-width="1.4" />
+  <text x="32" y="102" class="sans" font-size="24" font-weight="500" letter-spacing="-0.4" fill="#F1F5F9">Frontend &amp; UI/UX</text>
+  <text x="32" y="134" class="sans" font-size="16" font-weight="400" fill="#94A3B8">Prototyping, design systems, and interactive interfaces</text>
 
   
-  <g clip-path="url(#clip2)">
-    <rect x="406" y="0" width="388" height="220" rx="16" fill="#0B1120" />
-    <rect x="406" y="0" width="388" height="220" fill="url(#c2-glow)" />
-    <rect x="432" y="24" width="36" height="36" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" />
-    
-    <rect x="442" y="34" width="6.5" height="6.5" rx="1.5" stroke="#818CF8" stroke-width="1.6" />
-    <rect x="451.5" y="34" width="6.5" height="6.5" rx="1.5" stroke="#818CF8" stroke-width="1.6" />
-    <rect x="442" y="43.5" width="6.5" height="6.5" rx="1.5" stroke="#818CF8" stroke-width="1.6" />
-    <rect x="451.5" y="43.5" width="6.5" height="6.5" rx="1.5" stroke="#818CF8" stroke-width="1.6" />
-
-    <text x="768" y="46" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#818CF8" fill-opacity="0.8">02 / SYSTEMS</text>
-    <text x="432" y="96" class="sans" font-size="18" font-weight="700" fill="#F8FAFC">Engineering &amp; Systems</text>
-    <text x="432" y="124" class="sans" font-size="13.5" fill="#94A3B8">Clean architecture, relational database</text>
-    <text x="432" y="145" class="sans" font-size="13.5" fill="#94A3B8">modeling, and business process analysis.</text>
-
-    <line x1="432" y1="176" x2="768" y2="176" stroke="#1E293B" stroke-width="1" />
-    <text x="432" y="199" class="mono" font-size="11" letter-spacing="0.8" fill="#64748B">ARCHITECTURE  ·  DATA  ·  FLOW</text>
-  </g>
-  <rect x="406.75" y="0.75" width="386.5" height="218.5" rx="15.5" stroke="#1E293B" stroke-width="1.4" />
+  <rect x="640.5" y="0.5" width="559" height="79" rx="16" fill="#0E131D" stroke="#F8FAFC" stroke-opacity="0.08" stroke-width="1" />
+  <text x="668" y="34" class="mono" font-size="14" font-weight="500" fill="#7C8EA6">02</text>
+  <text x="708" y="34" class="sans" font-size="18" font-weight="500" fill="#F1F5F9">System architecture</text>
+  <text x="708" y="58" class="sans" font-size="15" font-weight="400" fill="#94A3B8">Relational databases &amp; business process flow</text>
 
   
-  <g clip-path="url(#clip3)">
-    <rect x="812" y="0" width="388" height="220" rx="16" fill="#0B1120" />
-    <rect x="812" y="0" width="388" height="220" fill="url(#c3-glow)" />
-    <rect x="838" y="24" width="36" height="36" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" />
-    
-    <path d="M849 38 L853.5 42 L849 46" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-    <line x1="856" y1="46" x2="863" y2="46" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" />
-
-    <text x="1174" y="46" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#34D399" fill-opacity="0.8">03 / CRAFT</text>
-    <text x="838" y="96" class="sans" font-size="18" font-weight="700" fill="#F8FAFC">Interactive Web Craft</text>
-    <text x="838" y="124" class="sans" font-size="13.5" fill="#94A3B8">Building responsive web portfolios and</text>
-    <text x="838" y="145" class="sans" font-size="13.5" fill="#94A3B8">full-stack apps with practical value.</text>
-
-    <line x1="838" y1="176" x2="1174" y2="176" stroke="#1E293B" stroke-width="1" />
-    <text x="838" y="199" class="mono" font-size="11" letter-spacing="0.8" fill="#64748B">BUILD  ·  REFINE  ·  SHIP</text>
-  </g>
-  <rect x="812.75" y="0.75" width="386.5" height="218.5" rx="15.5" stroke="#1E293B" stroke-width="1.4" />
+  <rect x="640.5" y="96.5" width="559" height="79" rx="16" fill="#0E131D" stroke="#F8FAFC" stroke-opacity="0.08" stroke-width="1" />
+  <text x="668" y="130" class="mono" font-size="14" font-weight="500" fill="#7C8EA6">03</text>
+  <text x="708" y="130" class="sans" font-size="18" font-weight="500" fill="#F1F5F9">Full-stack delivery</text>
+  <text x="708" y="154" class="sans" font-size="15" font-weight="400" fill="#94A3B8">Responsive web apps built for daily use</text>
 </svg>
