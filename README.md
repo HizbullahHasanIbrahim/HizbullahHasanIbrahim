@@ -5,9 +5,6 @@
 
 <!-- SOCIALS & PORTFOLIO -->
 <p align="center">
-  <a href="https://github.com/HizbullahHasanIbrahim/Porto-Pixel">
-    <img src="https://img.shields.io/badge/Portfolio-38BDF8?style=for-the-badge&logo=vercel&logoColor=111827" alt="Portfolio" />
-  </a>
   <a href="https://facebook.com/hasan.ibra.775">
     <img src="https://img.shields.io/badge/Facebook-111827?style=for-the-badge&logo=facebook&logoColor=1877F2" alt="Facebook" />
   </a>
