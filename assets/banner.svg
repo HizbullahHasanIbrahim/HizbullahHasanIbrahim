@@ -1,185 +1,35 @@
 <svg width="880" height="224" viewBox="0 0 880 224" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="editor-clip">
-      <rect x="484" y="24" width="360" height="176" rx="8" />
-    </clipPath>
-    <style>
-      .sans {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      }
-      .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-        font-variant-numeric: tabular-nums;
-      }
-    </style>
-  </defs>
-
-  
   <rect x="0.5" y="0.5" width="879" height="223" rx="12" fill="#11151C" stroke="#2B313B" stroke-width="1" />
 
-  
-  <text x="36" y="106" class="sans" font-size="28" font-weight="600" letter-spacing="-0.5" fill="#F0F6FC">Hizbullah Hasan Ibrahim</text>
-  <text x="36" y="136" class="sans" font-size="14" font-weight="400" fill="#9EAAB8">Frontend developer · UI/UX designer · Full-stack builder</text>
+  <text x="36" y="98" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#F0F6FC">Hizbullah Hasan Ibrahim</text>
+  <text x="36" y="128" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9EAAB8">Frontend developer &amp; UI/UX designer</text>
+  <text x="36" y="150" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#7D8590">Full-stack builder</text>
 
-  
-  <g clip-path="url(#editor-clip)">
-    <rect x="484" y="24" width="360" height="176" fill="#161B22" />
-    <rect x="484" y="24" width="360" height="32" fill="#1C2128" />
-    <line x1="484" y1="56" x2="844" y2="56" stroke="#2B313B" stroke-width="1" />
+  <rect x="484.5" y="24.5" width="359" height="175" rx="8" fill="#161B22" stroke="#2B313B" stroke-width="1" />
+  <line x1="485" y1="56" x2="843" y2="56" stroke="#2B313B" stroke-width="1" />
 
-    
-    <circle cx="502" cy="40" r="3.5" fill="#30363D" />
-    <circle cx="514" cy="40" r="3.5" fill="#30363D" />
-    <circle cx="526" cy="40" r="3.5" fill="#30363D" />
-    <text x="828" y="44" text-anchor="end" class="mono" font-size="12" fill="#7D8590">hzb.profile.ts</text>
+  <circle cx="502" cy="40" r="4" fill="#F85149" />
+  <circle cx="515" cy="40" r="4" fill="#E3B341" />
+  <circle cx="528" cy="40" r="4" fill="#3FB950" />
+  <text x="828" y="44" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7D8590">hzb.profile.ts</text>
 
-    
-    <g class="mono" font-size="12" fill="#6E7681" text-anchor="end">
-      <text x="512" y="78">1</text>
-      <text x="512" y="96">2</text>
-      <text x="512" y="114">3</text>
-      <text x="512" y="132">4</text>
-      <text x="512" y="150">5</text>
-      <text x="512" y="168">6</text>
-      <text x="512" y="186">7</text>
-    </g>
-
-    
-    <g class="mono" font-size="12.5">
-      <text x="528" y="78"><tspan fill="#D2A8FF">const</tspan><tspan fill="#F0F6FC"> developer </tspan><tspan fill="#38BDF8">=</tspan><tspan fill="#8B949E"> {</tspan></text>
-      <text x="544" y="96"><tspan fill="#79C0FF">alias</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"HZB"</tspan><tspan fill="#8B949E">,</tspan></text>
-      <text x="544" y="114"><tspan fill="#79C0FF">craft</tspan><tspan fill="#8B949E">: [</tspan><tspan fill="#7EE787">"Frontend"</tspan><tspan fill="#8B949E">, </tspan><tspan fill="#7EE787">"UI/UX"</tspan><tspan fill="#8B949E">],</tspan></text>
-      <text x="544" y="132"><tspan fill="#79C0FF">focus</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"Clean architecture"</tspan><tspan fill="#8B949E">,</tspan></text>
-      <text x="544" y="150"><tspan fill="#79C0FF">motion</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"Subtle &amp; tactile"</tspan><tspan fill="#8B949E">,</tspan></text>
-      <text x="544" y="168"><tspan fill="#79C0FF">status</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#38BDF8">"Building"</tspan></text>
-      <text x="528" y="186" fill="#8B949E">};</text>
-    </g>
-  </g>
-  <rect x="484.5" y="24.5" width="359" height="175" rx="7.5" stroke="#2B313B" stroke-width="1" />
-</svg><svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090D16" />
-      <stop offset="55%" stop-color="#0F172A" />
-      <stop offset="100%" stop-color="#111827" />
-    </linearGradient>
-
-    <linearGradient id="name-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#CBD5E1" />
-    </linearGradient>
-
-    <linearGradient id="beam-grad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
-    </linearGradient>
-
-    <radialGradient id="glow-right" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(946 140) rotate(90) scale(200 320)">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
-      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.04" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="glow-left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 265) rotate(90) scale(160 280)">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
-    </radialGradient>
-
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#94A3B8" stroke-width="0.7" stroke-opacity="0.07" />
-    </pattern>
-
-    <radialGradient id="grid-fade" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15" />
-    </radialGradient>
-
-    <mask id="grid-mask">
-      <rect width="1200" height="280" fill="url(#grid-fade)" />
-    </mask>
-
-    <clipPath id="card-clip">
-      <rect width="1200" height="280" rx="18" />
-    </clipPath>
-
-    <style>
-      .sans {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      }
-      .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      }
-      @keyframes beamSlide {
-        0% { transform: translateX(-380px); opacity: 0; }
-        15% { opacity: 1; }
-        85% { opacity: 1; }
-        100% { transform: translateX(1240px); opacity: 0; }
-      }
-      @keyframes floatCard {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-4px); }
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      .beam {
-        animation: beamSlide 5.5s ease-in-out infinite;
-      }
-      .editor-card {
-        animation: floatCard 6s ease-in-out infinite;
-      }
-      .cursor {
-        animation: blink 1.1s step-end infinite;
-      }
-    </style>
-  </defs>
-
-  <g clip-path="url(#card-clip)">
-    <rect width="1200" height="280" fill="url(#bg-grad)" />
-    <rect width="1200" height="280" fill="url(#grid)" mask="url(#grid-mask)" />
-    <rect width="1200" height="280" fill="url(#glow-right)" />
-    <rect width="1200" height="280" fill="url(#glow-left)" />
-
-    <rect class="beam" x="0" y="0" width="360" height="2.5" fill="url(#beam-grad)" />
-
-    <text x="64" y="135" class="sans" font-size="45" font-weight="800" letter-spacing="-1.2" fill="url(#name-grad)">Hizbullah Hasan Ibrahim</text>
-    <text x="64" y="173" class="sans" font-size="18" font-weight="500" fill="#CBD5E1">Frontend Developer <tspan fill="#38BDF8" font-weight="700">•</tspan> UI/UX Designer <tspan fill="#38BDF8" font-weight="700">•</tspan> Full-Stack Builder</text>
-
-    <g class="editor-card">
-      <rect x="756" y="34" width="380" height="212" rx="14" fill="#0B1120" fill-opacity="0.92" stroke="#1E293B" stroke-width="1.4" />
-      <path d="M756 48 C756 40.268 762.268 34 770 34 H1122 C1129.732 34 1136 40.268 1136 48 V66 H756 V48 Z" fill="#111827" />
-      <line x1="756" y1="66" x2="1136" y2="66" stroke="#1E293B" stroke-width="1" />
-
-      <circle cx="778" cy="50" r="4.5" fill="#EF4444" fill-opacity="0.8" />
-      <circle cx="793" cy="50" r="4.5" fill="#F59E0B" fill-opacity="0.8" />
-      <circle cx="808" cy="50" r="4.5" fill="#10B981" fill-opacity="0.8" />
-
-      <text x="1118" y="54" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">hzb.profile.ts</text>
-
-      <g class="mono" font-size="12" fill="#334155" text-anchor="end">
-        <text x="786" y="93">1</text>
-        <text x="786" y="115">2</text>
-        <text x="786" y="137">3</text>
-        <text x="786" y="159">4</text>
-        <text x="786" y="181">5</text>
-        <text x="786" y="203">6</text>
-        <text x="786" y="225">7</text>
-      </g>
-
-      <g class="mono" font-size="12.5">
-        <text x="804" y="93"><tspan fill="#C084FC">const</tspan><tspan fill="#E2E8F0"> developer </tspan><tspan fill="#38BDF8">=</tspan><tspan fill="#94A3B8"> {</tspan></text>
-        <text x="822" y="115"><tspan fill="#7DD3FC">alias</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"HIZHI"</tspan><tspan fill="#94A3B8">,</tspan></text>
-        <text x="822" y="137"><tspan fill="#7DD3FC">craft</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#34D399">"Frontend"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#34D399">"UI/UX"</tspan><tspan fill="#94A3B8">],</tspan></text>
-        <text x="822" y="159"><tspan fill="#7DD3FC">focus</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"Clean Architecture"</tspan><tspan fill="#94A3B8">,</tspan></text>
-        <text x="822" y="181"><tspan fill="#7DD3FC">motion</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#34D399">"Subtle &amp; Tactile"</tspan><tspan fill="#94A3B8">,</tspan></text>
-        <text x="822" y="203"><tspan fill="#7DD3FC">status</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#38BDF8">"Building..."</tspan></text>
-        <rect class="cursor" x="984" y="191" width="7" height="14" rx="1.5" fill="#38BDF8" />
-        <text x="804" y="225" fill="#94A3B8">};</text>
-      </g>
-    </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#6E7681" text-anchor="end">
+    <text x="512" y="78">1</text>
+    <text x="512" y="96">2</text>
+    <text x="512" y="114">3</text>
+    <text x="512" y="132">4</text>
+    <text x="512" y="150">5</text>
+    <text x="512" y="168">6</text>
+    <text x="512" y="186">7</text>
   </g>
 
-  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.25" stroke="#1E293B" stroke-width="1.5" />
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    <text x="528" y="78"><tspan fill="#D2A8FF">const</tspan><tspan fill="#F0F6FC"> developer </tspan><tspan fill="#38BDF8">=</tspan><tspan fill="#8B949E"> {</tspan></text>
+    <text x="544" y="96"><tspan fill="#79C0FF">alias</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"HZB"</tspan><tspan fill="#8B949E">,</tspan></text>
+    <text x="544" y="114"><tspan fill="#79C0FF">craft</tspan><tspan fill="#8B949E">: [</tspan><tspan fill="#7EE787">"Frontend"</tspan><tspan fill="#8B949E">, </tspan><tspan fill="#7EE787">"UI/UX"</tspan><tspan fill="#8B949E">],</tspan></text>
+    <text x="544" y="132"><tspan fill="#79C0FF">focus</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"Clean architecture"</tspan><tspan fill="#8B949E">,</tspan></text>
+    <text x="544" y="150"><tspan fill="#79C0FF">motion</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#7EE787">"Subtle &amp; tactile"</tspan><tspan fill="#8B949E">,</tspan></text>
+    <text x="544" y="168"><tspan fill="#79C0FF">status</tspan><tspan fill="#8B949E">: </tspan><tspan fill="#38BDF8">"Building"</tspan></text>
+    <text x="528" y="186" fill="#8B949E">};</text>
+  </g>
 </svg>
