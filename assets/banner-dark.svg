@@ -1,0 +1,48 @@
+<svg width="740" height="208" viewBox="0 0 740 208" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="banner-title">
+  <title id="banner-title">Hizbullah Hasan Ibrahim — Frontend Developer &amp; UI/UX Designer</title>
+
+  <rect x="0.5" y="0.5" width="739" height="207" rx="12" fill="#11151C" stroke="#2B313B" stroke-width="1" />
+
+  <circle cx="35" cy="58" r="3" fill="#38BDF8" />
+  <text x="46" y="62" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="11.5" font-weight="600" letter-spacing="0.5" fill="#9EAAB8">HIZHI</text>
+
+  <text x="32" y="98" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="24" font-weight="600" letter-spacing="-0.3" fill="#F0F6FC">Hizbullah Hasan Ibrahim</text>
+  <text x="32" y="128" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14.5" font-weight="400" fill="#9EAAB8">Frontend Developer &amp; UI/UX Designer</text>
+  <text x="32" y="151" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="400" fill="#8B949E">Crafting calm, usable web interfaces</text>
+
+  <rect x="382.5" y="22.5" width="325" height="163" rx="8" fill="#161B22" stroke="#2B313B" stroke-width="1" />
+  <line x1="383" y1="52" x2="707" y2="52" stroke="#2B313B" stroke-width="1" />
+
+  <circle cx="400" cy="37" r="3.5" fill="#30363D" />
+  <circle cx="412" cy="37" r="3.5" fill="#30363D" />
+  <circle cx="424" cy="37" r="3.5" fill="#30363D" />
+  <text x="693" y="41" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12" fill="#8B949E">hizhi.profile.ts</text>
+
+  <g font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" fill="#8B949E" text-anchor="end">
+    <text x="406" y="75">1</text>
+    <text x="406" y="94">2</text>
+    <text x="406" y="113">3</text>
+    <text x="406" y="132">4</text>
+    <text x="406" y="151">5</text>
+    <text x="406" y="170">6</text>
+  </g>
+
+  <g font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="13">
+    <text x="420" y="75" fill="#C4B5FD">const</text>
+    <text x="466" y="75" fill="#F0F6FC">hizhi = {</text>
+
+    <text x="434" y="94" fill="#7DD3FC">alias:</text>
+    <text x="488" y="94" fill="#E2E8F0">'HIZHI',</text>
+
+    <text x="434" y="113" fill="#7DD3FC">role:</text>
+    <text x="488" y="113" fill="#E2E8F0">'Full-Stack Builder',</text>
+
+    <text x="434" y="132" fill="#7DD3FC">stack:</text>
+    <text x="488" y="132" fill="#E2E8F0">['TS', 'React', 'PHP'],</text>
+
+    <text x="434" y="151" fill="#7DD3FC">focus:</text>
+    <text x="488" y="151" fill="#E2E8F0">'Clean UI &amp; data flow'</text>
+
+    <text x="420" y="170" fill="#8B949E">};</text>
+  </g>
+</svg>
