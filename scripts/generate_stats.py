@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Light and Dark GitHub stats Bento Grid SVGs from the GitHub API."""
+"""Generate Light and Dark GitHub stats Bento Grid SVGs with studio motion."""
 
 from __future__ import annotations
 
@@ -23,50 +23,49 @@ MONO_FONT = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation 
 
 THEMES: dict[str, dict[str, object]] = {
     "dark": {
-        "card_bg": "#11151C",
-        "card_elevated": "#161B22",
-        "border": "#2B313B",
-        "text_primary": "#F0F6FC",
-        "text_secondary": "#9EAAB8",
-        "text_muted": "#8B949E",
-        "accent": "#38BDF8",
-        "bar_track": "#21262D",
-        "other_lang": "#8B949E",
-        "lang_overrides": {},
-    },
-    "light": {
-        "card_bg": "#F6F8FA",
-        "card_elevated": "#FFFFFF",
-        "border": "#D0D7DE",
-        "text_primary": "#1F2328",
-        "text_secondary": "#4B5563",
-        "text_muted": "#57606A",
-        "accent": "#0369A1",
-        "bar_track": "#EAECEF",
-        "other_lang": "#57606A",
-        "lang_overrides": {
-            "JavaScript": "#CA8A04",
-            "TypeScript": "#2563EB",
-            "PHP": "#4F5D95",
-            "Blade": "#E11D48",
-            "CSS": "#6D28D9",
-            "Astro": "#EA580C",
-            "Vue": "#059669",
-            "HTML": "#DC2626",
+        "shell_bg": "#0F141B",
+        "card_bg": "#151B24",
+        "border": "#26303D",
+        "text_primary": "#E6EDF5",
+        "text_secondary": "#9AA7B8",
+        "text_muted": "#8593A5",
+        "accent": "#58A6FF",
+        "bar_track": "#1F2733",
+        "other_lang": "#6E7B8C",
+        "lang_colors": {
+            "TypeScript": "#4C8EDB",
+            "PHP": "#7382B8",
+            "JavaScript": "#D4B85B",
+            "Blade": "#D6685C",
+            "CSS": "#8B6CC1",
+            "Astro": "#D97E4A",
+            "Vue": "#5AA382",
+            "HTML": "#D16952",
+            "Python": "#5386B5",
         },
     },
-}
-
-DEFAULT_LANG_COLORS: dict[str, str] = {
-    "TypeScript": "#3178C6",
-    "PHP": "#4F5D95",
-    "JavaScript": "#F1E05A",
-    "Blade": "#F7523F",
-    "CSS": "#663399",
-    "Astro": "#FF5A03",
-    "Vue": "#41B883",
-    "HTML": "#E34C26",
-    "Python": "#3572A5",
+    "light": {
+        "shell_bg": "#F4F6F9",
+        "card_bg": "#FFFFFF",
+        "border": "#D4DCE6",
+        "text_primary": "#18202A",
+        "text_secondary": "#4A5565",
+        "text_muted": "#5E6977",
+        "accent": "#0969DA",
+        "bar_track": "#E4E9F0",
+        "other_lang": "#5E6977",
+        "lang_colors": {
+            "TypeScript": "#2B6CB0",
+            "PHP": "#546196",
+            "JavaScript": "#B78916",
+            "Blade": "#C54B43",
+            "CSS": "#6D4AA8",
+            "Astro": "#C45E26",
+            "Vue": "#3B8564",
+            "HTML": "#C0523B",
+            "Python": "#356899",
+        },
+    },
 }
 
 GRAPHQL_QUERY = """
@@ -94,6 +93,11 @@ query($login: String!, $cursor: String) {
       totalRepositoriesWithContributedCommits
       contributionCalendar {
         totalContributions
+        weeks {
+          contributionDays {
+            contributionCount
+          }
+        }
       }
     }
   }
@@ -144,7 +148,7 @@ def http_json(
 
 
 def fetch_via_graphql(username: str, token: str) -> dict:
-    """Fetch profile statistics and language bytes via GitHub GraphQL API."""
+    """Fetch profile statistics, 52-week calendar counts, and language bytes via GraphQL."""
     cursor = None
     repo_nodes: list[dict] = []
     user_meta: dict | None = None
@@ -183,13 +187,19 @@ def fetch_via_graphql(username: str, token: str) -> dict:
             lang_repo_count += 1
         for edge in edges:
             name = edge["node"]["name"]
-            color = edge["node"].get("color") or DEFAULT_LANG_COLORS.get(name, "#8B949E")
+            color = edge["node"].get("color") or "#6E7B8C"
             lang_bytes[name] += int(edge["size"])
             lang_colors[name] = color
 
     cc = user_meta["contributionsCollection"]
+    cal = cc["contributionCalendar"]
+    weekly_counts = [
+        sum(int(day["contributionCount"]) for day in week["contributionDays"])
+        for week in cal.get("weeks", [])
+    ][-52:]
+
     return {
-        "total_contributions": int(cc["contributionCalendar"]["totalContributions"]),
+        "total_contributions": int(cal["totalContributions"]),
         "commits_12m": int(cc["totalCommitContributions"]),
         "prs_12m": int(cc["totalPullRequestContributions"]),
         "contributed_repos": int(cc["totalRepositoriesWithContributedCommits"]),
@@ -200,6 +210,7 @@ def fetch_via_graphql(username: str, token: str) -> dict:
         "lang_repo_count": lang_repo_count,
         "lang_bytes": dict(lang_bytes),
         "lang_colors": lang_colors,
+        "weekly_counts": weekly_counts,
     }
 
 
@@ -236,9 +247,10 @@ def fetch_via_rest(username: str) -> dict:
             lang_repo_count += 1
         for name, size in langs.items():
             lang_bytes[name] += int(size)
-            lang_colors[name] = DEFAULT_LANG_COLORS.get(name, "#8B949E")
+            lang_colors[name] = "#6E7B8C"
 
-    since_date = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=365)).strftime("%Y-%m-%d")
+    now = dt.datetime.now(dt.timezone.utc)
+    since_date = (now - dt.timedelta(days=365)).strftime("%Y-%m-%d")
     commits_12m = 0
     prs_12m = 0
     try:
@@ -254,6 +266,27 @@ def fetch_via_rest(username: str) -> dict:
     except Exception:
         pass
 
+    # Approximate trailing weekly curve from public events when GraphQL is unavailable
+    weekly_counts = [0] * 52
+    try:
+        events = http_json(
+            f"https://api.github.com/users/{urllib.parse.quote(username)}/events/public?per_page=100"
+        )
+        for ev in events:
+            created = ev.get("created_at")
+            if not created:
+                continue
+            ev_dt = dt.datetime.fromisoformat(created.replace("Z", "+00:00"))
+            weeks_ago = (now - ev_dt).days // 7
+            if 0 <= weeks_ago < 52:
+                ev_type = ev.get("type")
+                if ev_type == "PushEvent":
+                    weekly_counts[51 - weeks_ago] += max(1, int(ev.get("payload", {}).get("size", 1)))
+                elif ev_type in ("PullRequestEvent", "CreateEvent"):
+                    weekly_counts[51 - weeks_ago] += 1
+    except Exception:
+        pass
+
     return {
         "total_contributions": commits_12m + prs_12m,
         "commits_12m": commits_12m,
@@ -266,6 +299,7 @@ def fetch_via_rest(username: str) -> dict:
         "lang_repo_count": lang_repo_count,
         "lang_bytes": dict(lang_bytes),
         "lang_colors": lang_colors,
+        "weekly_counts": weekly_counts,
     }
 
 
@@ -283,30 +317,30 @@ def compute_language_segments(
     theme: dict[str, object],
     max_items: int = 6,
 ) -> list[dict]:
-    """Summarize top languages (up to 5 + Other) with calibrated theme colors."""
+    """Summarize top languages (up to 5 + Other) totaling exactly 100.0%."""
     total = sum(lang_bytes.values())
     if total <= 0:
         return []
 
     sorted_langs = sorted(lang_bytes.items(), key=lambda kv: (-kv[1], kv[0]))
-    overrides: dict[str, str] = theme["lang_overrides"]  # type: ignore[assignment]
+    palette: dict[str, str] = theme["lang_colors"]  # type: ignore[assignment]
 
     if len(sorted_langs) > max_items:
         top = sorted_langs[: max_items - 1]
         other_size = sum(size for _, size in sorted_langs[max_items - 1 :])
-        items = [(name, size, overrides.get(name, lang_colors.get(name, "#8B949E"))) for name, size in top]
+        items = [
+            (name, size, palette.get(name, lang_colors.get(name, str(theme["other_lang"]))))
+            for name, size in top
+        ]
         if other_size > 0:
             items.append(("Other", other_size, str(theme["other_lang"])))
     else:
         items = [
-            (name, size, overrides.get(name, lang_colors.get(name, "#8B949E")))
+            (name, size, palette.get(name, lang_colors.get(name, str(theme["other_lang"]))))
             for name, size in sorted_langs
         ]
 
-    raw = [
-        (name, size, color, (size / total) * 100.0)
-        for name, size, color in items
-    ]
+    raw = [(name, size, color, (size / total) * 100.0) for name, size, color in items]
     tenths = [int(item[3] * 10) for item in raw]
     remainder = 1000 - sum(tenths)
     order = sorted(range(len(raw)), key=lambda i: (raw[i][3] * 10) - tenths[i], reverse=True)
@@ -324,17 +358,57 @@ def compute_language_segments(
     ]
 
 
+def build_sparkline_path(
+    values: list[int],
+    x0: float,
+    y_top: float,
+    width: float,
+    height: float,
+) -> tuple[str, float, float]:
+    """Build a bounded midpoint quadratic Bezier SVG path and return (d, end_x, end_y)."""
+    y_base = y_top + height
+    if not values:
+        return f"M {x0:.2f},{y_base:.2f} L {x0 + width:.2f},{y_base:.2f}", x0 + width, y_base
+
+    max_val = max(values)
+    if max_val <= 0:
+        return f"M {x0:.2f},{y_base:.2f} L {x0 + width:.2f},{y_base:.2f}", x0 + width, y_base
+
+    count = len(values)
+    step = width / max(1, count - 1)
+    pts = [
+        (
+            x0 + idx * step,
+            y_base - (val / max_val) * height,
+        )
+        for idx, val in enumerate(values)
+    ]
+    if len(pts) == 1:
+        px, py = pts[0]
+        return f"M {x0:.2f},{py:.2f} L {x0 + width:.2f},{py:.2f}", x0 + width, py
+
+    commands = [f"M {pts[0][0]:.2f},{pts[0][1]:.2f}"]
+    for i in range(1, len(pts) - 1):
+        cx, cy = pts[i]
+        nx, ny = pts[i + 1]
+        mx, my = (cx + nx) / 2.0, (cy + ny) / 2.0
+        commands.append(f"Q {cx:.2f},{cy:.2f} {mx:.2f},{my:.2f}")
+    last_x, last_y = pts[-1]
+    commands.append(f"L {last_x:.2f},{last_y:.2f}")
+    return " ".join(commands), last_x, last_y
+
+
 def estimate_kpi_offset(formatted_number: str) -> int:
-    """Estimate conservative pixel width for 32px bold digits to position inline unit labels safely."""
+    """Estimate conservative pixel width for 32px semibold digits to align inline units."""
     width = 0
     for ch in formatted_number:
         if ch.isdigit():
-            width += 20
+            width += 19
         elif ch in (",", "."):
             width += 9
         else:
-            width += 17
-    return width + 9
+            width += 16
+    return width + 8
 
 
 def format_int(n: int) -> str:
@@ -343,104 +417,192 @@ def format_int(n: int) -> str:
 
 
 def render_stats_svg(stats: dict, theme_name: str) -> str:
-    """Render a 740x268 Bento Grid SVG for the requested theme ('dark' or 'light')."""
+    """Render a 740x324 asymmetric Bento Grid SVG with GPU-friendly animations."""
     t = THEMES[theme_name]
     langs = compute_language_segments(stats["lang_bytes"], stats["lang_colors"], t)
 
     contrib_str = format_int(stats["total_contributions"])
-    contrib_unit_x = 24 + estimate_kpi_offset(contrib_str)
+    contrib_unit_x = 32 + estimate_kpi_offset(contrib_str)
 
     repos_str = format_int(stats["public_repos"])
-    repos_unit_x = 402 + estimate_kpi_offset(repos_str)
+    repos_unit_x = 468 + estimate_kpi_offset(repos_str)
 
-    activity_sub = (
-        f"{format_int(stats['commits_12m'])} commits · "
-        f"{format_int(stats['prs_12m'])} PRs · "
-        f"{format_int(stats['contributed_repos'])} repos"
-    )
-    repos_sub = (
-        f"{format_int(stats['total_stars'])} stars · "
-        f"{format_int(stats['total_forks'])} forks · "
-        f"{format_int(stats['followers'])} followers"
-    )
-    lang_caption = f"Across {format_int(stats['lang_repo_count'])} codebases"
+    commits_lbl = f"{format_int(stats['commits_12m'])} commits"
+    prs_lbl = f"{format_int(stats['prs_12m'])} PRs"
+    repos_act_lbl = f"{format_int(stats['contributed_repos'])} active repos"
 
-    # Segmented bar geometry: x=24..715 (width=691)
-    bar_x = 24.0
-    bar_total_w = 691.0
+    spark_d, spark_end_x, spark_end_y = build_sparkline_path(
+        stats.get("weekly_counts", []),
+        x0=252.0,
+        y_top=52.0,
+        width=160.0,
+        height=44.0,
+    )
+
+    followers_n = int(stats["followers"])
+    followers_lbl = f"{format_int(followers_n)} {'follower' if followers_n == 1 else 'followers'}"
+    owned_lbl = f"{format_int(stats['public_repos'])} owned repositories"
+
+    # Dynamic secondary metrics: only show stars/forks when > 0
+    repo_extra_items: list[str] = []
+    if stats["total_stars"] > 0:
+        s_n = int(stats["total_stars"])
+        repo_extra_items.append(f"{format_int(s_n)} {'star' if s_n == 1 else 'stars'}")
+    if stats["total_forks"] > 0:
+        f_n = int(stats["total_forks"])
+        repo_extra_items.append(f"{format_int(f_n)} {'fork' if f_n == 1 else 'forks'}")
+
+    repo_extra_svg: list[str] = []
+    if repo_extra_items:
+        repo_extra_svg.append(
+            f'    <text x="468" y="114" class="tabular" style="font-variant-numeric: tabular-nums;" '
+            f'font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="500" fill="{t["text_secondary"]}">'
+            f'{html.escape(", ".join(repo_extra_items))}</text>'
+        )
+
+    lang_caption = f"{format_int(stats['lang_repo_count'])} active codebases"
+
+    # Language bar: x=32..708 (width=676), y=214, height=8, rx=4
+    bar_x = 32.0
+    bar_total_w = 676.0
     bar_rects: list[str] = []
     cursor_x = bar_x
     for idx, item in enumerate(langs):
-        seg_w = (bar_total_w - (cursor_x - bar_x)) if idx == len(langs) - 1 else round(bar_total_w * (item["pct"] / 100.0), 2)
+        seg_w = (
+            bar_total_w - (cursor_x - bar_x)
+            if idx == len(langs) - 1
+            else round(bar_total_w * (item["pct"] / 100.0), 2)
+        )
         if seg_w <= 0:
             continue
         bar_rects.append(
-            f'    <rect x="{cursor_x:.2f}" y="182" width="{seg_w:.2f}" height="10" fill="{html.escape(item["color"], quote=True)}" />'
+            f'        <rect x="{cursor_x:.2f}" y="214" width="{seg_w:.2f}" height="8" fill="{html.escape(item["color"], quote=True)}" />'
         )
         cursor_x += seg_w
 
-    # 2x3 Legend Grid: 3 symmetric columns of 211px with 29px gaps
-    col_starts = [24, 264, 504]
-    col_ends = [235, 475, 715]
-    row_y = [218, 246]
+    # 3x2 Legend Grid: 3 columns of 204px with 32px gaps inside x=32..708
+    col_starts = [32, 268, 504]
+    col_ends = [236, 472, 708]
+    row_y = [252, 280]
     legend_nodes: list[str] = []
     for idx, item in enumerate(langs[:6]):
         col = idx % 3
         row = idx // 3
         cx = col_starts[col] + 5
         cy = row_y[row] - 4
-        name_x = col_starts[col] + 17
+        name_x = col_starts[col] + 16
         pct_x = col_ends[col]
         y_text = row_y[row]
         legend_nodes.extend(
             [
-                f'  <circle cx="{cx}" cy="{cy}" r="4" fill="{html.escape(item["color"], quote=True)}" />',
+                f'    <g opacity="1" class="legend-item leg-{idx}">',
+                f'      <circle cx="{cx}" cy="{cy}" r="4" fill="{html.escape(item["color"], quote=True)}" />',
                 (
-                    f'  <text x="{name_x}" y="{y_text}" font-family=\'{SANS_FONT}\' '
+                    f'      <text x="{name_x}" y="{y_text}" font-family=\'{SANS_FONT}\' '
                     f'font-size="13" font-weight="500" fill="{t["text_primary"]}">'
                     f'{html.escape(item["name"])}</text>'
                 ),
                 (
-                    f'  <text x="{pct_x}" y="{y_text}" text-anchor="end" font-family=\'{MONO_FONT}\' '
+                    f'      <text x="{pct_x}" y="{y_text}" text-anchor="end" class="tabular" '
+                    f'style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' '
                     f'font-size="12.5" font-weight="400" fill="{t["text_muted"]}">'
                     f'{item["label_pct"]:.1f}%</text>'
                 ),
+                "    </g>",
             ]
         )
 
     clip_id = f"lang-bar-clip-{theme_name}"
     lines = [
-        '<svg width="740" height="268" viewBox="0 0 740 268" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">',
-        f'  <title id="stats-title">{html.escape(USERNAME)} — GitHub Activity, Repositories, and Top Languages</title>',
+        '<svg width="740" height="324" viewBox="0 0 740 324" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">',
+        f'  <title id="stats-title">{html.escape(USERNAME)} GitHub activity, repositories, and top languages</title>',
         "  <defs>",
+        "    <style>",
+        "      .tabular { font-variant-numeric: tabular-nums; }",
+        "      @keyframes card-rise {",
+        "        from { opacity: 0; transform: translateY(8px); }",
+        "        to { opacity: 1; transform: translateY(0); }",
+        "      }",
+        "      @keyframes spark-draw {",
+        "        from { stroke-dashoffset: 1; }",
+        "        to { stroke-dashoffset: 0; }",
+        "      }",
+        "      @keyframes fade-in {",
+        "        from { opacity: 0; }",
+        "        to { opacity: 1; }",
+        "      }",
+        "      @keyframes bar-grow {",
+        "        from { transform: scaleX(0); }",
+        "        to { transform: scaleX(1); }",
+        "      }",
+        "      @keyframes legend-rise {",
+        "        from { opacity: 0; transform: translateY(4px); }",
+        "        to { opacity: 1; transform: translateY(0); }",
+        "      }",
+        "      .card-1 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }",
+        "      .card-2 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }",
+        "      .card-3 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }",
+        "      .spark-path { stroke-dasharray: 1; animation: spark-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }",
+        "      .spark-dot { animation: fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms both; }",
+        "      .lang-bar-fill { transform-box: fill-box; transform-origin: left center; animation: bar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }",
+        "      .leg-0 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }",
+        "      .leg-1 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 475ms both; }",
+        "      .leg-2 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 530ms both; }",
+        "      .leg-3 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 585ms both; }",
+        "      .leg-4 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 640ms both; }",
+        "      .leg-5 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 695ms both; }",
+        "      @media (prefers-reduced-motion: reduce) {",
+        "        .card-1, .card-2, .card-3, .spark-path, .spark-dot, .lang-bar-fill,",
+        "        .leg-0, .leg-1, .leg-2, .leg-3, .leg-4, .leg-5 {",
+        "          animation: none !important;",
+        "          opacity: 1 !important;",
+        "          transform: none !important;",
+        "          stroke-dashoffset: 0 !important;",
+        "        }",
+        "      }",
+        "    </style>",
         f'    <clipPath id="{clip_id}">',
-        '      <rect x="24" y="182" width="691" height="10" rx="5" />',
+        '      <rect x="32" y="214" width="676" height="8" rx="4" />',
         "    </clipPath>",
         "  </defs>",
         "",
-        f'  <rect x="0.5" y="0.5" width="361" height="120" rx="12" fill="{t["card_elevated"]}" stroke="{t["border"]}" stroke-width="1" />',
-        f'  <circle cx="27" cy="25" r="3" fill="{t["accent"]}" />',
-        f'  <text x="38" y="29" font-family=\'{MONO_FONT}\' font-size="11.5" font-weight="600" letter-spacing="0.5" fill="{t["text_secondary"]}">ACTIVITY · 12M</text>',
-        f'  <text x="337" y="29" text-anchor="end" font-family=\'{SANS_FONT}\' font-size="11.5" font-weight="400" fill="{t["text_muted"]}">Rolling 365 days</text>',
-        f'  <text x="24" y="74" font-family=\'{SANS_FONT}\' font-size="32" font-weight="700" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(contrib_str)}</text>',
-        f'  <text x="{contrib_unit_x}" y="74" font-family=\'{SANS_FONT}\' font-size="14" font-weight="500" fill="{t["text_secondary"]}">contributions</text>',
-        f'  <text x="24" y="102" font-family=\'{SANS_FONT}\' font-size="13" font-weight="400" fill="{t["text_muted"]}">{html.escape(activity_sub)}</text>',
+        f'  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="{t["shell_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
         "",
-        f'  <rect x="378.5" y="0.5" width="361" height="120" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
-        f'  <text x="402" y="29" font-family=\'{MONO_FONT}\' font-size="11.5" font-weight="600" letter-spacing="0.5" fill="{t["text_secondary"]}">REPOSITORIES</text>',
-        f'  <text x="715" y="29" text-anchor="end" font-family=\'{SANS_FONT}\' font-size="11.5" font-weight="400" fill="{t["text_muted"]}">Owned · Non-fork</text>',
-        f'  <text x="402" y="74" font-family=\'{SANS_FONT}\' font-size="32" font-weight="700" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(repos_str)}</text>',
-        f'  <text x="{repos_unit_x}" y="74" font-family=\'{SANS_FONT}\' font-size="14" font-weight="500" fill="{t["text_secondary"]}">public repos</text>',
-        f'  <text x="402" y="102" font-family=\'{SANS_FONT}\' font-size="13" font-weight="400" fill="{t["text_muted"]}">{html.escape(repos_sub)}</text>',
-        "",
-        f'  <rect x="0.5" y="136.5" width="739" height="131" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
-        f'  <text x="24" y="166" font-family=\'{MONO_FONT}\' font-size="11.5" font-weight="600" letter-spacing="0.5" fill="{t["text_secondary"]}">TOP LANGUAGES</text>',
-        f'  <text x="715" y="166" text-anchor="end" font-family=\'{SANS_FONT}\' font-size="12" font-weight="400" fill="{t["text_muted"]}">{html.escape(lang_caption)}</text>',
-        f'  <rect x="24" y="182" width="691" height="10" rx="5" fill="{t["bar_track"]}" />',
-        f'  <g clip-path="url(#{clip_id})">',
-        *bar_rects,
+        '  <g opacity="1" class="card-1">',
+        f'    <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
+        f'    <text x="32" y="36" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Activity, last 12 months</text>',
+        f'    <text x="32" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="32" font-weight="600" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(contrib_str)}</text>',
+        f'    <text x="{contrib_unit_x}" y="84" font-family=\'{SANS_FONT}\' font-size="14" font-weight="400" fill="{t["text_secondary"]}">contributions</text>',
+        f'    <line x1="252" y1="96" x2="412" y2="96" stroke="{t["border"]}" stroke-width="1" />',
+        f'    <path d="{spark_d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" class="spark-path" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
+        f'    <circle cx="{spark_end_x:.2f}" cy="{spark_end_y:.2f}" r="3" opacity="1" class="spark-dot" fill="{t["accent"]}" />',
+        f'    <text x="32" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(commits_lbl)}</text>',
+        f'    <text x="156" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(prs_lbl)}</text>',
+        f'    <text x="252" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(repos_act_lbl)}</text>',
         "  </g>",
+        "",
+        '  <g opacity="1" class="card-2">',
+        f'    <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
+        f'    <text x="468" y="36" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Repositories</text>',
+        f'    <text x="468" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="32" font-weight="600" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(repos_str)}</text>',
+        f'    <text x="{repos_unit_x}" y="84" font-family=\'{SANS_FONT}\' font-size="14" font-weight="400" fill="{t["text_secondary"]}">public repos</text>',
+        *repo_extra_svg,
+        f'    <text x="468" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(followers_lbl)}</text>',
+        f'    <text x="708" y="136" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(owned_lbl)}</text>',
+        "  </g>",
+        "",
+        '  <g opacity="1" class="card-3">',
+        f'    <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
+        f'    <text x="32" y="196" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Top languages</text>',
+        f'    <text x="708" y="196" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12" font-weight="400" fill="{t["text_muted"]}">{html.escape(lang_caption)}</text>',
+        f'    <rect x="32" y="214" width="676" height="8" rx="4" fill="{t["bar_track"]}" />',
+        f'    <g clip-path="url(#{clip_id})">',
+        '      <g opacity="1" class="lang-bar-fill">',
+        *bar_rects,
+        "      </g>",
+        "    </g>",
         *legend_nodes,
+        "  </g>",
         "</svg>",
     ]
     return "\n".join(lines) + "\n"

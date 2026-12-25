@@ -1,54 +1,123 @@
-<svg width="740" height="268" viewBox="0 0 740 268" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">
-  <title id="stats-title">HizbullahHasanIbrahim — GitHub Activity, Repositories, and Top Languages</title>
+<svg width="740" height="324" viewBox="0 0 740 324" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">
+  <title id="stats-title">HizbullahHasanIbrahim GitHub activity, repositories, and top languages</title>
   <defs>
+    <style>
+      .tabular { font-variant-numeric: tabular-nums; }
+      @keyframes card-rise {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes spark-draw {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes bar-grow {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes legend-rise {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .card-1 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+      .card-2 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }
+      .card-3 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+      .spark-path { stroke-dasharray: 1; animation: spark-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
+      .spark-dot { animation: fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms both; }
+      .lang-bar-fill { transform-box: fill-box; transform-origin: left center; animation: bar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }
+      .leg-0 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
+      .leg-1 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 475ms both; }
+      .leg-2 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 530ms both; }
+      .leg-3 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 585ms both; }
+      .leg-4 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 640ms both; }
+      .leg-5 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 695ms both; }
+      @media (prefers-reduced-motion: reduce) {
+        .card-1, .card-2, .card-3, .spark-path, .spark-dot, .lang-bar-fill,
+        .leg-0, .leg-1, .leg-2, .leg-3, .leg-4, .leg-5 {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+          stroke-dashoffset: 0 !important;
+        }
+      }
+    </style>
     <clipPath id="lang-bar-clip-light">
-      <rect x="24" y="182" width="691" height="10" rx="5" />
+      <rect x="32" y="214" width="676" height="8" rx="4" />
     </clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="361" height="120" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1" />
-  <circle cx="27" cy="25" r="3" fill="#0369A1" />
-  <text x="38" y="29" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="11.5" font-weight="600" letter-spacing="0.5" fill="#4B5563">ACTIVITY · 12M</text>
-  <text x="337" y="29" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606A">Rolling 365 days</text>
-  <text x="24" y="74" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="700" letter-spacing="-0.6" fill="#1F2328">190</text>
-  <text x="93" y="74" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#4B5563">contributions</text>
-  <text x="24" y="102" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#57606A">161 commits · 11 PRs · 19 repos</text>
+  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="#F4F6F9" stroke="#D4DCE6" stroke-width="1" />
 
-  <rect x="378.5" y="0.5" width="361" height="120" rx="12" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
-  <text x="402" y="29" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="11.5" font-weight="600" letter-spacing="0.5" fill="#4B5563">REPOSITORIES</text>
-  <text x="715" y="29" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#57606A">Owned · Non-fork</text>
-  <text x="402" y="74" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="700" letter-spacing="-0.6" fill="#1F2328">24</text>
-  <text x="451" y="74" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#4B5563">public repos</text>
-  <text x="402" y="102" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#57606A">0 stars · 0 forks · 3 followers</text>
-
-  <rect x="0.5" y="136.5" width="739" height="131" rx="12" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
-  <text x="24" y="166" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="11.5" font-weight="600" letter-spacing="0.5" fill="#4B5563">TOP LANGUAGES</text>
-  <text x="715" y="166" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12" font-weight="400" fill="#57606A">Across 22 codebases</text>
-  <rect x="24" y="182" width="691" height="10" rx="5" fill="#EAECEF" />
-  <g clip-path="url(#lang-bar-clip-light)">
-    <rect x="24.00" y="182" width="224.95" height="10" fill="#2563EB" />
-    <rect x="248.95" y="182" width="181.68" height="10" fill="#4F5D95" />
-    <rect x="430.63" y="182" width="95.98" height="10" fill="#CA8A04" />
-    <rect x="526.61" y="182" width="47.65" height="10" fill="#E11D48" />
-    <rect x="574.26" y="182" width="42.74" height="10" fill="#6D28D9" />
-    <rect x="617.00" y="182" width="98.00" height="10" fill="#57606A" />
+  <g opacity="1" class="card-1">
+    <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="#FFFFFF" stroke="#D4DCE6" stroke-width="1" />
+    <text x="32" y="36" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Activity, last 12 months</text>
+    <text x="32" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="600" letter-spacing="-0.6" fill="#18202A">191</text>
+    <text x="97" y="84" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14" font-weight="400" fill="#4A5565">contributions</text>
+    <line x1="252" y1="96" x2="412" y2="96" stroke="#D4DCE6" stroke-width="1" />
+    <path d="M 252.00,96.00 Q 255.14,96.00 256.71,96.00 Q 258.27,96.00 259.84,96.00 Q 261.41,96.00 262.98,96.00 Q 264.55,96.00 266.12,96.00 Q 267.69,96.00 269.25,96.00 Q 270.82,96.00 272.39,96.00 Q 273.96,96.00 275.53,96.00 Q 277.10,96.00 278.67,96.00 Q 280.24,96.00 281.80,96.00 Q 283.37,96.00 284.94,96.00 Q 286.51,96.00 288.08,96.00 Q 289.65,96.00 291.22,96.00 Q 292.78,96.00 294.35,96.00 Q 295.92,96.00 297.49,96.00 Q 299.06,96.00 300.63,96.00 Q 302.20,96.00 303.76,96.00 Q 305.33,96.00 306.90,96.00 Q 308.47,96.00 310.04,96.00 Q 311.61,96.00 313.18,96.00 Q 314.75,96.00 316.31,96.00 Q 317.88,96.00 319.45,96.00 Q 321.02,96.00 322.59,96.00 Q 324.16,96.00 325.73,96.00 Q 327.29,96.00 328.86,96.00 Q 330.43,96.00 332.00,96.00 Q 333.57,96.00 335.14,96.00 Q 336.71,96.00 338.27,96.00 Q 339.84,96.00 341.41,96.00 Q 342.98,96.00 344.55,96.00 Q 346.12,96.00 347.69,96.00 Q 349.25,96.00 350.82,96.00 Q 352.39,96.00 353.96,96.00 Q 355.53,96.00 357.10,96.00 Q 358.67,96.00 360.24,96.00 Q 361.80,96.00 363.37,96.00 Q 364.94,96.00 366.51,96.00 Q 368.08,96.00 369.65,96.00 Q 371.22,96.00 372.78,96.00 Q 374.35,96.00 375.92,95.23 Q 377.49,94.46 379.06,89.82 Q 380.63,85.19 382.20,88.67 Q 383.76,92.14 385.33,94.07 Q 386.90,96.00 388.47,87.89 Q 390.04,79.79 391.61,86.74 Q 393.18,93.68 394.75,72.84 Q 396.31,52.00 397.88,60.88 Q 399.45,69.75 401.02,77.09 Q 402.59,84.42 404.16,78.25 Q 405.73,72.07 407.29,82.88 Q 408.86,93.68 410.43,92.53 L 412.00,91.37" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" class="spark-path" stroke="#0969DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="412.00" cy="91.37" r="3" opacity="1" class="spark-dot" fill="#0969DA" />
+    <text x="32" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">162 commits</text>
+    <text x="156" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">11 PRs</text>
+    <text x="252" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">19 active repos</text>
   </g>
-  <circle cx="29" cy="214" r="4" fill="#2563EB" />
-  <text x="41" y="218" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#1F2328">TypeScript</text>
-  <text x="235" y="218" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#57606A">32.5%</text>
-  <circle cx="269" cy="214" r="4" fill="#4F5D95" />
-  <text x="281" y="218" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#1F2328">PHP</text>
-  <text x="475" y="218" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#57606A">26.3%</text>
-  <circle cx="509" cy="214" r="4" fill="#CA8A04" />
-  <text x="521" y="218" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#1F2328">JavaScript</text>
-  <text x="715" y="218" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#57606A">13.9%</text>
-  <circle cx="29" cy="242" r="4" fill="#E11D48" />
-  <text x="41" y="246" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#1F2328">Blade</text>
-  <text x="235" y="246" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#57606A">6.9%</text>
-  <circle cx="269" cy="242" r="4" fill="#6D28D9" />
-  <text x="281" y="246" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#1F2328">CSS</text>
-  <text x="475" y="246" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#57606A">6.2%</text>
-  <circle cx="509" cy="242" r="4" fill="#57606A" />
-  <text x="521" y="246" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#1F2328">Other</text>
-  <text x="715" y="246" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#57606A">14.2%</text>
+
+  <g opacity="1" class="card-2">
+    <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="#FFFFFF" stroke="#D4DCE6" stroke-width="1" />
+    <text x="468" y="36" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Repositories</text>
+    <text x="468" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="600" letter-spacing="-0.6" fill="#18202A">24</text>
+    <text x="514" y="84" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14" font-weight="400" fill="#4A5565">public repos</text>
+    <text x="468" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">3 followers</text>
+    <text x="708" y="136" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">24 owned repositories</text>
+  </g>
+
+  <g opacity="1" class="card-3">
+    <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="#FFFFFF" stroke="#D4DCE6" stroke-width="1" />
+    <text x="32" y="196" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Top languages</text>
+    <text x="708" y="196" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12" font-weight="400" fill="#5E6977">23 active codebases</text>
+    <rect x="32" y="214" width="676" height="8" rx="4" fill="#E4E9F0" />
+    <g clip-path="url(#lang-bar-clip-light)">
+      <g opacity="1" class="lang-bar-fill">
+        <rect x="32.00" y="214" width="219.18" height="8" fill="#2B6CB0" />
+        <rect x="251.18" y="214" width="177.02" height="8" fill="#546196" />
+        <rect x="428.20" y="214" width="93.52" height="8" fill="#B78916" />
+        <rect x="521.72" y="214" width="46.43" height="8" fill="#C54B43" />
+        <rect x="568.15" y="214" width="41.64" height="8" fill="#6D4AA8" />
+        <rect x="609.79" y="214" width="98.21" height="8" fill="#5E6977" />
+      </g>
+    </g>
+    <g opacity="1" class="legend-item leg-0">
+      <circle cx="37" cy="248" r="4" fill="#2B6CB0" />
+      <text x="48" y="252" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">TypeScript</text>
+      <text x="236" y="252" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">32.4%</text>
+    </g>
+    <g opacity="1" class="legend-item leg-1">
+      <circle cx="273" cy="248" r="4" fill="#546196" />
+      <text x="284" y="252" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">PHP</text>
+      <text x="472" y="252" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">26.2%</text>
+    </g>
+    <g opacity="1" class="legend-item leg-2">
+      <circle cx="509" cy="248" r="4" fill="#B78916" />
+      <text x="520" y="252" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">JavaScript</text>
+      <text x="708" y="252" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">13.8%</text>
+    </g>
+    <g opacity="1" class="legend-item leg-3">
+      <circle cx="37" cy="276" r="4" fill="#C54B43" />
+      <text x="48" y="280" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">Blade</text>
+      <text x="236" y="280" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">6.9%</text>
+    </g>
+    <g opacity="1" class="legend-item leg-4">
+      <circle cx="273" cy="276" r="4" fill="#6D4AA8" />
+      <text x="284" y="280" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">CSS</text>
+      <text x="472" y="280" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">6.2%</text>
+    </g>
+    <g opacity="1" class="legend-item leg-5">
+      <circle cx="509" cy="276" r="4" fill="#5E6977" />
+      <text x="520" y="280" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">Other</text>
+      <text x="708" y="280" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">14.5%</text>
+    </g>
+  </g>
 </svg>
