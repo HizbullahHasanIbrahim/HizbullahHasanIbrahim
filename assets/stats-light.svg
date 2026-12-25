@@ -3,91 +3,178 @@
   <defs>
     <style>
       .tabular { font-variant-numeric: tabular-nums; }
-      @keyframes card-rise {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes spark-draw {
-        from { stroke-dashoffset: 1; }
+      @keyframes frame-draw {
+        from { stroke-dashoffset: 100; }
         to { stroke-dashoffset: 0; }
       }
       @keyframes fade-in {
         from { opacity: 0; }
         to { opacity: 1; }
       }
-      @keyframes bar-grow {
+      @keyframes rise-soft {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes curtain-rise {
+        from { transform: translateY(115%); }
+        to { transform: translateY(0%); }
+      }
+      @keyframes spark-draw {
+        from { stroke-dashoffset: 100; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes area-rise {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes status-pulse {
+        0% { opacity: 0.65; transform: scale(1); }
+        70% { opacity: 0; transform: scale(2.6); }
+        100% { opacity: 0; transform: scale(2.6); }
+      }
+      @keyframes scale-x-in {
         from { transform: scaleX(0); }
         to { transform: scaleX(1); }
+      }
+      @keyframes scale-y-in {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
       }
       @keyframes legend-rise {
         from { opacity: 0; transform: translateY(4px); }
         to { opacity: 1; transform: translateY(0); }
       }
-      .card-1 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
-      .card-2 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }
-      .card-3 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
-      .spark-path { stroke-dasharray: 1; animation: spark-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
-      .spark-dot { animation: fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms both; }
-      .lang-bar-fill { transform-box: fill-box; transform-origin: left center; animation: bar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }
-      .leg-0 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
-      .leg-1 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 475ms both; }
-      .leg-2 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 530ms both; }
-      .leg-3 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 585ms both; }
-      .leg-4 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 640ms both; }
-      .leg-5 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 695ms both; }
+      @keyframes glint-sweep {
+        0% { opacity: 0; transform: translateX(0px); }
+        3% { opacity: 1; transform: translateX(30px); }
+        18% { opacity: 1; transform: translateX(770px); }
+        20%, 100% { opacity: 0; transform: translateX(770px); }
+      }
+      .shell-draw { stroke-dasharray: 100; animation: frame-draw 950ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
+      .card-draw-1 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 460ms both; }
+      .card-draw-2 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both; }
+      .card-draw-3 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 780ms both; }
+      .card1-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both; }
+      .card2-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both; }
+      .card3-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 880ms both; }
+      .kpi-curtain-1 { transform-box: fill-box; transform-origin: left bottom; animation: curtain-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 640ms both; }
+      .kpi-curtain-2 { transform-box: fill-box; transform-origin: left bottom; animation: curtain-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 800ms both; }
+      .status-ring { transform-box: fill-box; transform-origin: center; animation: status-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite; }
+      .spark-line { stroke-dasharray: 100; animation: spark-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 760ms both; }
+      .spark-area { animation: area-rise 580ms cubic-bezier(0.22, 1, 0.36, 1) 1.75s both; }
+      .spark-end-dot { animation: fade-in 280ms cubic-bezier(0.22, 1, 0.36, 1) 1.95s both; }
+      .spark-tracer { animation: fade-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 1.8s both; }
+      .repo-bar { transform-box: fill-box; transform-origin: bottom center; }
+      .rb-0 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 880ms both; }
+      .rb-1 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both; }
+      .rb-2 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms both; }
+      .rb-3 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 1090ms both; }
+      .rb-4 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 1160ms both; }
+      .seg-0 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 940ms both; }
+      .seg-1 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 1030ms both; }
+      .seg-2 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 1120ms both; }
+      .seg-3 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 1210ms both; }
+      .seg-4 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 1300ms both; }
+      .seg-5 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 1390ms both; }
+      .bar-glint { animation: glint-sweep 7.5s cubic-bezier(0.22, 1, 0.36, 1) 1.7s infinite; }
+      .leg-0 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1120ms both; }
+      .leg-1 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1185ms both; }
+      .leg-2 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1250ms both; }
+      .leg-3 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1315ms both; }
+      .leg-4 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1380ms both; }
+      .leg-5 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1445ms both; }
       @media (prefers-reduced-motion: reduce) {
-        .card-1, .card-2, .card-3, .spark-path, .spark-dot, .lang-bar-fill,
+        .shell-draw, .card-draw-1, .card-draw-2, .card-draw-3,
+        .card1-body, .card2-body, .card3-body,
+        .kpi-curtain-1, .kpi-curtain-2, .spark-line, .spark-area, .spark-end-dot,
+        .rb-0, .rb-1, .rb-2, .rb-3, .rb-4, .seg-item,
         .leg-0, .leg-1, .leg-2, .leg-3, .leg-4, .leg-5 {
           animation: none !important;
           opacity: 1 !important;
           transform: none !important;
+          stroke-dasharray: none !important;
           stroke-dashoffset: 0 !important;
+        }
+        .status-ring, .spark-tracer, .bar-glint {
+          animation: none !important;
+          display: none !important;
         }
       }
     </style>
+    <linearGradient id="spark-area-grad-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0969DA" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0969DA" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="curtain-kpi-1-light">
+      <rect x="28" y="58" width="212" height="28" />
+    </clipPath>
+    <clipPath id="curtain-kpi-2-light">
+      <rect x="464" y="58" width="180" height="28" />
+    </clipPath>
     <clipPath id="lang-bar-clip-light">
       <rect x="32" y="214" width="676" height="8" rx="4" />
     </clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="#F4F6F9" stroke="#D4DCE6" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="#F4F6F9" />
+  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="shell-draw" />
 
-  <g opacity="1" class="card-1">
-    <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="#FFFFFF" stroke="#D4DCE6" stroke-width="1" />
-    <text x="32" y="36" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Activity, last 12 months</text>
-    <text x="32" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="600" letter-spacing="-0.6" fill="#18202A">191</text>
+  <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="#FFFFFF" />
+  <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-1" />
+  <g opacity="1" class="card1-body">
+    <circle cx="36" cy="32" r="2.5" fill="#0969DA" />
+    <circle cx="36" cy="32" r="2.5" fill="none" stroke="#0969DA" stroke-width="1" opacity="0" class="status-ring" />
+    <text x="48" y="36" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Activity, last 12 months</text>
     <text x="97" y="84" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14" font-weight="400" fill="#4A5565">contributions</text>
-    <line x1="252" y1="96" x2="412" y2="96" stroke="#D4DCE6" stroke-width="1" />
-    <path d="M 252.00,96.00 Q 255.14,96.00 256.71,96.00 Q 258.27,96.00 259.84,96.00 Q 261.41,96.00 262.98,96.00 Q 264.55,96.00 266.12,96.00 Q 267.69,96.00 269.25,96.00 Q 270.82,96.00 272.39,96.00 Q 273.96,96.00 275.53,96.00 Q 277.10,96.00 278.67,96.00 Q 280.24,96.00 281.80,96.00 Q 283.37,96.00 284.94,96.00 Q 286.51,96.00 288.08,96.00 Q 289.65,96.00 291.22,96.00 Q 292.78,96.00 294.35,96.00 Q 295.92,96.00 297.49,96.00 Q 299.06,96.00 300.63,96.00 Q 302.20,96.00 303.76,96.00 Q 305.33,96.00 306.90,96.00 Q 308.47,96.00 310.04,96.00 Q 311.61,96.00 313.18,96.00 Q 314.75,96.00 316.31,96.00 Q 317.88,96.00 319.45,96.00 Q 321.02,96.00 322.59,96.00 Q 324.16,96.00 325.73,96.00 Q 327.29,96.00 328.86,96.00 Q 330.43,96.00 332.00,96.00 Q 333.57,96.00 335.14,96.00 Q 336.71,96.00 338.27,96.00 Q 339.84,96.00 341.41,96.00 Q 342.98,96.00 344.55,96.00 Q 346.12,96.00 347.69,96.00 Q 349.25,96.00 350.82,96.00 Q 352.39,96.00 353.96,96.00 Q 355.53,96.00 357.10,96.00 Q 358.67,96.00 360.24,96.00 Q 361.80,96.00 363.37,96.00 Q 364.94,96.00 366.51,96.00 Q 368.08,96.00 369.65,96.00 Q 371.22,96.00 372.78,96.00 Q 374.35,96.00 375.92,95.23 Q 377.49,94.46 379.06,89.82 Q 380.63,85.19 382.20,88.67 Q 383.76,92.14 385.33,94.07 Q 386.90,96.00 388.47,87.89 Q 390.04,79.79 391.61,86.74 Q 393.18,93.68 394.75,72.84 Q 396.31,52.00 397.88,60.88 Q 399.45,69.75 401.02,77.09 Q 402.59,84.42 404.16,78.25 Q 405.73,72.07 407.29,82.88 Q 408.86,93.68 410.43,92.53 L 412.00,91.37" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" class="spark-path" stroke="#0969DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <circle cx="412.00" cy="91.37" r="3" opacity="1" class="spark-dot" fill="#0969DA" />
-    <text x="32" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">162 commits</text>
+    <line x1="248" y1="96" x2="412" y2="96" stroke="#D4DCE6" stroke-width="1" />
+    <path d="M 248.00,96.00 Q 251.22,96.00 252.82,96.00 Q 254.43,96.00 256.04,96.00 Q 257.65,96.00 259.25,96.00 Q 260.86,96.00 262.47,96.00 Q 264.08,96.00 265.69,96.00 Q 267.29,96.00 268.90,96.00 Q 270.51,96.00 272.12,96.00 Q 273.73,96.00 275.33,96.00 Q 276.94,96.00 278.55,96.00 Q 280.16,96.00 281.76,96.00 Q 283.37,96.00 284.98,96.00 Q 286.59,96.00 288.20,96.00 Q 289.80,96.00 291.41,96.00 Q 293.02,96.00 294.63,96.00 Q 296.24,96.00 297.84,96.00 Q 299.45,96.00 301.06,96.00 Q 302.67,96.00 304.27,96.00 Q 305.88,96.00 307.49,96.00 Q 309.10,96.00 310.71,96.00 Q 312.31,96.00 313.92,96.00 Q 315.53,96.00 317.14,96.00 Q 318.75,96.00 320.35,96.00 Q 321.96,96.00 323.57,96.00 Q 325.18,96.00 326.78,96.00 Q 328.39,96.00 330.00,96.00 Q 331.61,96.00 333.22,96.00 Q 334.82,96.00 336.43,96.00 Q 338.04,96.00 339.65,96.00 Q 341.25,96.00 342.86,96.00 Q 344.47,96.00 346.08,96.00 Q 347.69,96.00 349.29,96.00 Q 350.90,96.00 352.51,96.00 Q 354.12,96.00 355.73,96.00 Q 357.33,96.00 358.94,96.00 Q 360.55,96.00 362.16,96.00 Q 363.76,96.00 365.37,96.00 Q 366.98,96.00 368.59,96.00 Q 370.20,96.00 371.80,96.00 Q 373.41,96.00 375.02,95.23 Q 376.63,94.46 378.24,89.82 Q 379.84,85.19 381.45,88.67 Q 383.06,92.14 384.67,94.07 Q 386.27,96.00 387.88,87.89 Q 389.49,79.79 391.10,86.74 Q 392.71,93.68 394.31,72.84 Q 395.92,52.00 397.53,60.88 Q 399.14,69.75 400.75,77.09 Q 402.35,84.42 403.96,78.25 Q 405.57,72.07 407.18,82.88 Q 408.78,93.68 410.39,92.14 L 412.00,90.60 L 412.00,96.00 L 248.00,96.00 Z" opacity="1" class="spark-area" fill="url(#spark-area-grad-light)" />
+    <path d="M 248.00,96.00 Q 251.22,96.00 252.82,96.00 Q 254.43,96.00 256.04,96.00 Q 257.65,96.00 259.25,96.00 Q 260.86,96.00 262.47,96.00 Q 264.08,96.00 265.69,96.00 Q 267.29,96.00 268.90,96.00 Q 270.51,96.00 272.12,96.00 Q 273.73,96.00 275.33,96.00 Q 276.94,96.00 278.55,96.00 Q 280.16,96.00 281.76,96.00 Q 283.37,96.00 284.98,96.00 Q 286.59,96.00 288.20,96.00 Q 289.80,96.00 291.41,96.00 Q 293.02,96.00 294.63,96.00 Q 296.24,96.00 297.84,96.00 Q 299.45,96.00 301.06,96.00 Q 302.67,96.00 304.27,96.00 Q 305.88,96.00 307.49,96.00 Q 309.10,96.00 310.71,96.00 Q 312.31,96.00 313.92,96.00 Q 315.53,96.00 317.14,96.00 Q 318.75,96.00 320.35,96.00 Q 321.96,96.00 323.57,96.00 Q 325.18,96.00 326.78,96.00 Q 328.39,96.00 330.00,96.00 Q 331.61,96.00 333.22,96.00 Q 334.82,96.00 336.43,96.00 Q 338.04,96.00 339.65,96.00 Q 341.25,96.00 342.86,96.00 Q 344.47,96.00 346.08,96.00 Q 347.69,96.00 349.29,96.00 Q 350.90,96.00 352.51,96.00 Q 354.12,96.00 355.73,96.00 Q 357.33,96.00 358.94,96.00 Q 360.55,96.00 362.16,96.00 Q 363.76,96.00 365.37,96.00 Q 366.98,96.00 368.59,96.00 Q 370.20,96.00 371.80,96.00 Q 373.41,96.00 375.02,95.23 Q 376.63,94.46 378.24,89.82 Q 379.84,85.19 381.45,88.67 Q 383.06,92.14 384.67,94.07 Q 386.27,96.00 387.88,87.89 Q 389.49,79.79 391.10,86.74 Q 392.71,93.68 394.31,72.84 Q 395.92,52.00 397.53,60.88 Q 399.14,69.75 400.75,77.09 Q 402.35,84.42 403.96,78.25 Q 405.57,72.07 407.18,82.88 Q 408.78,93.68 410.39,92.14 L 412.00,90.60" pathLength="100" stroke-dashoffset="0" class="spark-line" stroke="#0969DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <circle cx="412.00" cy="90.60" r="2.5" opacity="1" class="spark-end-dot" fill="#0969DA" />
+    <g opacity="0" class="spark-tracer">
+      <circle cx="0" cy="0" r="5.5" fill="none" stroke="#0969DA" stroke-opacity="0.45" stroke-width="1" />
+      <circle cx="0" cy="0" r="2.5" fill="#0969DA" />
+      <animateMotion path="M 248.00,96.00 Q 251.22,96.00 252.82,96.00 Q 254.43,96.00 256.04,96.00 Q 257.65,96.00 259.25,96.00 Q 260.86,96.00 262.47,96.00 Q 264.08,96.00 265.69,96.00 Q 267.29,96.00 268.90,96.00 Q 270.51,96.00 272.12,96.00 Q 273.73,96.00 275.33,96.00 Q 276.94,96.00 278.55,96.00 Q 280.16,96.00 281.76,96.00 Q 283.37,96.00 284.98,96.00 Q 286.59,96.00 288.20,96.00 Q 289.80,96.00 291.41,96.00 Q 293.02,96.00 294.63,96.00 Q 296.24,96.00 297.84,96.00 Q 299.45,96.00 301.06,96.00 Q 302.67,96.00 304.27,96.00 Q 305.88,96.00 307.49,96.00 Q 309.10,96.00 310.71,96.00 Q 312.31,96.00 313.92,96.00 Q 315.53,96.00 317.14,96.00 Q 318.75,96.00 320.35,96.00 Q 321.96,96.00 323.57,96.00 Q 325.18,96.00 326.78,96.00 Q 328.39,96.00 330.00,96.00 Q 331.61,96.00 333.22,96.00 Q 334.82,96.00 336.43,96.00 Q 338.04,96.00 339.65,96.00 Q 341.25,96.00 342.86,96.00 Q 344.47,96.00 346.08,96.00 Q 347.69,96.00 349.29,96.00 Q 350.90,96.00 352.51,96.00 Q 354.12,96.00 355.73,96.00 Q 357.33,96.00 358.94,96.00 Q 360.55,96.00 362.16,96.00 Q 363.76,96.00 365.37,96.00 Q 366.98,96.00 368.59,96.00 Q 370.20,96.00 371.80,96.00 Q 373.41,96.00 375.02,95.23 Q 376.63,94.46 378.24,89.82 Q 379.84,85.19 381.45,88.67 Q 383.06,92.14 384.67,94.07 Q 386.27,96.00 387.88,87.89 Q 389.49,79.79 391.10,86.74 Q 392.71,93.68 394.31,72.84 Q 395.92,52.00 397.53,60.88 Q 399.14,69.75 400.75,77.09 Q 402.35,84.42 403.96,78.25 Q 405.57,72.07 407.18,82.88 Q 408.78,93.68 410.39,92.14 L 412.00,90.60" dur="6.5s" begin="1.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    </g>
+    <text x="32" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">163 commits</text>
     <text x="156" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">11 PRs</text>
-    <text x="252" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">19 active repos</text>
+    <text x="248" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">19 active repos</text>
+  </g>
+  <g clip-path="url(#curtain-kpi-1-light)">
+    <text x="32" y="84" opacity="1" class="tabular kpi-curtain-1" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="600" letter-spacing="-0.6" fill="#18202A">192</text>
   </g>
 
-  <g opacity="1" class="card-2">
-    <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="#FFFFFF" stroke="#D4DCE6" stroke-width="1" />
+  <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="#FFFFFF" />
+  <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-2" />
+  <g opacity="1" class="card2-body">
     <text x="468" y="36" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Repositories</text>
-    <text x="468" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="600" letter-spacing="-0.6" fill="#18202A">24</text>
     <text x="514" y="84" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14" font-weight="400" fill="#4A5565">public repos</text>
+    <line x1="652" y1="96" x2="708" y2="96" stroke="#D4DCE6" stroke-width="1" />
+    <rect x="656" y="80" width="4" height="16" rx="2" opacity="1" class="repo-bar rb-0" fill="#5E6977" fill-opacity="0.45" />
+    <rect x="668" y="68" width="4" height="28" rx="2" opacity="1" class="repo-bar rb-1" fill="#5E6977" fill-opacity="0.55" />
+    <rect x="680" y="76" width="4" height="20" rx="2" opacity="1" class="repo-bar rb-2" fill="#5E6977" fill-opacity="0.45" />
+    <rect x="692" y="58" width="4" height="38" rx="2" opacity="1" class="repo-bar rb-3" fill="#0969DA" fill-opacity="0.85" />
+    <rect x="704" y="70" width="4" height="26" rx="2" opacity="1" class="repo-bar rb-4" fill="#5E6977" fill-opacity="0.6" />
     <text x="468" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">3 followers</text>
     <text x="708" y="136" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12.5" font-weight="400" fill="#5E6977">24 owned repositories</text>
   </g>
+  <g clip-path="url(#curtain-kpi-2-light)">
+    <text x="468" y="84" opacity="1" class="tabular kpi-curtain-2" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="32" font-weight="600" letter-spacing="-0.6" fill="#18202A">24</text>
+  </g>
 
-  <g opacity="1" class="card-3">
-    <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="#FFFFFF" stroke="#D4DCE6" stroke-width="1" />
+  <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="#FFFFFF" />
+  <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-3" />
+  <g opacity="1" class="card3-body">
     <text x="32" y="196" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Top languages</text>
     <text x="708" y="196" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12" font-weight="400" fill="#5E6977">23 active codebases</text>
     <rect x="32" y="214" width="676" height="8" rx="4" fill="#E4E9F0" />
     <g clip-path="url(#lang-bar-clip-light)">
-      <g opacity="1" class="lang-bar-fill">
-        <rect x="32.00" y="214" width="219.18" height="8" fill="#2B6CB0" />
-        <rect x="251.18" y="214" width="177.02" height="8" fill="#546196" />
-        <rect x="428.20" y="214" width="93.52" height="8" fill="#B78916" />
-        <rect x="521.72" y="214" width="46.43" height="8" fill="#C54B43" />
-        <rect x="568.15" y="214" width="41.64" height="8" fill="#6D4AA8" />
-        <rect x="609.79" y="214" width="98.21" height="8" fill="#5E6977" />
-      </g>
+        <rect x="32.00" y="214" width="219.18" height="8" class="seg-item seg-0" fill="#2B6CB0" />
+        <rect x="251.18" y="214" width="177.02" height="8" class="seg-item seg-1" fill="#546196" />
+        <rect x="428.20" y="214" width="93.52" height="8" class="seg-item seg-2" fill="#B78916" />
+        <rect x="521.72" y="214" width="46.43" height="8" class="seg-item seg-3" fill="#C54B43" />
+        <rect x="568.15" y="214" width="41.64" height="8" class="seg-item seg-4" fill="#6D4AA8" />
+        <rect x="609.79" y="214" width="98.21" height="8" class="seg-item seg-5" fill="#5E6977" />
+      <polygon points="-36,210 -8,210 -22,226 -50,226" fill="#FFFFFF" fill-opacity="0.18" opacity="0" class="bar-glint" />
     </g>
     <g opacity="1" class="legend-item leg-0">
       <circle cx="37" cy="248" r="4" fill="#2B6CB0" />

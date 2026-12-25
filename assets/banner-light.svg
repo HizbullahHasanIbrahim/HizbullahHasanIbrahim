@@ -3,92 +3,286 @@
   <defs>
     <style>
       .tabular { font-variant-numeric: tabular-nums; }
-      @keyframes rise-in {
-        from { opacity: 0; transform: translateY(6px); }
-        to { opacity: 1; transform: translateY(0); }
+      @keyframes frame-draw {
+        from { stroke-dashoffset: 100; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes perimeter-run {
+        from { stroke-dashoffset: 100; }
+        to { stroke-dashoffset: 0; }
       }
       @keyframes fade-in {
         from { opacity: 0; }
         to { opacity: 1; }
       }
+      @keyframes spin-cw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spin-ccw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(-360deg); }
+      }
+      @keyframes corner-lock {
+        from { opacity: 0; transform: rotate(90deg) scale(0.6); }
+        to { opacity: 1; transform: rotate(0deg) scale(1); }
+      }
+      @keyframes curtain-rise {
+        from { transform: translateY(115%); }
+        to { transform: translateY(0%); }
+      }
+      @keyframes panel-curtain {
+        from { transform: translateY(105%); }
+        to { transform: translateY(0%); }
+      }
+      @keyframes scale-x-in {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes dot-pop {
+        from { opacity: 0; transform: scale(0); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes active-slide {
+        0% { opacity: 0; transform: translateY(-40px); }
+        18% { opacity: 1; transform: translateY(-40px); }
+        46% { opacity: 1; transform: translateY(-20px); }
+        78%, 100% { opacity: 1; transform: translateY(0px); }
+      }
       @keyframes cursor-blink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
       }
-      .anim-l1 { animation: rise-in 450ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
-      .anim-l2 { animation: rise-in 450ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both; }
-      .anim-l3 { animation: rise-in 450ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both; }
-      .anim-l4 { animation: rise-in 450ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; }
-      .anim-panel { animation: rise-in 450ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
-      .line-1 { animation: fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
-      .line-2 { animation: fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }
-      .line-3 { animation: fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both; }
-      .line-4 { animation: fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both; }
-      .line-5 { animation: fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both; }
-      .line-6 { animation: fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 640ms both; }
-      .cursor-blink { animation: cursor-blink 1.1s steps(1, end) 720ms infinite; }
+
+      .frame-draw {
+        stroke-dasharray: 100;
+        animation: frame-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+      }
+      .light-catch {
+        stroke-dasharray: 14 86;
+        animation: fade-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 1.05s both,
+                   perimeter-run 9s linear 1.05s infinite;
+      }
+      .astro-cw {
+        transform-box: view-box;
+        transform-origin: 295px 108px;
+        animation: spin-cw 36s linear infinite;
+      }
+      .astro-ccw {
+        transform-box: view-box;
+        transform-origin: 295px 108px;
+        animation: spin-ccw 54s linear infinite;
+      }
+      .reg-mark {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .reg-1 { animation: corner-lock 500ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
+      .reg-2 { animation: corner-lock 500ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both; }
+      .reg-3 { animation: corner-lock 500ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both; }
+      .reg-4 { animation: corner-lock 500ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both; }
+
+      .curtain-item {
+        transform-box: fill-box;
+        transform-origin: left bottom;
+      }
+      .c-brand { animation: curtain-rise 750ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
+      .c-name  { animation: curtain-rise 750ms cubic-bezier(0.16, 1, 0.3, 1) 230ms both; }
+      .c-role  { animation: curtain-rise 750ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both; }
+      .c-tag   { animation: curtain-rise 750ms cubic-bezier(0.16, 1, 0.3, 1) 450ms both; }
+
+      .accent-rule {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: scale-x-in 620ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+      }
+
+      .panel-reveal {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: panel-curtain 780ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+      }
+      .panel-draw {
+        stroke-dasharray: 100;
+        animation: frame-draw 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+      }
+      .win-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .wd-1 { animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both; }
+      .wd-2 { animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both; }
+      .wd-3 { animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 540ms both; }
+
+      .sweep-rect {
+        transform-box: fill-box;
+        transform-origin: left center;
+      }
+      .sweep-1 { animation: scale-x-in 420ms cubic-bezier(0.16, 1, 0.3, 1) 460ms both; }
+      .sweep-2 { animation: scale-x-in 420ms cubic-bezier(0.16, 1, 0.3, 1) 600ms both; }
+      .sweep-3 { animation: scale-x-in 420ms cubic-bezier(0.16, 1, 0.3, 1) 740ms both; }
+      .sweep-4 { animation: scale-x-in 420ms cubic-bezier(0.16, 1, 0.3, 1) 880ms both; }
+      .sweep-5 { animation: scale-x-in 420ms cubic-bezier(0.16, 1, 0.3, 1) 1020ms both; }
+      .sweep-6 { animation: scale-x-in 420ms cubic-bezier(0.16, 1, 0.3, 1) 1160ms both; }
+
+      .active-line-bar {
+        animation: active-slide 720ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both;
+      }
+      .cursor-blink {
+        animation: cursor-blink 1.05s steps(1, end) 1320ms infinite;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .anim-l1, .anim-l2, .anim-l3, .anim-l4, .anim-panel,
-        .line-1, .line-2, .line-3, .line-4, .line-5, .line-6,
-        .cursor-blink {
+        .frame-draw, .light-catch, .astro-cw, .astro-ccw,
+        .reg-1, .reg-2, .reg-3, .reg-4,
+        .c-brand, .c-name, .c-role, .c-tag, .accent-rule,
+        .panel-reveal, .panel-draw, .wd-1, .wd-2, .wd-3,
+        .sweep-1, .sweep-2, .sweep-3, .sweep-4, .sweep-5, .sweep-6,
+        .active-line-bar, .cursor-blink {
           animation: none !important;
           opacity: 1 !important;
           transform: none !important;
+          stroke-dasharray: none !important;
+          stroke-dashoffset: 0 !important;
+        }
+        .light-catch {
+          opacity: 0 !important;
         }
       }
     </style>
+
+    <clipPath id="banner-frame-clip">
+      <rect x="0.5" y="0.5" width="739" height="215" rx="16" />
+    </clipPath>
+    <clipPath id="curtain-brand">
+      <rect x="24" y="50" width="160" height="16" />
+    </clipPath>
+    <clipPath id="curtain-name">
+      <rect x="24" y="77" width="340" height="25" />
+    </clipPath>
+    <clipPath id="curtain-role">
+      <rect x="24" y="120" width="340" height="20" />
+    </clipPath>
+    <clipPath id="curtain-tag">
+      <rect x="24" y="145" width="340" height="19" />
+    </clipPath>
+    <clipPath id="panel-curtain">
+      <rect x="375.5" y="19.5" width="345" height="177" rx="12" />
+    </clipPath>
+    <clipPath id="code-sweep-1"><rect class="sweep-rect sweep-1" x="386" y="62" width="328" height="20" /></clipPath>
+    <clipPath id="code-sweep-2"><rect class="sweep-rect sweep-2" x="386" y="82" width="328" height="20" /></clipPath>
+    <clipPath id="code-sweep-3"><rect class="sweep-rect sweep-3" x="386" y="102" width="328" height="20" /></clipPath>
+    <clipPath id="code-sweep-4"><rect class="sweep-rect sweep-4" x="386" y="122" width="328" height="20" /></clipPath>
+    <clipPath id="code-sweep-5"><rect class="sweep-rect sweep-5" x="386" y="142" width="328" height="20" /></clipPath>
+    <clipPath id="code-sweep-6"><rect class="sweep-rect sweep-6" x="386" y="162" width="328" height="20" /></clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="739" height="215" rx="16" fill="#F4F6F9" stroke="#D4DCE6" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="739" height="215" rx="16" fill="#F4F6F9" />
 
-  <text x="28" y="64" opacity="1" class="anim-l1" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#0969DA">Hizhi</text>
-  <text x="28" y="100" opacity="1" class="anim-l2" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="24" font-weight="600" letter-spacing="-0.3" fill="#18202A">Hizbullah Hasan Ibrahim</text>
-  <text x="28" y="132" opacity="1" class="anim-l3" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14.5" font-weight="500" fill="#4A5565">Frontend developer &amp; UI/UX designer</text>
-  <text x="28" y="156" opacity="1" class="anim-l4" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#5E6977">Usable interfaces, clear systems, daily web apps</text>
+  <g clip-path="url(#banner-frame-clip)">
+    <line x1="295" y1="0" x2="295" y2="216" stroke="#4A5565" stroke-opacity="0.07" stroke-width="1" />
+    <line x1="120" y1="108" x2="470" y2="108" stroke="#4A5565" stroke-opacity="0.07" stroke-width="1" />
 
-  <g opacity="1" class="anim-panel">
-    <rect x="376.5" y="16.5" width="347" height="183" rx="12" fill="#FFFFFF" stroke="#D4DCE6" stroke-width="1" />
-    <line x1="377" y1="48" x2="723" y2="48" stroke="#D4DCE6" stroke-width="1" />
-
-    <circle cx="396" cy="32" r="3.5" fill="#C96B6B" />
-    <circle cx="408" cy="32" r="3.5" fill="#C49B45" />
-    <circle cx="420" cy="32" r="3.5" fill="#5A9470" />
-    <text x="708" y="36" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12" font-weight="400" fill="#5E6977">hizhi.profile.ts</text>
-
-    <g opacity="1" class="line-1" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
-      <text x="402" y="76" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">1</text>
-      <text x="416" y="76" fill="#5E6977">const</text>
-      <text x="460" y="76" font-weight="500" fill="#18202A">profile = {</text>
+    <g class="astro-ccw">
+      <circle cx="295" cy="108" r="138" stroke="#4A5565" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="4 8" />
+      <line x1="295" y1="-34" x2="295" y2="-24" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
+      <line x1="295" y1="240" x2="295" y2="250" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
+      <line x1="153" y1="108" x2="163" y2="108" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
+      <line x1="427" y1="108" x2="437" y2="108" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
     </g>
 
-    <g opacity="1" class="line-2" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
-      <text x="402" y="96" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">2</text>
-      <text x="432" y="96" fill="#0969DA">alias:</text>
-      <text x="508" y="96" fill="#18202A">'Hizhi',</text>
-    </g>
-
-    <g opacity="1" class="line-3" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
-      <text x="402" y="116" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">3</text>
-      <text x="432" y="116" fill="#0969DA">focus:</text>
-      <text x="508" y="116" fill="#18202A">'Design systems &amp; UI',</text>
-    </g>
-
-    <g opacity="1" class="line-4" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
-      <text x="402" y="136" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">4</text>
-      <text x="432" y="136" fill="#0969DA">stack:</text>
-      <text x="508" y="136" fill="#18202A">['TS', 'React', 'PHP'],</text>
-    </g>
-
-    <g opacity="1" class="line-5" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
-      <text x="402" y="156" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">5</text>
-      <text x="432" y="156" fill="#0969DA">location:</text>
-      <text x="508" y="156" fill="#18202A">'Yogyakarta'</text>
-    </g>
-
-    <g opacity="1" class="line-6" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
-      <text x="402" y="176" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">6</text>
-      <text x="416" y="176" fill="#5E6977">};</text>
-      <rect x="436" y="165" width="7" height="13" rx="1" opacity="1" class="cursor-blink" fill="#0969DA" />
+    <g class="astro-cw">
+      <circle cx="295" cy="108" r="94" stroke="#4A5565" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 10" />
+      <circle cx="295" cy="108" r="62" stroke="#0969DA" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="18 28 4 28" />
+      <line x1="248" y1="61" x2="254" y2="67" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
+      <line x1="336" y1="149" x2="342" y2="155" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
+      <line x1="342" y1="61" x2="336" y2="67" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
+      <line x1="254" y1="149" x2="248" y2="155" stroke="#4A5565" stroke-opacity="0.1" stroke-width="1" />
     </g>
   </g>
+
+  <g clip-path="url(#curtain-brand)">
+    <text x="28" y="62" opacity="1" class="curtain-item c-brand" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#0969DA">Hizhi</text>
+  </g>
+  <g clip-path="url(#curtain-name)">
+    <text x="28" y="98" opacity="1" class="curtain-item c-name" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="24" font-weight="600" letter-spacing="-0.3" fill="#18202A">Hizbullah Hasan Ibrahim</text>
+  </g>
+  <rect x="28" y="110" width="44" height="2" rx="1" opacity="1" class="accent-rule" fill="#0969DA" />
+  <g clip-path="url(#curtain-role)">
+    <text x="28" y="135" opacity="1" class="curtain-item c-role" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14.5" font-weight="500" fill="#4A5565">Frontend developer &amp; UI/UX designer</text>
+  </g>
+  <g clip-path="url(#curtain-tag)">
+    <text x="28" y="159" opacity="1" class="curtain-item c-tag" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#5E6977">Usable interfaces, clear systems, daily web apps</text>
+  </g>
+
+  <g clip-path="url(#panel-curtain)">
+    <g opacity="1" class="panel-reveal">
+      <rect x="376.5" y="20.5" width="343" height="175" rx="12" fill="#FFFFFF" />
+      <rect x="376.5" y="20.5" width="343" height="175" rx="12" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="panel-draw" />
+      <line x1="377" y1="50" x2="719" y2="50" stroke="#D4DCE6" stroke-width="1" />
+
+      <circle cx="395" cy="35" r="3.5" opacity="1" class="win-dot wd-1" fill="#C96B6B" />
+      <circle cx="407" cy="35" r="3.5" opacity="1" class="win-dot wd-2" fill="#C49B45" />
+      <circle cx="419" cy="35" r="3.5" opacity="1" class="win-dot wd-3" fill="#5A9470" />
+      <text x="704" y="39" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12" font-weight="400" fill="#5E6977">hizhi.profile.ts</text>
+
+      <rect x="384" y="102" width="328" height="20" rx="4" opacity="1" class="active-line-bar" fill="#0969DA" fill-opacity="0.08" />
+
+      <g clip-path="url(#code-sweep-1)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+        <text x="400" y="76" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">1</text>
+        <text x="414" y="76" fill="#5E6977">const</text>
+        <text x="458" y="76" font-weight="500" fill="#18202A">profile = {</text>
+      </g>
+
+      <g clip-path="url(#code-sweep-2)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+        <text x="400" y="96" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">2</text>
+        <text x="430" y="96" fill="#0969DA">alias:</text>
+        <text x="504" y="96" fill="#18202A">'Hizhi',</text>
+      </g>
+
+      <g clip-path="url(#code-sweep-3)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+        <text x="400" y="116" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">3</text>
+        <text x="430" y="116" fill="#0969DA">focus:</text>
+        <text x="504" y="116" fill="#18202A">'Design systems &amp; UI',</text>
+      </g>
+
+      <g clip-path="url(#code-sweep-4)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+        <text x="400" y="136" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">4</text>
+        <text x="430" y="136" fill="#0969DA">stack:</text>
+        <text x="504" y="136" fill="#18202A">['TS', 'React', 'PHP'],</text>
+      </g>
+
+      <g clip-path="url(#code-sweep-5)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+        <text x="400" y="156" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">5</text>
+        <text x="430" y="156" fill="#0969DA">location:</text>
+        <text x="504" y="156" fill="#18202A">'Yogyakarta'</text>
+      </g>
+
+      <g clip-path="url(#code-sweep-6)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+        <text x="400" y="176" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#5E6977">6</text>
+        <text x="414" y="176" fill="#5E6977">};</text>
+        <rect x="434" y="165" width="7" height="13" rx="1" opacity="1" class="cursor-blink" fill="#0969DA" />
+      </g>
+    </g>
+  </g>
+
+  <g opacity="1" class="reg-mark reg-1" stroke="#5E6977" stroke-opacity="0.55" stroke-width="1">
+    <line x1="8.5" y1="12" x2="15.5" y2="12" />
+    <line x1="12" y1="8.5" x2="12" y2="15.5" />
+  </g>
+  <g opacity="1" class="reg-mark reg-2" stroke="#5E6977" stroke-opacity="0.55" stroke-width="1">
+    <line x1="724.5" y1="12" x2="731.5" y2="12" />
+    <line x1="728" y1="8.5" x2="728" y2="15.5" />
+  </g>
+  <g opacity="1" class="reg-mark reg-3" stroke="#5E6977" stroke-opacity="0.55" stroke-width="1">
+    <line x1="8.5" y1="204" x2="15.5" y2="204" />
+    <line x1="12" y1="200.5" x2="12" y2="207.5" />
+  </g>
+  <g opacity="1" class="reg-mark reg-4" stroke="#5E6977" stroke-opacity="0.55" stroke-width="1">
+    <line x1="724.5" y1="204" x2="731.5" y2="204" />
+    <line x1="728" y1="200.5" x2="728" y2="207.5" />
+  </g>
+
+  <rect x="0.5" y="0.5" width="739" height="215" rx="16" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="frame-draw" />
+  <rect x="0.5" y="0.5" width="739" height="215" rx="16" fill="none" stroke="#0969DA" stroke-opacity="0.6" stroke-width="1" pathLength="100" stroke-dashoffset="0" opacity="0" class="light-catch" />
 </svg>

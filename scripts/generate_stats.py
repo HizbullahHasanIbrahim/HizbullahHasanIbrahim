@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Light and Dark GitHub stats Bento Grid SVGs with studio motion."""
+"""Generate Light and Dark GitHub stats Bento Grid SVGs with Kinetic Studio motion."""
 
 from __future__ import annotations
 
@@ -30,6 +30,8 @@ THEMES: dict[str, dict[str, object]] = {
         "text_secondary": "#9AA7B8",
         "text_muted": "#8593A5",
         "accent": "#58A6FF",
+        "area_opacity": "0.20",
+        "glint_color": "#E6EDF5",
         "bar_track": "#1F2733",
         "other_lang": "#6E7B8C",
         "lang_colors": {
@@ -52,6 +54,8 @@ THEMES: dict[str, dict[str, object]] = {
         "text_secondary": "#4A5565",
         "text_muted": "#5E6977",
         "accent": "#0969DA",
+        "area_opacity": "0.14",
+        "glint_color": "#FFFFFF",
         "bar_track": "#E4E9F0",
         "other_lang": "#5E6977",
         "lang_colors": {
@@ -266,7 +270,6 @@ def fetch_via_rest(username: str) -> dict:
     except Exception:
         pass
 
-    # Approximate trailing weekly curve from public events when GraphQL is unavailable
     weekly_counts = [0] * 52
     try:
         events = http_json(
@@ -358,34 +361,30 @@ def compute_language_segments(
     ]
 
 
-def build_sparkline_path(
+def build_sparkline_paths(
     values: list[int],
     x0: float,
     y_top: float,
     width: float,
     height: float,
-) -> tuple[str, float, float]:
-    """Build a bounded midpoint quadratic Bezier SVG path and return (d, end_x, end_y)."""
+) -> tuple[str, str, float, float]:
+    """Build bounded midpoint quadratic Bezier line & area SVG paths."""
     y_base = y_top + height
-    if not values:
-        return f"M {x0:.2f},{y_base:.2f} L {x0 + width:.2f},{y_base:.2f}", x0 + width, y_base
+    if not values or max(values) <= 0:
+        line_d = f"M {x0:.2f},{y_base:.2f} L {x0 + width:.2f},{y_base:.2f}"
+        area_d = f"{line_d} L {x0 + width:.2f},{y_base:.2f} L {x0:.2f},{y_base:.2f} Z"
+        return line_d, area_d, x0 + width, y_base
 
     max_val = max(values)
-    if max_val <= 0:
-        return f"M {x0:.2f},{y_base:.2f} L {x0 + width:.2f},{y_base:.2f}", x0 + width, y_base
-
     count = len(values)
     step = width / max(1, count - 1)
-    pts = [
-        (
-            x0 + idx * step,
-            y_base - (val / max_val) * height,
-        )
-        for idx, val in enumerate(values)
-    ]
+    pts = [(x0 + idx * step, y_base - (val / max_val) * height) for idx, val in enumerate(values)]
+
     if len(pts) == 1:
-        px, py = pts[0]
-        return f"M {x0:.2f},{py:.2f} L {x0 + width:.2f},{py:.2f}", x0 + width, py
+        py = pts[0][1]
+        line_d = f"M {x0:.2f},{py:.2f} L {x0 + width:.2f},{py:.2f}"
+        area_d = f"{line_d} L {x0 + width:.2f},{y_base:.2f} L {x0:.2f},{y_base:.2f} Z"
+        return line_d, area_d, x0 + width, py
 
     commands = [f"M {pts[0][0]:.2f},{pts[0][1]:.2f}"]
     for i in range(1, len(pts) - 1):
@@ -395,7 +394,10 @@ def build_sparkline_path(
         commands.append(f"Q {cx:.2f},{cy:.2f} {mx:.2f},{my:.2f}")
     last_x, last_y = pts[-1]
     commands.append(f"L {last_x:.2f},{last_y:.2f}")
-    return " ".join(commands), last_x, last_y
+
+    line_d = " ".join(commands)
+    area_d = f"{line_d} L {last_x:.2f},{y_base:.2f} L {pts[0][0]:.2f},{y_base:.2f} Z"
+    return line_d, area_d, last_x, last_y
 
 
 def estimate_kpi_offset(formatted_number: str) -> int:
@@ -417,7 +419,7 @@ def format_int(n: int) -> str:
 
 
 def render_stats_svg(stats: dict, theme_name: str) -> str:
-    """Render a 740x324 asymmetric Bento Grid SVG with GPU-friendly animations."""
+    """Render a 740x324 Kinetic Architectural Studio Bento Grid SVG."""
     t = THEMES[theme_name]
     langs = compute_language_segments(stats["lang_bytes"], stats["lang_colors"], t)
 
@@ -431,11 +433,11 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
     prs_lbl = f"{format_int(stats['prs_12m'])} PRs"
     repos_act_lbl = f"{format_int(stats['contributed_repos'])} active repos"
 
-    spark_d, spark_end_x, spark_end_y = build_sparkline_path(
+    spark_d, spark_area_d, spark_end_x, spark_end_y = build_sparkline_paths(
         stats.get("weekly_counts", []),
-        x0=252.0,
+        x0=248.0,
         y_top=52.0,
-        width=160.0,
+        width=164.0,
         height=44.0,
     )
 
@@ -443,7 +445,6 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
     followers_lbl = f"{format_int(followers_n)} {'follower' if followers_n == 1 else 'followers'}"
     owned_lbl = f"{format_int(stats['public_repos'])} owned repositories"
 
-    # Dynamic secondary metrics: only show stars/forks when > 0
     repo_extra_items: list[str] = []
     if stats["total_stars"] > 0:
         s_n = int(stats["total_stars"])
@@ -455,17 +456,18 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
     repo_extra_svg: list[str] = []
     if repo_extra_items:
         repo_extra_svg.append(
-            f'    <text x="468" y="114" class="tabular" style="font-variant-numeric: tabular-nums;" '
+            f'    <text x="468" y="114" class="tabular card2-body" style="font-variant-numeric: tabular-nums;" '
             f'font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="500" fill="{t["text_secondary"]}">'
             f'{html.escape(", ".join(repo_extra_items))}</text>'
         )
 
     lang_caption = f"{format_int(stats['lang_repo_count'])} active codebases"
 
-    # Language bar: x=32..708 (width=676), y=214, height=8, rx=4
+    # Cascading language bar segments: x=32..708 (width=676), y=214, height=8, rx=4
     bar_x = 32.0
     bar_total_w = 676.0
     bar_rects: list[str] = []
+    seg_css: list[str] = []
     cursor_x = bar_x
     for idx, item in enumerate(langs):
         seg_w = (
@@ -475,12 +477,18 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
         )
         if seg_w <= 0:
             continue
+        delay_ms = 940 + idx * 90
+        seg_css.append(
+            f"      .seg-{idx} {{ transform-box: fill-box; transform-origin: left center; "
+            f"animation: scale-x-in 380ms cubic-bezier(0.22, 1, 0.36, 1) {delay_ms}ms both; }}"
+        )
         bar_rects.append(
-            f'        <rect x="{cursor_x:.2f}" y="214" width="{seg_w:.2f}" height="8" fill="{html.escape(item["color"], quote=True)}" />'
+            f'        <rect x="{cursor_x:.2f}" y="214" width="{seg_w:.2f}" height="8" '
+            f'class="seg-item seg-{idx}" fill="{html.escape(item["color"], quote=True)}" />'
         )
         cursor_x += seg_w
 
-    # 3x2 Legend Grid: 3 columns of 204px with 32px gaps inside x=32..708
+    # 3x2 Legend Grid
     col_starts = [32, 268, 504]
     col_ends = [236, 472, 708]
     row_y = [252, 280]
@@ -512,94 +520,180 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
             ]
         )
 
-    clip_id = f"lang-bar-clip-{theme_name}"
+    clip_bar_id = f"lang-bar-clip-{theme_name}"
+    clip_kpi1_id = f"curtain-kpi-1-{theme_name}"
+    clip_kpi2_id = f"curtain-kpi-2-{theme_name}"
+    area_grad_id = f"spark-area-grad-{theme_name}"
+
     lines = [
         '<svg width="740" height="324" viewBox="0 0 740 324" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">',
         f'  <title id="stats-title">{html.escape(USERNAME)} GitHub activity, repositories, and top languages</title>',
         "  <defs>",
         "    <style>",
         "      .tabular { font-variant-numeric: tabular-nums; }",
-        "      @keyframes card-rise {",
-        "        from { opacity: 0; transform: translateY(8px); }",
-        "        to { opacity: 1; transform: translateY(0); }",
-        "      }",
-        "      @keyframes spark-draw {",
-        "        from { stroke-dashoffset: 1; }",
+        "      @keyframes frame-draw {",
+        "        from { stroke-dashoffset: 100; }",
         "        to { stroke-dashoffset: 0; }",
         "      }",
         "      @keyframes fade-in {",
         "        from { opacity: 0; }",
         "        to { opacity: 1; }",
         "      }",
-        "      @keyframes bar-grow {",
+        "      @keyframes rise-soft {",
+        "        from { opacity: 0; transform: translateY(6px); }",
+        "        to { opacity: 1; transform: translateY(0); }",
+        "      }",
+        "      @keyframes curtain-rise {",
+        "        from { transform: translateY(115%); }",
+        "        to { transform: translateY(0%); }",
+        "      }",
+        "      @keyframes spark-draw {",
+        "        from { stroke-dashoffset: 100; }",
+        "        to { stroke-dashoffset: 0; }",
+        "      }",
+        "      @keyframes area-rise {",
+        "        from { opacity: 0; transform: translateY(4px); }",
+        "        to { opacity: 1; transform: translateY(0); }",
+        "      }",
+        "      @keyframes status-pulse {",
+        "        0% { opacity: 0.65; transform: scale(1); }",
+        "        70% { opacity: 0; transform: scale(2.6); }",
+        "        100% { opacity: 0; transform: scale(2.6); }",
+        "      }",
+        "      @keyframes scale-x-in {",
         "        from { transform: scaleX(0); }",
         "        to { transform: scaleX(1); }",
+        "      }",
+        "      @keyframes scale-y-in {",
+        "        from { transform: scaleY(0); }",
+        "        to { transform: scaleY(1); }",
         "      }",
         "      @keyframes legend-rise {",
         "        from { opacity: 0; transform: translateY(4px); }",
         "        to { opacity: 1; transform: translateY(0); }",
         "      }",
-        "      .card-1 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }",
-        "      .card-2 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }",
-        "      .card-3 { animation: card-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }",
-        "      .spark-path { stroke-dasharray: 1; animation: spark-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }",
-        "      .spark-dot { animation: fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 1040ms both; }",
-        "      .lang-bar-fill { transform-box: fill-box; transform-origin: left center; animation: bar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }",
-        "      .leg-0 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }",
-        "      .leg-1 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 475ms both; }",
-        "      .leg-2 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 530ms both; }",
-        "      .leg-3 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 585ms both; }",
-        "      .leg-4 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 640ms both; }",
-        "      .leg-5 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 695ms both; }",
+        "      @keyframes glint-sweep {",
+        "        0% { opacity: 0; transform: translateX(0px); }",
+        "        3% { opacity: 1; transform: translateX(30px); }",
+        "        18% { opacity: 1; transform: translateX(770px); }",
+        "        20%, 100% { opacity: 0; transform: translateX(770px); }",
+        "      }",
+        "      .shell-draw { stroke-dasharray: 100; animation: frame-draw 950ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }",
+        "      .card-draw-1 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 460ms both; }",
+        "      .card-draw-2 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both; }",
+        "      .card-draw-3 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 780ms both; }",
+        "      .card1-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both; }",
+        "      .card2-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both; }",
+        "      .card3-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 880ms both; }",
+        "      .kpi-curtain-1 { transform-box: fill-box; transform-origin: left bottom; animation: curtain-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 640ms both; }",
+        "      .kpi-curtain-2 { transform-box: fill-box; transform-origin: left bottom; animation: curtain-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 800ms both; }",
+        "      .status-ring { transform-box: fill-box; transform-origin: center; animation: status-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite; }",
+        "      .spark-line { stroke-dasharray: 100; animation: spark-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 760ms both; }",
+        "      .spark-area { animation: area-rise 580ms cubic-bezier(0.22, 1, 0.36, 1) 1.75s both; }",
+        "      .spark-end-dot { animation: fade-in 280ms cubic-bezier(0.22, 1, 0.36, 1) 1.95s both; }",
+        "      .spark-tracer { animation: fade-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 1.8s both; }",
+        "      .repo-bar { transform-box: fill-box; transform-origin: bottom center; }",
+        "      .rb-0 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 880ms both; }",
+        "      .rb-1 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both; }",
+        "      .rb-2 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms both; }",
+        "      .rb-3 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 1090ms both; }",
+        "      .rb-4 { animation: scale-y-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 1160ms both; }",
+        *seg_css,
+        "      .bar-glint { animation: glint-sweep 7.5s cubic-bezier(0.22, 1, 0.36, 1) 1.7s infinite; }",
+        "      .leg-0 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1120ms both; }",
+        "      .leg-1 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1185ms both; }",
+        "      .leg-2 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1250ms both; }",
+        "      .leg-3 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1315ms both; }",
+        "      .leg-4 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1380ms both; }",
+        "      .leg-5 { animation: legend-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 1445ms both; }",
         "      @media (prefers-reduced-motion: reduce) {",
-        "        .card-1, .card-2, .card-3, .spark-path, .spark-dot, .lang-bar-fill,",
+        "        .shell-draw, .card-draw-1, .card-draw-2, .card-draw-3,",
+        "        .card1-body, .card2-body, .card3-body,",
+        "        .kpi-curtain-1, .kpi-curtain-2, .spark-line, .spark-area, .spark-end-dot,",
+        "        .rb-0, .rb-1, .rb-2, .rb-3, .rb-4, .seg-item,",
         "        .leg-0, .leg-1, .leg-2, .leg-3, .leg-4, .leg-5 {",
         "          animation: none !important;",
         "          opacity: 1 !important;",
         "          transform: none !important;",
+        "          stroke-dasharray: none !important;",
         "          stroke-dashoffset: 0 !important;",
+        "        }",
+        "        .status-ring, .spark-tracer, .bar-glint {",
+        "          animation: none !important;",
+        "          display: none !important;",
         "        }",
         "      }",
         "    </style>",
-        f'    <clipPath id="{clip_id}">',
+        f'    <linearGradient id="{area_grad_id}" x1="0" y1="0" x2="0" y2="1">',
+        f'      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["area_opacity"]}" />',
+        f'      <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0" />',
+        "    </linearGradient>",
+        f'    <clipPath id="{clip_kpi1_id}">',
+        '      <rect x="28" y="58" width="212" height="28" />',
+        "    </clipPath>",
+        f'    <clipPath id="{clip_kpi2_id}">',
+        '      <rect x="464" y="58" width="180" height="28" />',
+        "    </clipPath>",
+        f'    <clipPath id="{clip_bar_id}">',
         '      <rect x="32" y="214" width="676" height="8" rx="4" />',
         "    </clipPath>",
         "  </defs>",
         "",
-        f'  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="{t["shell_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
+        f'  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="{t["shell_bg"]}" />',
+        f'  <rect x="0.5" y="0.5" width="739" height="323" rx="16" fill="none" stroke="{t["border"]}" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="shell-draw" />',
         "",
-        '  <g opacity="1" class="card-1">',
-        f'    <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
-        f'    <text x="32" y="36" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Activity, last 12 months</text>',
-        f'    <text x="32" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="32" font-weight="600" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(contrib_str)}</text>',
+        f'  <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="{t["card_bg"]}" />',
+        f'  <rect x="12.5" y="12.5" width="419" height="143" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-1" />',
+        '  <g opacity="1" class="card1-body">',
+        f'    <circle cx="36" cy="32" r="2.5" fill="{t["accent"]}" />',
+        f'    <circle cx="36" cy="32" r="2.5" fill="none" stroke="{t["accent"]}" stroke-width="1" opacity="0" class="status-ring" />',
+        f'    <text x="48" y="36" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Activity, last 12 months</text>',
         f'    <text x="{contrib_unit_x}" y="84" font-family=\'{SANS_FONT}\' font-size="14" font-weight="400" fill="{t["text_secondary"]}">contributions</text>',
-        f'    <line x1="252" y1="96" x2="412" y2="96" stroke="{t["border"]}" stroke-width="1" />',
-        f'    <path d="{spark_d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" class="spark-path" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
-        f'    <circle cx="{spark_end_x:.2f}" cy="{spark_end_y:.2f}" r="3" opacity="1" class="spark-dot" fill="{t["accent"]}" />',
+        f'    <line x1="248" y1="96" x2="412" y2="96" stroke="{t["border"]}" stroke-width="1" />',
+        f'    <path d="{spark_area_d}" opacity="1" class="spark-area" fill="url(#{area_grad_id})" />',
+        f'    <path d="{spark_d}" pathLength="100" stroke-dashoffset="0" class="spark-line" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
+        f'    <circle cx="{spark_end_x:.2f}" cy="{spark_end_y:.2f}" r="2.5" opacity="1" class="spark-end-dot" fill="{t["accent"]}" />',
+        '    <g opacity="0" class="spark-tracer">',
+        f'      <circle cx="0" cy="0" r="5.5" fill="none" stroke="{t["accent"]}" stroke-opacity="0.45" stroke-width="1" />',
+        f'      <circle cx="0" cy="0" r="2.5" fill="{t["accent"]}" />',
+        f'      <animateMotion path="{spark_d}" dur="6.5s" begin="1.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />',
+        "    </g>",
         f'    <text x="32" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(commits_lbl)}</text>',
         f'    <text x="156" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(prs_lbl)}</text>',
-        f'    <text x="252" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(repos_act_lbl)}</text>',
+        f'    <text x="248" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(repos_act_lbl)}</text>',
+        "  </g>",
+        f'  <g clip-path="url(#{clip_kpi1_id})">',
+        f'    <text x="32" y="84" opacity="1" class="tabular kpi-curtain-1" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="32" font-weight="600" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(contrib_str)}</text>',
         "  </g>",
         "",
-        '  <g opacity="1" class="card-2">',
-        f'    <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
+        f'  <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="{t["card_bg"]}" />',
+        f'  <rect x="448.5" y="12.5" width="279" height="143" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-2" />',
+        '  <g opacity="1" class="card2-body">',
         f'    <text x="468" y="36" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Repositories</text>',
-        f'    <text x="468" y="84" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="32" font-weight="600" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(repos_str)}</text>',
         f'    <text x="{repos_unit_x}" y="84" font-family=\'{SANS_FONT}\' font-size="14" font-weight="400" fill="{t["text_secondary"]}">public repos</text>',
+        f'    <line x1="652" y1="96" x2="708" y2="96" stroke="{t["border"]}" stroke-width="1" />',
+        f'    <rect x="656" y="80" width="4" height="16" rx="2" opacity="1" class="repo-bar rb-0" fill="{t["text_muted"]}" fill-opacity="0.45" />',
+        f'    <rect x="668" y="68" width="4" height="28" rx="2" opacity="1" class="repo-bar rb-1" fill="{t["text_muted"]}" fill-opacity="0.55" />',
+        f'    <rect x="680" y="76" width="4" height="20" rx="2" opacity="1" class="repo-bar rb-2" fill="{t["text_muted"]}" fill-opacity="0.45" />',
+        f'    <rect x="692" y="58" width="4" height="38" rx="2" opacity="1" class="repo-bar rb-3" fill="{t["accent"]}" fill-opacity="0.85" />',
+        f'    <rect x="704" y="70" width="4" height="26" rx="2" opacity="1" class="repo-bar rb-4" fill="{t["text_muted"]}" fill-opacity="0.6" />',
         *repo_extra_svg,
         f'    <text x="468" y="136" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(followers_lbl)}</text>',
         f'    <text x="708" y="136" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12.5" font-weight="400" fill="{t["text_muted"]}">{html.escape(owned_lbl)}</text>',
         "  </g>",
+        f'  <g clip-path="url(#{clip_kpi2_id})">',
+        f'    <text x="468" y="84" opacity="1" class="tabular kpi-curtain-2" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="32" font-weight="600" letter-spacing="-0.6" fill="{t["text_primary"]}">{html.escape(repos_str)}</text>',
+        "  </g>",
         "",
-        '  <g opacity="1" class="card-3">',
-        f'    <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1" />',
+        f'  <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="{t["card_bg"]}" />',
+        f'  <rect x="12.5" y="172.5" width="715" height="139" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-3" />',
+        '  <g opacity="1" class="card3-body">',
         f'    <text x="32" y="196" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Top languages</text>',
         f'    <text x="708" y="196" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12" font-weight="400" fill="{t["text_muted"]}">{html.escape(lang_caption)}</text>',
         f'    <rect x="32" y="214" width="676" height="8" rx="4" fill="{t["bar_track"]}" />',
-        f'    <g clip-path="url(#{clip_id})">',
-        '      <g opacity="1" class="lang-bar-fill">',
+        f'    <g clip-path="url(#{clip_bar_id})">',
         *bar_rects,
-        "      </g>",
+        f'      <polygon points="-36,210 -8,210 -22,226 -50,226" fill="{t["glint_color"]}" fill-opacity="0.18" opacity="0" class="bar-glint" />',
         "    </g>",
         *legend_nodes,
         "  </g>",
