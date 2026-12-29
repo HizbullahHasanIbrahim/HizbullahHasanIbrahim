@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Light and Dark GitHub stats Bento Grid SVGs in Apple Liquid Glass style."""
+"""Generate Light and Dark GitHub stats Bento Grid SVGs in Apple Minimal Glass style."""
 
 from __future__ import annotations
 
@@ -24,95 +24,81 @@ MONO_FONT = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation 
 
 THEMES: dict[str, dict[str, object]] = {
     "dark": {
-        "shell_bg": "#071120",
-        "tint_col": "#08101E",
-        "tint_center": "0.44",
-        "tint_mid": "0.32",
-        "tint_edge": "0.26",
-        "rim_top": "0.90",
-        "rim_mid": "0.18",
-        "rim_bot": "0.75",
-        "men_a": "0.32",
-        "men_b": "0.14",
-        "men_c": "0.10",
-        "men_d": "0.24",
+        "shell_bg": "#111215",
+        "shell_stroke": "#FFFFFF",
+        "shell_stroke_op": "0.08",
+        "ambient_a": "#0A84FF",
+        "ambient_a_op": "0.09",
+        "ambient_b": "#1E293B",
+        "ambient_b_op": "0.05",
+        "card_top": "#1C1D22",
+        "card_bot": "#16171B",
+        "card_op": "0.88",
+        "border_top": "0.18",
+        "border_mid": "0.06",
+        "border_bot": "0.04",
         "shadow_show": False,
-        "blob_1": ("#0EA5E9", "0.52"),
-        "blob_2": ("#2563EB", "0.60"),
-        "blob_3": ("#E11D48", "0.34"),
-        "blob_4": ("#E2E8F0", "0.24"),
-        "text_primary": "#FFFFFF",
-        "text_secondary": "#E2E8F0",
-        "text_muted": "#E2E8F0",
-        "text_muted_op": "0.82",
-        "accent": "#38BDF8",
-        "accent_text": "#BAE6FD",
-        "curve_lip": "#FFFFFF",
-        "curve_lip_op": "0.65",
-        "area_opacity": "0.28",
-        "glint_color": "#FFFFFF",
-        "glint_op": "0.34",
-        "bar_track": "#FFFFFF",
-        "bar_track_op": "0.16",
-        "chip_tint": "#08101E",
-        "chip_op": "0.36",
-        "other_lang": "#94A3B8",
+        "text_primary": "#F5F5F7",
+        "text_secondary": "#A1A1A6",
+        "text_muted": "#86868B",
+        "accent": "#0A84FF",
+        "accent_text": "#409CFF",
+        "divider": "#FFFFFF",
+        "divider_op": "0.09",
+        "grid_op": "0.06",
+        "base_op": "0.14",
+        "area_op": "0.16",
+        "track": "#FFFFFF",
+        "track_op": "0.10",
+        "other_lang": "#86868B",
         "lang_colors": {
-            "TypeScript": "#38BDF8",
-            "PHP": "#818CF8",
-            "JavaScript": "#FBBF24",
-            "Blade": "#FB7185",
-            "CSS": "#A78BFA",
-            "Astro": "#FB923C",
-            "Vue": "#60A5FA",
-            "HTML": "#F43F5E",
-            "Python": "#60A5FA",
+            "TypeScript": "#0A84FF",
+            "PHP": "#6E79B8",
+            "JavaScript": "#D4AE4E",
+            "Blade": "#D46A64",
+            "CSS": "#8E73C7",
+            "Astro": "#D9824C",
+            "Vue": "#5C9E82",
+            "HTML": "#CF6B57",
+            "Python": "#568BC2",
         },
     },
     "light": {
-        "shell_bg": "#DCEEFF",
-        "tint_col": "#FFFFFF",
-        "tint_center": "0.44",
-        "tint_mid": "0.30",
-        "tint_edge": "0.24",
-        "rim_top": "0.95",
-        "rim_mid": "0.28",
-        "rim_bot": "0.82",
-        "men_a": "0.72",
-        "men_b": "0.32",
-        "men_c": "0.24",
-        "men_d": "0.55",
+        "shell_bg": "#F5F5F7",
+        "shell_stroke": "#000000",
+        "shell_stroke_op": "0.07",
+        "ambient_a": "#E0EEFF",
+        "ambient_a_op": "0.35",
+        "ambient_b": "#E0EEFF",
+        "ambient_b_op": "0.15",
+        "card_top": "#FFFFFF",
+        "card_bot": "#FFFFFF",
+        "card_top_op": "0.86",
+        "card_bot_op": "0.94",
         "shadow_show": True,
-        "blob_1": ("#38BDF8", "0.56"),
-        "blob_2": ("#3B82F6", "0.45"),
-        "blob_3": ("#FB7185", "0.34"),
-        "blob_4": ("#FFFFFF", "0.80"),
-        "text_primary": "#0B1324",
-        "text_secondary": "#1E293B",
-        "text_muted": "#334155",
-        "text_muted_op": "1",
-        "accent": "#0284C7",
-        "accent_text": "#075985",
-        "curve_lip": "#FFFFFF",
-        "curve_lip_op": "0.88",
-        "area_opacity": "0.24",
-        "glint_color": "#FFFFFF",
-        "glint_op": "0.55",
-        "bar_track": "#0B1324",
-        "bar_track_op": "0.10",
-        "chip_tint": "#FFFFFF",
-        "chip_op": "0.42",
-        "other_lang": "#64748B",
+        "text_primary": "#1D1D1F",
+        "text_secondary": "#6E6E73",
+        "text_muted": "#6E6E73",
+        "accent": "#0071E3",
+        "accent_text": "#0071E3",
+        "divider": "#000000",
+        "divider_op": "0.08",
+        "grid_op": "0.06",
+        "base_op": "0.14",
+        "area_op": "0.14",
+        "track": "#000000",
+        "track_op": "0.07",
+        "other_lang": "#86868B",
         "lang_colors": {
-            "TypeScript": "#0284C7",
-            "PHP": "#4F46E5",
-            "JavaScript": "#D97706",
-            "Blade": "#E11D48",
-            "CSS": "#7C3AED",
-            "Astro": "#EA580C",
-            "Vue": "#2563EB",
-            "HTML": "#DC2626",
-            "Python": "#2563EB",
+            "TypeScript": "#0071E3",
+            "PHP": "#546099",
+            "JavaScript": "#C29327",
+            "Blade": "#C9524C",
+            "CSS": "#7657B5",
+            "Astro": "#CC6B33",
+            "Vue": "#428569",
+            "HTML": "#C45743",
+            "Python": "#3B70A6",
         },
     },
 }
@@ -236,7 +222,7 @@ def fetch_via_graphql(username: str, token: str) -> dict:
             lang_repo_count += 1
         for edge in edges:
             name = edge["node"]["name"]
-            color = edge["node"].get("color") or "#94A3B8"
+            color = edge["node"].get("color") or "#86868B"
             lang_bytes[name] += int(edge["size"])
             lang_colors[name] = color
 
@@ -296,7 +282,7 @@ def fetch_via_rest(username: str) -> dict:
             lang_repo_count += 1
         for name, size in langs.items():
             lang_bytes[name] += int(size)
-            lang_colors[name] = "#94A3B8"
+            lang_colors[name] = "#86868B"
 
     now = dt.datetime.now(dt.timezone.utc)
     since_date = (now - dt.timedelta(days=365)).strftime("%Y-%m-%d")
@@ -414,7 +400,7 @@ def build_odometer_svg(
     fill_color: str,
     base_delay_ms: int,
 ) -> tuple[list[str], list[str], float]:
-    """Build vertical mechanical odometer columns ending inline at the real digit."""
+    """Build clean 4-step vertical odometer columns locking onto the final digit."""
     step_h = 40
     digit_w = 21.0
     comma_w = 9.0
@@ -426,21 +412,20 @@ def build_odometer_svg(
     for ch in formatted_value:
         if ch.isdigit():
             target = int(ch)
-            strip_digits = [(target - 6 + k) % 10 for k in range(7)]
+            strip_digits = [(target - 3 + k) % 10 for k in range(4)]
             clip_id = f"{prefix_id}-clip-{digit_idx}"
             clip_defs.append(
                 f'    <clipPath id="{clip_id}">'
                 f'<rect x="{cursor_x - 1:.1f}" y="{baseline_y - 32:.1f}" width="{digit_w + 2:.1f}" height="{step_h:.1f}" />'
                 f"</clipPath>"
             )
-            dur_ms = 1360 + min(digit_idx, 3) * 120
-            delay_ms = base_delay_ms + digit_idx * 110
+            delay_ms = base_delay_ms + digit_idx * 90
             elements.append(f'  <g clip-path="url(#{clip_id})">')
             elements.append(
-                f'    <g class="odo-col" style="animation: odo-roll {dur_ms}ms cubic-bezier(0.16, 1, 0.3, 1) {delay_ms}ms both;">'
+                f'    <g class="odo-col" style="animation: odo-roll 1000ms cubic-bezier(0.22, 1, 0.36, 1) {delay_ms}ms both;">'
             )
             for pos, d in enumerate(strip_digits):
-                y_pos = baseline_y - (6 - pos) * step_h
+                y_pos = baseline_y - (3 - pos) * step_h
                 elements.append(
                     f'      <text x="{cursor_x + digit_w / 2:.1f}" y="{y_pos:.1f}" text-anchor="middle" '
                     f'class="tabular" style="font-variant-numeric: tabular-nums;" '
@@ -522,36 +507,36 @@ def build_monotone_cubic_paths(
     return line_d, area_d, xs[-1], ys[-1], peak_x, peak_y, max_val
 
 
-def render_optical_glass_rect(
+def render_apple_card(
     x: float,
     y: float,
     w: float,
     h: float,
     rx: float,
-    clip_id: str,
     theme: dict[str, object],
     theme_name: str,
 ) -> list[str]:
-    """Emit 4-layer Apple Liquid Glass rect: refracted <use>, clear tint, meniscus, razor rim."""
-    cx = x + w / 2.0
-    cy = y + h / 2.0
+    """Emit clean Apple Minimal Glass card surface and 1px hairline border."""
     out: list[str] = []
-    if theme["shadow_show"]:
-        out.append(f'    <rect x="{x + 0.5:.1f}" y="{y + 4.5:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="#0B1324" fill-opacity="0.05" />')
-        out.append(f'    <rect x="{x + 0.5:.1f}" y="{y + 2.0:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx:.1f}" fill="#0B1324" fill-opacity="0.05" />')
-
-    out.extend([
-        f'    <g clip-path="url(#{clip_id})">',
-        f'      <g filter="url(#refract-blur-{theme_name})">',
-        f'        <use href="#liquid-scene" transform="translate({cx:.1f}, {cy:.1f}) scale(1.08) translate({-cx:.1f}, {-cy:.1f})" />',
-        "      </g>",
-        f'      <rect x="{x + 0.5:.1f}" y="{y + 0.5:.1f}" width="{w - 1:.1f}" height="{h - 1:.1f}" rx="{rx:.1f}" fill="url(#clear-tint-{theme_name})" />',
-        f'      <rect x="{x + 0.5:.1f}" y="{y + 0.5:.1f}" width="{w - 1:.1f}" height="{h - 1:.1f}" rx="{rx:.1f}" fill="none" stroke="url(#meniscus-{theme_name})" stroke-width="9" />',
-        "    </g>",
-    ])
     if theme_name == "light":
-        out.append(f'    <rect x="{x + 0.5:.1f}" y="{y + 0.5:.1f}" width="{w - 1:.1f}" height="{h - 1:.1f}" rx="{rx:.1f}" fill="none" stroke="#0B1324" stroke-opacity="0.08" stroke-width="1" />')
-    out.append(f'    <rect x="{x + 0.5:.1f}" y="{y + 0.5:.1f}" width="{w - 1:.1f}" height="{h - 1:.1f}" rx="{rx:.1f}" fill="none" stroke="url(#razor-rim-{theme_name})" stroke-width="1.4" />')
+        out.append(
+            f'    <rect x="{x + 0.5:.1f}" y="{y + 2.5:.1f}" width="{w - 1:.1f}" height="{h - 1:.1f}" '
+            f'rx="{rx:.1f}" fill="#000000" fill-opacity="0.04" />'
+        )
+        out.append(
+            f'    <rect x="{x + 0.5:.1f}" y="{y + 0.5:.1f}" width="{w - 1:.1f}" height="{h - 1:.1f}" '
+            f'rx="{rx:.1f}" fill="url(#card-fill-light)" stroke="#000000" stroke-opacity="0.08" stroke-width="1" />'
+        )
+        out.append(
+            f'    <path d="M {x + rx:.1f} {y + 1.5:.1f} L {x + w - rx:.1f} {y + 1.5:.1f}" '
+            f'fill="none" stroke="#FFFFFF" stroke-width="1" />'
+        )
+    else:
+        out.append(
+            f'    <rect x="{x + 0.5:.1f}" y="{y + 0.5:.1f}" width="{w - 1:.1f}" height="{h - 1:.1f}" '
+            f'rx="{rx:.1f}" fill="url(#card-fill-dark)" fill-opacity="{theme["card_op"]}" '
+            f'stroke="url(#card-border-dark)" stroke-width="1" />'
+        )
     return out
 
 
@@ -561,7 +546,7 @@ def format_int(n: int) -> str:
 
 
 def render_stats_svg(stats: dict, theme_name: str) -> str:
-    """Render a 740x368 Apple-style Liquid Glass Bento Grid SVG."""
+    """Render a 740x348 Apple Minimal Glass Bento Grid SVG."""
     t = THEMES[theme_name]
     langs = compute_language_segments(stats["lang_bytes"], stats["lang_colors"], t)
 
@@ -569,20 +554,33 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
     repos_str = format_int(stats["public_repos"])
 
     odo1_clips, odo1_els, odo1_end_x = build_odometer_svg(
-        contrib_str, f"odo-c-{theme_name}", x_start=30.0, baseline_y=86.0,
-        fill_color=str(t["text_primary"]), base_delay_ms=260,
+        contrib_str, f"odo-c-{theme_name}", x_start=32.0, baseline_y=86.0,
+        fill_color=str(t["text_primary"]), base_delay_ms=160,
     )
     odo2_clips, odo2_els, odo2_end_x = build_odometer_svg(
-        repos_str, f"odo-r-{theme_name}", x_start=470.0, baseline_y=86.0,
-        fill_color=str(t["text_primary"]), base_delay_ms=380,
+        repos_str, f"odo-r-{theme_name}", x_start=468.0, baseline_y=86.0,
+        fill_color=str(t["text_primary"]), base_delay_ms=250,
     )
-    contrib_unit_x = odo1_end_x + 7
-    repos_unit_x = odo2_end_x + 7
+    contrib_unit_x = odo1_end_x + 8
+    repos_unit_x = odo2_end_x + 8
 
-    # Card 1 Liquid Activity Wave: x=244..418 (w=174), y=54..154 (h=100)
+    # Dynamic aligned 1-row metrics below contributions KPI
+    commits_val = format_int(stats["commits_12m"])
+    prs_val = format_int(stats["prs_12m"])
+    repos_act_val = format_int(stats["contributed_repos"])
+
+    m1_x = 32.0
+    m1_w = max(48.0, len(commits_val) * 9.5 + 12.0)
+    div1_x = m1_x + m1_w + 8.0
+    m2_x = div1_x + 12.0
+    m2_w = max(26.0, len(prs_val) * 9.5 + 8.0)
+    div2_x = m2_x + m2_w + 8.0
+    m3_x = div2_x + 12.0
+
+    # Card 1 52-week smooth cubic Bezier chart: x=240..416 (w=176), y=52..142 (h=90)
     raw_weekly = list(stats.get("weekly_counts", []))
     weekly_52 = ([0] * (52 - len(raw_weekly)) + raw_weekly)[-52:]
-    chart_x0, chart_y_top, chart_w, chart_h = 244.0, 54.0, 174.0, 100.0
+    chart_x0, chart_y_top, chart_w, chart_h = 240.0, 52.0, 176.0, 90.0
     spark_d, spark_area_d, spark_end_x, spark_end_y, peak_x, peak_y, peak_val = build_monotone_cubic_paths(
         weekly_52, x0=chart_x0, y_top=chart_y_top, width=chart_w, height=chart_h
     )
@@ -596,33 +594,14 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
         peak_anchor = "start"
     peak_lbl_y = max(chart_y_top + 10, peak_y + 3)
 
-    max_w = max(weekly_52) if weekly_52 else 0
-    bar_step = chart_w / 52.0
-    freq_bars: list[str] = []
-    for idx, val in enumerate(weekly_52):
-        ratio = (val / max_w) if max_w > 0 else 0.0
-        bh = max(4.0, ratio * chart_h) if val > 0 else 2.2
-        bx = chart_x0 + idx * bar_step + 0.4
-        by = (chart_y_top + chart_h) - bh
-        op = "0.28" if val > 0 else "0.10"
-        delay_ms = 340 + idx * 16
-        breath_delay = f"{(1.8 + (idx % 12) * 0.16):.2f}s"
-        freq_bars.append(
-            f'    <rect x="{bx:.2f}" y="{by:.2f}" width="2.4" height="{bh:.2f}" rx="1.2" '
-            f'fill="{t["accent"]}" fill-opacity="{op}" class="freq-bar" '
-            f'style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) {delay_ms}ms both, '
-            f'freq-breath 4.6s ease-in-out {breath_delay} infinite;" />'
-        )
-
-    # Card 2: Circular iOS Control Center Glass Widget (cx=658, cy=136, r=44)
+    # Card 2: Apple Activity-style Minimal Ring Gauge (cx=664, cy=130, r=32)
     public_n = max(1, int(stats["public_repos"]))
     active_n = min(public_n, int(stats["lang_repo_count"]))
     active_pct = (active_n / public_n) * 100.0
-    cc_cx, cc_cy, cc_r = 658.0, 136.0, 44.0
-    gauge_r = 32.0
-    arc_angle_rad = math.radians(-90.0 + (active_pct / 100.0) * 360.0)
-    tip_x = cc_cx + gauge_r * math.cos(arc_angle_rad)
-    tip_y = cc_cy + gauge_r * math.sin(arc_angle_rad)
+    gauge_cx, gauge_cy, gauge_r = 664.0, 130.0, 32.0
+    circumference = 2.0 * math.pi * gauge_r
+    filled_len = circumference * (active_pct / 100.0)
+    gauge_offset = max(0.0, circumference - filled_len)
 
     followers_n = int(stats["followers"])
     followers_lbl = f"{format_int(followers_n)} {'follower' if followers_n == 1 else 'followers'}"
@@ -646,12 +625,12 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
 
     lang_caption = f"{format_int(stats['lang_repo_count'])} active codebases"
 
-    # Card 3: Clear Liquid Crystal Tube (height=14, rx=7, x=32..708)
+    # Card 3: Clean Top Languages Bar (height=8, rx=4, 2px gaps, x=32..708)
     bar_x = 32.0
-    bar_y = 252.0
-    bar_h = 14.0
+    bar_y = 240.0
+    bar_h = 8.0
     bar_total_w = 676.0
-    gap_px = 1.5
+    gap_px = 2.0
     n_langs = len(langs)
     avail_w = bar_total_w - gap_px * max(0, n_langs - 1)
     bar_rects: list[str] = []
@@ -663,10 +642,10 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
             if idx == n_langs - 1
             else max(2.0, round(avail_w * (item["pct"] / 100.0), 2))
         )
-        delay_ms = 640 + idx * 95
+        delay_ms = 420 + idx * 70
         seg_css.append(
             f"      .seg-{idx} {{ transform-box: fill-box; transform-origin: left center; "
-            f"animation: scale-x-in 820ms cubic-bezier(0.22, 1, 0.36, 1) {delay_ms}ms both; }}"
+            f"animation: scale-x-in 700ms cubic-bezier(0.22, 1, 0.36, 1) {delay_ms}ms both; }}"
         )
         bar_rects.append(
             f'        <rect x="{cursor_x:.2f}" y="{bar_y:.1f}" width="{seg_w:.2f}" height="{bar_h:.1f}" '
@@ -674,53 +653,46 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
         )
         cursor_x += seg_w + gap_px
 
-    # Legend 3x2 with #1 Clear Glass Pill + mini crystal capsules (height=4, rx=2)
+    # Precise 3x2 Legend Grid (no oval pills)
     col_starts = [32, 268, 504]
     col_widths = [204, 204, 204]
     col_ends = [236, 472, 708]
-    row_y = [294, 330]
+    row_y = [276, 308]
     legend_nodes: list[str] = []
     for idx, item in enumerate(langs[:6]):
         col = idx % 3
         row = idx // 3
         x_col = col_starts[col]
         w_col = col_widths[col]
-        cx = x_col + 6
+        cx = x_col + 3.5
         cy = row_y[row] - 4
-        name_x = x_col + 17
+        name_x = x_col + 14
         pct_x = col_ends[col]
         y_text = row_y[row]
         mini_y = y_text + 8
         mini_fill_w = max(4.0, round(w_col * (item["pct"] / 100.0), 2))
-        mini_delay = 920 + idx * 90
-
-        primary_chip = ""
-        if idx == 0:
-            primary_chip = (
-                f'\n      <rect x="{x_col - 6}" y="{y_text - 14.5}" width="112" height="21" rx="10.5" '
-                f'fill="{t["chip_tint"]}" fill-opacity="{t["chip_op"]}" stroke="url(#razor-rim-{theme_name})" stroke-width="1" />'
-            )
+        item_delay = 560 + idx * 55
+        mini_delay = 640 + idx * 60
 
         legend_nodes.extend(
             [
-                f'    <g opacity="1" class="leg-item" style="animation: legend-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) {880 + idx * 70}ms both;">{primary_chip}',
-                f'      <circle cx="{cx}" cy="{cy}" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) {880 + idx * 70}ms both;" fill="{html.escape(item["color"], quote=True)}" />',
-                f'      <circle cx="{cx - 1.1}" cy="{cy - 1.1}" r="1.1" fill="#FFFFFF" fill-opacity="0.88" />',
+                f'    <g opacity="1" class="leg-item" style="animation: fade-in 420ms cubic-bezier(0.22, 1, 0.36, 1) {item_delay}ms both;">',
+                f'      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.5" fill="{html.escape(item["color"], quote=True)}" />',
                 (
                     f'      <text x="{name_x}" y="{y_text}" font-family=\'{SANS_FONT}\' '
-                    f'font-size="13" font-weight="{"600" if idx == 0 else "500"}" fill="{t["text_primary"]}">'
+                    f'font-size="13" font-weight="500" fill="{t["text_primary"]}">'
                     f'{html.escape(item["name"])}</text>'
                 ),
                 (
                     f'      <text x="{pct_x}" y="{y_text}" text-anchor="end" class="tabular" '
                     f'style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' '
-                    f'font-size="12.5" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">'
+                    f'font-size="12.5" font-weight="400" fill="{t["text_muted"]}">'
                     f'{item["label_pct"]:.1f}%</text>'
                 ),
-                f'      <rect x="{x_col}" y="{mini_y}" width="{w_col}" height="4" rx="2" fill="{t["bar_track"]}" fill-opacity="{t["bar_track_op"]}" />',
+                f'      <rect x="{x_col}" y="{mini_y}" width="{w_col}" height="3" rx="1.5" fill="{t["track"]}" fill-opacity="{t["track_op"]}" />',
                 (
-                    f'      <rect x="{x_col}" y="{mini_y}" width="{mini_fill_w:.2f}" height="4" rx="2" '
-                    f'class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.22, 1, 0.36, 1) {mini_delay}ms both;" '
+                    f'      <rect x="{x_col}" y="{mini_y}" width="{mini_fill_w:.2f}" height="3" rx="1.5" '
+                    f'class="mini-bar" style="animation: scale-x-in 650ms cubic-bezier(0.22, 1, 0.36, 1) {mini_delay}ms both;" '
                     f'fill="{html.escape(item["color"], quote=True)}" />'
                 ),
                 "    </g>",
@@ -728,250 +700,161 @@ def render_stats_svg(stats: dict, theme_name: str) -> str:
         )
 
     shell_clip_id = f"stats-shell-clip-{theme_name}"
-    c1_clip_id = f"card1-clip-{theme_name}"
-    c2_clip_id = f"card2-clip-{theme_name}"
-    c3_clip_id = f"card3-clip-{theme_name}"
-    cc_clip_id = f"cc-circle-clip-{theme_name}"
     clip_bar_id = f"lang-bar-clip-{theme_name}"
     area_grad_id = f"spark-area-grad-{theme_name}"
-    tube_hl_id = f"tube-highlight-{theme_name}"
 
-    b1_col, b1_op = t["blob_1"]  # type: ignore[misc]
-    b2_col, b2_op = t["blob_2"]  # type: ignore[misc]
-    b3_col, b3_op = t["blob_3"]  # type: ignore[misc]
-    b4_col, b4_op = t["blob_4"]  # type: ignore[misc]
-    outer_stroke = "#0B1324" if theme_name == "light" else "#FFFFFF"
+    if theme_name == "dark":
+        card_defs = [
+            f'    <linearGradient id="card-fill-dark" x1="0" y1="0" x2="0" y2="1">',
+            f'      <stop offset="0%" stop-color="{t["card_top"]}" />',
+            f'      <stop offset="100%" stop-color="{t["card_bot"]}" />',
+            "    </linearGradient>",
+            f'    <linearGradient id="card-border-dark" x1="0" y1="0" x2="0" y2="1">',
+            f'      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="{t["border_top"]}" />',
+            f'      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="{t["border_mid"]}" />',
+            f'      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="{t["border_bot"]}" />',
+            "    </linearGradient>",
+        ]
+    else:
+        card_defs = [
+            f'    <linearGradient id="card-fill-light" x1="0" y1="0" x2="0" y2="1">',
+            f'      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="{t["card_top_op"]}" />',
+            f'      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="{t["card_bot_op"]}" />',
+            "    </linearGradient>",
+        ]
 
     lines = [
-        '<svg width="740" height="368" viewBox="0 0 740 368" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">',
+        '<svg width="740" height="348" viewBox="0 0 740 348" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title">',
         f'  <title id="stats-title">{html.escape(USERNAME)} GitHub activity, repositories, and top languages</title>',
         "  <defs>",
         "    <style>",
         "      .tabular { font-variant-numeric: tabular-nums; }",
-        "      @keyframes caustic-a { 0% { transform: translate(-45px, -20px) rotate(-6deg) scale(1); } 50% { transform: translate(85px, 32px) rotate(10deg) scale(1.10); } 100% { transform: translate(-20px, 38px) rotate(-4deg) scale(0.95); } }",
-        "      @keyframes caustic-b { 0% { transform: translate(38px, 24px) rotate(8deg) scale(1.04); } 50% { transform: translate(-78px, -28px) rotate(-10deg) scale(0.94); } 100% { transform: translate(48px, -14px) rotate(5deg) scale(1.07); } }",
-        "      @keyframes caustic-c { 0% { transform: translate(-12px, 8px) rotate(0deg) scale(1); } 50% { transform: translate(52px, -26px) rotate(12deg) scale(1.08); } 100% { transform: translate(-38px, 22px) rotate(-8deg) scale(0.96); } }",
-        "      @keyframes caustic-d { 0% { transform: translate(0px, 0px) rotate(-4deg) scale(1); } 50% { transform: translate(-48px, 24px) rotate(8deg) scale(1.06); } 100% { transform: translate(42px, -20px) rotate(-6deg) scale(0.98); } }",
-        "      @keyframes rim-glide { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }",
+        "      @keyframes ambient-breathe { 0% { opacity: 0.76; transform: translate(0px, 0px) scale(1); } 100% { opacity: 1; transform: translate(-12px, 8px) scale(1.06); } }",
+        "      @keyframes card-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }",
+        "      @keyframes odo-roll { from { transform: translateY(120px); } to { transform: translateY(0px); } }",
+        "      @keyframes spark-draw {",
+        "        0% { stroke-dasharray: 100 100; stroke-dashoffset: 100; }",
+        "        99% { stroke-dasharray: 100 100; stroke-dashoffset: 0; }",
+        "        100% { stroke-dasharray: none; stroke-dashoffset: 0; }",
+        "      }",
+        "      @keyframes area-in { from { opacity: 0; } to { opacity: 1; } }",
         "      @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }",
-        "      @keyframes fluid-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }",
-        "      @keyframes odo-roll { from { transform: translateY(240px); } to { transform: translateY(0px); } }",
-        "      @keyframes freq-rise { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }",
-        "      @keyframes freq-breath { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.86); } }",
-        "      @keyframes spark-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }",
-        "      @keyframes area-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }",
-        "      @keyframes status-pulse { 0% { opacity: 0.72; transform: scale(1); } 75% { opacity: 0; transform: scale(2.8); } 100% { opacity: 0; transform: scale(2.8); } }",
-        "      @keyframes water-ripple { 0% { opacity: 0.65; transform: scale(0.8); } 100% { opacity: 0; transform: scale(2.8); } }",
-        f"      @keyframes gauge-fill {{ from {{ stroke-dashoffset: 100; }} to {{ stroke-dashoffset: {100.0 - active_pct:.2f}; }} }}",
+        f"      @keyframes gauge-fill {{ from {{ stroke-dashoffset: {circumference:.2f}; }} to {{ stroke-dashoffset: {gauge_offset:.2f}; }} }}",
         "      @keyframes scale-x-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }",
-        "      @keyframes dot-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }",
-        "      @keyframes legend-rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }",
-        "      @keyframes glass-glint { 0% { opacity: 0; transform: translateX(0px); } 5% { opacity: 1; transform: translateX(40px); } 25% { opacity: 1; transform: translateX(790px); } 28%, 100% { opacity: 0; transform: translateX(790px); } }",
         "",
-        "      .s-blob-1 { transform-box: fill-box; transform-origin: center; animation: caustic-a 15s ease-in-out infinite alternate; }",
-        "      .s-blob-2 { transform-box: fill-box; transform-origin: center; animation: caustic-b 19s ease-in-out infinite alternate; }",
-        "      .s-blob-3 { transform-box: fill-box; transform-origin: center; animation: caustic-c 22s ease-in-out infinite alternate; }",
-        "      .s-blob-4 { transform-box: fill-box; transform-origin: center; animation: caustic-d 24s ease-in-out infinite alternate; }",
-        "      .rim-sheen { stroke-dasharray: 20 80; animation: fade-in 500ms ease 500ms both, rim-glide 8.5s ease-in-out 500ms infinite; }",
-        "      .card1-wrap { animation: fluid-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }",
-        "      .card2-wrap { animation: fluid-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }",
-        "      .card3-wrap { animation: fluid-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both; }",
-        "      .freq-bar { transform-box: fill-box; transform-origin: bottom center; }",
-        "      .status-ring { transform-box: fill-box; transform-origin: center; animation: status-pulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite; }",
-        "      .ripple-1 { transform-box: fill-box; transform-origin: center; animation: water-ripple 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.7s infinite; }",
-        "      .ripple-2 { transform-box: fill-box; transform-origin: center; animation: water-ripple 3.2s cubic-bezier(0.22, 1, 0.36, 1) 2.5s infinite; }",
-        "      .spark-line { stroke-dasharray: 100; animation: spark-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 520ms both; }",
-        "      .spark-lip { stroke-dasharray: 100; animation: spark-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 560ms both; }",
-        "      .spark-area { animation: area-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 1.45s both; }",
-        "      .spark-end-dot { animation: fade-in 300ms ease 1.65s both; }",
-        "      .pearl-bead { animation: fade-in 320ms ease 1.7s both; }",
-        f"      .gauge-arc {{ stroke-dasharray: {active_pct:.2f} 100; stroke-dashoffset: {100.0 - active_pct:.2f}; animation: gauge-fill 1.4s cubic-bezier(0.16, 1, 0.3, 1) 520ms both; }}",
-        "      .gauge-tip { animation: fade-in 320ms ease 1.75s both; }",
+        "      .ambient-glow { transform-box: fill-box; transform-origin: center; animation: ambient-breathe 14s ease-in-out infinite alternate; }",
+        "      .card1-wrap { animation: card-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }",
+        "      .card2-wrap { animation: card-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both; }",
+        "      .card3-wrap { animation: card-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both; }",
+        "      .spark-line { animation: spark-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) 260ms both; }",
+        "      .spark-area { animation: area-in 650ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both; }",
+        "      .spark-dot { animation: fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 1.25s both; }",
+        "      .spark-glider { animation: fade-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 1.35s both; }",
+        "      .gauge-arc { animation: gauge-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }",
         *seg_css,
-        "      .dual-glint { animation: glass-glint 6s cubic-bezier(0.22, 1, 0.36, 1) 1.6s infinite; }",
-        "      .leg-dot { transform-box: fill-box; transform-origin: center; }",
         "      .mini-bar { transform-box: fill-box; transform-origin: left center; }",
         "      @media (prefers-reduced-motion: reduce) {",
-        "        .rim-sheen, .status-ring, .ripple-1, .ripple-2, .pearl-bead, .dual-glint {",
-        "          animation: none !important;",
-        "          opacity: 0 !important;",
-        "          display: none !important;",
-        "        }",
-        "        .s-blob-1, .s-blob-2, .s-blob-3, .s-blob-4,",
-        "        .card1-wrap, .card2-wrap, .card3-wrap, .odo-col, .freq-bar,",
-        "        .spark-line, .spark-lip, .spark-area, .spark-end-dot,",
-        "        .gauge-arc, .gauge-tip, .seg-item, .leg-item, .leg-dot, .mini-bar {",
+        "        .spark-glider { animation: none !important; opacity: 0 !important; display: none !important; }",
+        "        .ambient-glow, .card1-wrap, .card2-wrap, .card3-wrap, .odo-col,",
+        "        .spark-line, .spark-area, .spark-dot, .seg-item, .leg-item, .mini-bar {",
         "          animation: none !important;",
         "          opacity: 1 !important;",
         "          transform: none !important;",
         "          stroke-dasharray: none !important;",
         "          stroke-dashoffset: 0 !important;",
         "        }",
+        f"        .gauge-arc {{ animation: none !important; stroke-dasharray: {circumference:.2f} !important; stroke-dashoffset: {gauge_offset:.2f} !important; }}",
         "      }",
         "    </style>",
         "",
-        "    <!-- Max 2 Static Blur Filters: Backdrop (18) + Refracted Lens (7) -->",
-        f'    <filter id="backdrop-blur-{theme_name}" x="-20%" y="-20%" width="140%" height="140%">',
-        '      <feGaussianBlur stdDeviation="18" />',
-        "    </filter>",
-        f'    <filter id="refract-blur-{theme_name}" x="-15%" y="-15%" width="130%" height="130%">',
-        '      <feGaussianBlur stdDeviation="7" />',
-        "    </filter>",
-        "",
-        "    <!-- Shared Vivid Liquid Caustic Scene -->",
-        '    <g id="liquid-scene">',
-        f'      <ellipse cx="165" cy="105" rx="220" ry="96" fill="{b1_col}" fill-opacity="{b1_op}" class="s-blob-1" />',
-        f'      <ellipse cx="575" cy="115" rx="205" ry="92" fill="{b2_col}" fill-opacity="{b2_op}" class="s-blob-2" />',
-        f'      <ellipse cx="425" cy="245" rx="210" ry="86" fill="{b3_col}" fill-opacity="{b3_op}" class="s-blob-3" />',
-        f'      <ellipse cx="320" cy="175" rx="160" ry="58" fill="{b4_col}" fill-opacity="{b4_op}" class="s-blob-4" />',
-        f'      <ellipse cx="640" cy="300" rx="155" ry="64" fill="{b1_col}" fill-opacity="{b1_op}" class="s-blob-2" />',
-        "    </g>",
-        "",
-        f'    <radialGradient id="clear-tint-{theme_name}" cx="50%" cy="50%" r="72%">',
-        f'      <stop offset="0%" stop-color="{t["tint_col"]}" stop-opacity="{t["tint_center"]}" />',
-        f'      <stop offset="75%" stop-color="{t["tint_col"]}" stop-opacity="{t["tint_mid"]}" />',
-        f'      <stop offset="100%" stop-color="{t["tint_col"]}" stop-opacity="{t["tint_edge"]}" />',
+        f'    <radialGradient id="ambient-{theme_name}" cx="50%" cy="50%" r="50%">',
+        f'      <stop offset="0%" stop-color="{t["ambient_a"]}" stop-opacity="{t["ambient_a_op"]}" />',
+        f'      <stop offset="60%" stop-color="{t["ambient_b"]}" stop-opacity="{t["ambient_b_op"]}" />',
+        f'      <stop offset="100%" stop-color="{t["shell_bg"]}" stop-opacity="0" />',
         "    </radialGradient>",
-        f'    <linearGradient id="meniscus-{theme_name}" x1="0" y1="0" x2="1" y2="1">',
-        f'      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="{t["men_a"]}" />',
-        f'      <stop offset="35%" stop-color="#7DD3FC" stop-opacity="{t["men_b"]}" />',
-        f'      <stop offset="68%" stop-color="#FB7185" stop-opacity="{t["men_c"]}" />',
-        f'      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="{t["men_d"]}" />',
-        "    </linearGradient>",
-        f'    <linearGradient id="razor-rim-{theme_name}" x1="0" y1="0" x2="1" y2="1">',
-        f'      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="{t["rim_top"]}" />',
-        f'      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="{t["rim_mid"]}" />',
-        f'      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="{t["rim_bot"]}" />',
-        "    </linearGradient>",
-        f'    <linearGradient id="rim-sheen-grad-{theme_name}" x1="0" y1="0" x2="1" y2="1">',
-        '      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />',
-        '      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.90" />',
-        f'      <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0.2" />',
-        "    </linearGradient>",
+        *card_defs,
         f'    <linearGradient id="{area_grad_id}" x1="0" y1="0" x2="0" y2="1">',
-        f'      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["area_opacity"]}" />',
+        f'      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["area_op"]}" />',
         f'      <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0" />',
         "    </linearGradient>",
-        f'    <linearGradient id="{tube_hl_id}" x1="0" y1="0" x2="0" y2="1">',
-        '      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.56" />',
-        '      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />',
-        "    </linearGradient>",
-        "",
-        f'    <clipPath id="{shell_clip_id}"><rect x="0.5" y="0.5" width="739" height="367" rx="28" /></clipPath>',
-        f'    <clipPath id="{c1_clip_id}"><rect x="12.5" y="12.5" width="423" height="189" rx="24" /></clipPath>',
-        f'    <clipPath id="{c2_clip_id}"><rect x="450.5" y="12.5" width="277" height="189" rx="24" /></clipPath>',
-        f'    <clipPath id="{c3_clip_id}"><rect x="12.5" y="216.5" width="715" height="139" rx="24" /></clipPath>',
-        f'    <clipPath id="{cc_clip_id}"><circle cx="{cc_cx:.1f}" cy="{cc_cy:.1f}" r="{cc_r:.1f}" /></clipPath>',
+        f'    <clipPath id="{shell_clip_id}"><rect x="0.5" y="0.5" width="739" height="347" rx="24" /></clipPath>',
         *odo1_clips,
         *odo2_clips,
         f'    <clipPath id="{clip_bar_id}">',
-        f'      <rect x="32" y="{bar_y:.1f}" width="676" height="{bar_h:.1f}" rx="7" />',
+        f'      <rect x="32" y="{bar_y:.1f}" width="676" height="{bar_h:.1f}" rx="4" />',
         "    </clipPath>",
         "  </defs>",
         "",
-        # Outer Shell Base + Shared Backdrop
-        f'  <rect x="0.5" y="0.5" width="739" height="367" rx="28" fill="{t["shell_bg"]}" />',
+        # Outer Shell + Subtle Ambient Corner Radial Light
+        f'  <rect x="0.5" y="0.5" width="739" height="347" rx="24" fill="{t["shell_bg"]}" stroke="{t["shell_stroke"]}" stroke-opacity="{t["shell_stroke_op"]}" stroke-width="1" />',
         f'  <g clip-path="url(#{shell_clip_id})">',
-        f'    <g filter="url(#backdrop-blur-{theme_name})">',
-        '      <use href="#liquid-scene" />',
-        "    </g>",
+        f'    <circle cx="650" cy="24" r="300" fill="url(#ambient-{theme_name})" class="ambient-glow" />',
         "  </g>",
         "",
-        # Card 1: Liquid Activity Wave (~60%)
+        # Card 1: Activity (~60%)
         '  <g opacity="1" class="card1-wrap">',
-        *render_optical_glass_rect(12, 12, 424, 190, 24, c1_clip_id, t, theme_name),
-        f'    <circle cx="34" cy="34" r="3" fill="{t["accent"]}" />',
-        f'    <circle cx="33" cy="33" r="1.1" fill="#FFFFFF" fill-opacity="0.92" />',
-        f'    <circle cx="34" cy="34" r="3" fill="none" stroke="{t["accent"]}" stroke-width="1" opacity="0" class="status-ring" />',
-        f'    <text x="46" y="38" font-family=\'{SANS_FONT}\' font-size="13" font-weight="600" fill="{t["text_secondary"]}">Activity, last 12 months</text>',
-        f'    <text x="{contrib_unit_x:.1f}" y="86" font-family=\'{SANS_FONT}\' font-size="13.5" font-weight="500" fill="{t["text_secondary"]}">contributions</text>',
+        *render_apple_card(12, 12, 424, 176, 18, t, theme_name),
+        f'    <text x="32" y="38" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Activity, last 12 months</text>',
+        f'    <text x="{contrib_unit_x:.1f}" y="86" font-family=\'{SANS_FONT}\' font-size="13.5" font-weight="400" fill="{t["text_secondary"]}">contributions</text>',
         "",
-        "    <!-- 3 Clear Glass Capsule Chips -->",
-        f'    <rect x="28.5" y="124.5" width="62" height="52" rx="16" fill="{t["chip_tint"]}" fill-opacity="{t["chip_op"]}" stroke="url(#razor-rim-{theme_name})" stroke-width="1.1" />',
-        f'    <text x="38" y="149" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="15" font-weight="600" fill="{t["text_primary"]}">{format_int(stats["commits_12m"])}</text>',
-        f'    <text x="38" y="166" font-family=\'{SANS_FONT}\' font-size="11" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">commits</text>',
-        f'    <rect x="96.5" y="124.5" width="46" height="52" rx="16" fill="{t["chip_tint"]}" fill-opacity="{t["chip_op"]}" stroke="url(#razor-rim-{theme_name})" stroke-width="1.1" />',
-        f'    <text x="106" y="149" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="15" font-weight="600" fill="{t["text_primary"]}">{format_int(stats["prs_12m"])}</text>',
-        f'    <text x="106" y="166" font-family=\'{SANS_FONT}\' font-size="11" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">PRs</text>',
-        f'    <rect x="148.5" y="124.5" width="82" height="52" rx="16" fill="{t["chip_tint"]}" fill-opacity="{t["chip_op"]}" stroke="url(#razor-rim-{theme_name})" stroke-width="1.1" />',
-        f'    <text x="158" y="149" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="15" font-weight="600" fill="{t["text_primary"]}">{format_int(stats["contributed_repos"])}</text>',
-        f'    <text x="158" y="166" font-family=\'{SANS_FONT}\' font-size="11" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">active repos</text>',
+        "    <!-- 1 Aligned Metric Row with Hairline Dividers -->",
+        f'    <text x="{m1_x:.1f}" y="142" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="15" font-weight="600" fill="{t["text_primary"]}">{html.escape(commits_val)}</text>',
+        f'    <text x="{m1_x:.1f}" y="160" font-family=\'{SANS_FONT}\' font-size="11.5" font-weight="400" fill="{t["text_muted"]}">commits</text>',
+        f'    <line x1="{div1_x:.1f}" y1="130" x2="{div1_x:.1f}" y2="162" stroke="{t["divider"]}" stroke-opacity="{t["divider_op"]}" stroke-width="1" />',
+        f'    <text x="{m2_x:.1f}" y="142" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="15" font-weight="600" fill="{t["text_primary"]}">{html.escape(prs_val)}</text>',
+        f'    <text x="{m2_x:.1f}" y="160" font-family=\'{SANS_FONT}\' font-size="11.5" font-weight="400" fill="{t["text_muted"]}">PRs</text>',
+        f'    <line x1="{div2_x:.1f}" y1="130" x2="{div2_x:.1f}" y2="162" stroke="{t["divider"]}" stroke-opacity="{t["divider_op"]}" stroke-width="1" />',
+        f'    <text x="{m3_x:.1f}" y="142" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="15" font-weight="600" fill="{t["text_primary"]}">{html.escape(repos_act_val)}</text>',
+        f'    <text x="{m3_x:.1f}" y="160" font-family=\'{SANS_FONT}\' font-size="11.5" font-weight="400" fill="{t["text_muted"]}">active repos</text>',
         "",
-        "    <!-- 52-Week Smooth Cubic Bezier Wave -->",
-        f'    <line x1="{chart_x0:.1f}" y1="{chart_y_top:.1f}" x2="{chart_x0 + chart_w:.1f}" y2="{chart_y_top:.1f}" stroke="{outer_stroke}" stroke-opacity="0.10" stroke-width="1" />',
-        f'    <line x1="{chart_x0:.1f}" y1="{chart_y_top + chart_h / 3:.1f}" x2="{chart_x0 + chart_w:.1f}" y2="{chart_y_top + chart_h / 3:.1f}" stroke="{outer_stroke}" stroke-opacity="0.10" stroke-width="1" />',
-        f'    <line x1="{chart_x0:.1f}" y1="{chart_y_top + (2 * chart_h) / 3:.1f}" x2="{chart_x0 + chart_w:.1f}" y2="{chart_y_top + (2 * chart_h) / 3:.1f}" stroke="{outer_stroke}" stroke-opacity="0.10" stroke-width="1" />',
-        f'    <line x1="{chart_x0:.1f}" y1="{chart_y_top + chart_h:.1f}" x2="{chart_x0 + chart_w:.1f}" y2="{chart_y_top + chart_h:.1f}" stroke="{outer_stroke}" stroke-opacity="0.22" stroke-width="1" />',
-        *freq_bars,
+        "    <!-- Clean 52-Week Chart -->",
+        f'    <line x1="{chart_x0:.1f}" y1="{chart_y_top:.1f}" x2="{chart_x0 + chart_w:.1f}" y2="{chart_y_top:.1f}" stroke="{t["divider"]}" stroke-opacity="{t["grid_op"]}" stroke-width="1" />',
+        f'    <line x1="{chart_x0:.1f}" y1="{chart_y_top + chart_h / 2:.1f}" x2="{chart_x0 + chart_w:.1f}" y2="{chart_y_top + chart_h / 2:.1f}" stroke="{t["divider"]}" stroke-opacity="{t["grid_op"]}" stroke-width="1" />',
+        f'    <line x1="{chart_x0:.1f}" y1="{chart_y_top + chart_h:.1f}" x2="{chart_x0 + chart_w:.1f}" y2="{chart_y_top + chart_h:.1f}" stroke="{t["divider"]}" stroke-opacity="{t["base_op"]}" stroke-width="1" />',
         f'    <path d="{spark_area_d}" opacity="1" class="spark-area" fill="url(#{area_grad_id})" />',
-        f'    <path d="{spark_d}" pathLength="100" stroke-dashoffset="0" class="spark-line" stroke="{t["accent"]}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
-        f'    <path d="{spark_d}" transform="translate(0, -1)" pathLength="100" stroke-dashoffset="0" class="spark-lip" stroke="{t["curve_lip"]}" stroke-opacity="{t["curve_lip_op"]}" stroke-width="1" stroke-linecap="round" fill="none" />',
-        f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="3.5" fill="none" stroke="{t["accent"]}" stroke-width="1.1" opacity="0" class="ripple-1" />',
-        f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="3.5" fill="none" stroke="{t["accent"]}" stroke-width="1.1" opacity="0" class="ripple-2" />',
-        f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="2.8" fill="#FFFFFF" stroke="{t["accent"]}" stroke-width="1.4" />',
-        f'    <text x="{peak_lbl_x:.1f}" y="{peak_lbl_y:.1f}" text-anchor="{peak_anchor}" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' font-size="9.5" font-weight="600" fill="{t["accent_text"]}">{html.escape(peak_label)}</text>',
-        f'    <circle cx="{spark_end_x:.2f}" cy="{spark_end_y:.2f}" r="2.6" opacity="1" class="spark-end-dot" fill="{t["accent"]}" />',
-        '    <g opacity="0" class="pearl-bead">',
-        f'      <circle cx="0" cy="0" r="6.8" fill="#FFFFFF" fill-opacity="0.20" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.1" />',
-        f'      <circle cx="0" cy="0" r="2.8" fill="{t["accent"]}" />',
-        '      <circle cx="-1" cy="-1" r="1.1" fill="#FFFFFF" fill-opacity="0.95" />',
-        f'      <animateMotion path="{spark_d}" dur="6s" begin="1.7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />',
+        f'    <path d="{spark_d}" pathLength="100" class="spark-line" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />',
+        f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="2.8" opacity="1" class="spark-dot" fill="{t["accent"]}" />',
+        f'    <text x="{peak_lbl_x:.1f}" y="{peak_lbl_y:.1f}" text-anchor="{peak_anchor}" class="tabular spark-dot" style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' font-size="10" font-weight="500" fill="{t["accent_text"]}">{html.escape(peak_label)}</text>',
+        '    <g opacity="0" class="spark-glider">',
+        f'      <circle cx="0" cy="0" r="5.5" fill="{t["accent"]}" fill-opacity="0.18" />',
+        f'      <circle cx="0" cy="0" r="2.5" fill="{t["accent"]}" />',
+        f'      <animateMotion path="{spark_d}" dur="7s" begin="1.35s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />',
         "    </g>",
-        f'    <text x="{chart_x0:.1f}" y="172" font-family=\'{MONO_FONT}\' font-size="9.5" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">Q1</text>',
-        f'    <text x="{chart_x0 + chart_w * 0.33:.1f}" y="172" font-family=\'{MONO_FONT}\' font-size="9.5" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">Q2</text>',
-        f'    <text x="{chart_x0 + chart_w * 0.66:.1f}" y="172" font-family=\'{MONO_FONT}\' font-size="9.5" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">Q3</text>',
-        f'    <text x="{chart_x0 + chart_w:.1f}" y="172" text-anchor="end" font-family=\'{MONO_FONT}\' font-size="9.5" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">Q4</text>',
+        f'    <text x="{chart_x0:.1f}" y="160" font-family=\'{MONO_FONT}\' font-size="10" font-weight="400" fill="{t["text_muted"]}">Q1</text>',
+        f'    <text x="{chart_x0 + chart_w * 0.33:.1f}" y="160" font-family=\'{MONO_FONT}\' font-size="10" font-weight="400" fill="{t["text_muted"]}">Q2</text>',
+        f'    <text x="{chart_x0 + chart_w * 0.66:.1f}" y="160" font-family=\'{MONO_FONT}\' font-size="10" font-weight="400" fill="{t["text_muted"]}">Q3</text>',
+        f'    <text x="{chart_x0 + chart_w:.1f}" y="160" text-anchor="end" font-family=\'{MONO_FONT}\' font-size="10" font-weight="400" fill="{t["text_muted"]}">Q4</text>',
         *odo1_els,
         "  </g>",
         "",
-        # Card 2: Repositories + Circular iOS Control Center Liquid Glass Widget (~40%)
+        # Card 2: Repositories (~40%) + Apple Minimal Ring Gauge
         '  <g opacity="1" class="card2-wrap">',
-        *render_optical_glass_rect(450, 12, 278, 190, 24, c2_clip_id, t, theme_name),
-        f'    <text x="470" y="38" font-family=\'{SANS_FONT}\' font-size="13" font-weight="600" fill="{t["text_secondary"]}">Repositories</text>',
+        *render_apple_card(448, 12, 280, 176, 18, t, theme_name),
+        f'    <text x="468" y="38" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Repositories</text>',
         *repo_extra_svg,
-        f'    <text x="{repos_unit_x:.1f}" y="86" font-family=\'{SANS_FONT}\' font-size="13.5" font-weight="500" fill="{t["text_secondary"]}">public repos</text>',
+        f'    <text x="{repos_unit_x:.1f}" y="86" font-family=\'{SANS_FONT}\' font-size="13.5" font-weight="400" fill="{t["text_secondary"]}">public repos</text>',
+        f'    <text x="468" y="142" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_primary"]}">{html.escape(followers_lbl)}</text>',
+        f'    <text x="468" y="160" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12" font-weight="400" fill="{t["text_muted"]}">{html.escape(owned_lbl)}</text>',
         "",
-        "    <!-- iOS Control Center Circular Liquid Glass Dial -->",
-        f'    <g clip-path="url(#{cc_clip_id})">',
-        f'      <g filter="url(#refract-blur-{theme_name})">',
-        f'        <use href="#liquid-scene" transform="translate({cc_cx:.1f}, {cc_cy:.1f}) scale(1.12) translate({-cc_cx:.1f}, {-cc_cy:.1f})" />',
-        "      </g>",
-        f'      <circle cx="{cc_cx:.1f}" cy="{cc_cy:.1f}" r="{cc_r:.1f}" fill="url(#clear-tint-{theme_name})" />',
-        f'      <circle cx="{cc_cx:.1f}" cy="{cc_cy:.1f}" r="{cc_r:.1f}" fill="none" stroke="url(#meniscus-{theme_name})" stroke-width="8" />',
-        "    </g>",
-        f'    <circle cx="{cc_cx:.1f}" cy="{cc_cy:.1f}" r="{cc_r:.1f}" fill="none" stroke="url(#razor-rim-{theme_name})" stroke-width="1.4" />',
-        f'    <circle cx="{cc_cx:.1f}" cy="{cc_cy:.1f}" r="{gauge_r:.1f}" fill="none" stroke="{t["bar_track"]}" stroke-opacity="{t["bar_track_op"]}" stroke-width="6" />',
-        f'    <circle cx="{cc_cx:.1f}" cy="{cc_cy:.1f}" r="{gauge_r:.1f}" fill="none" stroke="{t["accent"]}" stroke-width="5.5" stroke-linecap="round" pathLength="100" transform="rotate(-90 {cc_cx:.1f} {cc_cy:.1f})" class="gauge-arc" />',
-        f'    <circle cx="{tip_x:.2f}" cy="{tip_y:.2f}" r="1.8" fill="#FFFFFF" fill-opacity="0.95" opacity="1" class="gauge-tip" />',
-        f'    <text x="{cc_cx:.1f}" y="{cc_cy + 1:.1f}" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' font-size="13" font-weight="600" fill="{t["text_primary"]}">{active_pct:.0f}%</text>',
-        f'    <text x="{cc_cx:.1f}" y="{cc_cy + 15:.1f}" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' font-size="9" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">{active_n}/{public_n}</text>',
-        "",
-        f'    <rect x="470.5" y="122.5" width="116" height="52" rx="16" fill="{t["chip_tint"]}" fill-opacity="{t["chip_op"]}" stroke="url(#razor-rim-{theme_name})" stroke-width="1.1" />',
-        f'    <text x="482" y="144" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="13" font-weight="600" fill="{t["text_primary"]}">{html.escape(followers_lbl)}</text>',
-        f'    <text x="482" y="163" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="11.5" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">{html.escape(owned_lbl)}</text>',
+        "    <!-- Apple Activity-Style Minimal Ring Gauge (exact 2*pi*r circumference) -->",
+        f'    <circle cx="{gauge_cx:.1f}" cy="{gauge_cy:.1f}" r="{gauge_r:.1f}" fill="none" stroke="{t["track"]}" stroke-opacity="{t["track_op"]}" stroke-width="5" />',
+        f'    <circle cx="{gauge_cx:.1f}" cy="{gauge_cy:.1f}" r="{gauge_r:.1f}" fill="none" stroke="{t["accent"]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{gauge_offset:.2f}" transform="rotate(-90 {gauge_cx:.1f} {gauge_cy:.1f})" class="gauge-arc" />',
+        f'    <text x="{gauge_cx:.1f}" y="{gauge_cy + 1:.1f}" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' font-size="13" font-weight="600" fill="{t["text_primary"]}">{active_pct:.0f}%</text>',
+        f'    <text x="{gauge_cx:.1f}" y="{gauge_cy + 15:.1f}" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{MONO_FONT}\' font-size="10" font-weight="400" fill="{t["text_muted"]}">{active_n}/{public_n}</text>',
         *odo2_els,
         "  </g>",
         "",
-        # Card 3: Liquid Capsule Spectrum (100%)
+        # Card 3: Top languages (100%)
         '  <g opacity="1" class="card3-wrap">',
-        *render_optical_glass_rect(12, 216, 716, 140, 24, c3_clip_id, t, theme_name),
-        f'    <text x="32" y="240" font-family=\'{SANS_FONT}\' font-size="13" font-weight="600" fill="{t["text_secondary"]}">Top languages</text>',
-        f'    <text x="708" y="240" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12" font-weight="500" fill="{t["text_muted"]}" fill-opacity="{t["text_muted_op"]}">{html.escape(lang_caption)}</text>',
-        f'    <rect x="32" y="{bar_y:.1f}" width="676" height="{bar_h:.1f}" rx="7" fill="{t["bar_track"]}" fill-opacity="{t["bar_track_op"]}" stroke="url(#razor-rim-{theme_name})" stroke-width="1" />',
+        *render_apple_card(12, 200, 716, 136, 18, t, theme_name),
+        f'    <text x="32" y="224" font-family=\'{SANS_FONT}\' font-size="13" font-weight="500" fill="{t["text_secondary"]}">Top languages</text>',
+        f'    <text x="708" y="224" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family=\'{SANS_FONT}\' font-size="12" font-weight="400" fill="{t["text_muted"]}">{html.escape(lang_caption)}</text>',
+        f'    <rect x="32" y="{bar_y:.1f}" width="676" height="{bar_h:.1f}" rx="4" fill="{t["track"]}" fill-opacity="{t["track_op"]}" />',
         f'    <g clip-path="url(#{clip_bar_id})">',
         *bar_rects,
-        f'      <rect x="32" y="{bar_y:.1f}" width="676" height="7" fill="url(#{tube_hl_id})" />',
-        '      <g opacity="0" class="dual-glint">',
-        f'        <polygon points="-28,248 -10,248 -22,270 -40,270" fill="{t["glint_color"]}" fill-opacity="{t["glint_op"]}" />',
-        f'        <polygon points="-50,248 -42,248 -54,270 -62,270" fill="{t["glint_color"]}" fill-opacity="{t["glint_op"]}" />',
-        "      </g>",
         "    </g>",
         *legend_nodes,
         "  </g>",
-        "",
-        # Outer Shell Razor Specular Rim + Rim Sheen
-        f'  <rect x="0.5" y="0.5" width="739" height="367" rx="28" fill="none" stroke="url(#razor-rim-{theme_name})" stroke-width="1.4" />',
-        f'  <rect x="0.5" y="0.5" width="739" height="367" rx="28" fill="none" stroke="url(#rim-sheen-grad-{theme_name})" stroke-width="1.6" pathLength="100" stroke-dashoffset="0" opacity="0" class="rim-sheen" />',
         "</svg>",
     ]
     return "\n".join(lines) + "\n"

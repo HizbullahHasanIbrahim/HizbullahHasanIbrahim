@@ -1,40 +1,15 @@
-<svg width="740" height="220" viewBox="0 0 740 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="banner-title">
+<svg width="740" height="208" viewBox="0 0 740 208" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="banner-title">
   <title id="banner-title">Hizbullah Hasan Ibrahim, Frontend developer &amp; UI/UX designer</title>
   <defs>
     <style>
       .tabular { font-variant-numeric: tabular-nums; }
 
-      @keyframes caustic-1 {
-        0%   { transform: translate(-28px, -12px) rotate(-6deg) scale(1); }
-        50%  { transform: translate(48px, 22px) rotate(10deg) scale(1.10); }
-        100% { transform: translate(-12px, 26px) rotate(-3deg) scale(0.95); }
+      @keyframes ambient-breathe {
+        0%   { opacity: 0.75; transform: translate(0px, 0px) scale(1); }
+        100% { opacity: 1; transform: translate(-10px, 6px) scale(1.06); }
       }
-      @keyframes caustic-2 {
-        0%   { transform: translate(24px, 18px) rotate(10deg) scale(1.04); }
-        50%  { transform: translate(-44px, -22px) rotate(-9deg) scale(0.94); }
-        100% { transform: translate(34px, -10px) rotate(6deg) scale(1.07); }
-      }
-      @keyframes caustic-3 {
-        0%   { transform: translate(-10px, 6px) rotate(0deg) scale(1); }
-        50%  { transform: translate(32px, -18px) rotate(12deg) scale(1.08); }
-        100% { transform: translate(-26px, 14px) rotate(-8deg) scale(0.96); }
-      }
-      @keyframes caustic-4 {
-        0%   { transform: translate(0px, 0px) rotate(-4deg) scale(1); }
-        50%  { transform: translate(-30px, 16px) rotate(8deg) scale(1.06); }
-        100% { transform: translate(26px, -14px) rotate(-6deg) scale(0.98); }
-      }
-
-      @keyframes rim-glide {
-        from { stroke-dashoffset: 100; }
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes fade-in {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      @keyframes fluid-rise {
-        from { opacity: 0; transform: translateY(10px); }
+      @keyframes panel-in {
+        from { opacity: 0; transform: translateY(8px); }
         to { opacity: 1; transform: translateY(0); }
       }
       @keyframes curtain-rise {
@@ -45,274 +20,143 @@
         from { transform: scaleX(0); }
         to { transform: scaleX(1); }
       }
-      @keyframes glass-sheen {
-        0% { opacity: 0; transform: translateX(-80px); }
-        10% { opacity: 1; transform: translateX(-10px); }
-        34% { opacity: 1; transform: translateX(380px); }
-        38%, 100% { opacity: 0; transform: translateX(380px); }
-      }
-      @keyframes bead-pop {
-        from { opacity: 0; transform: scale(0.3); }
-        to { opacity: 1; transform: scale(1); }
-      }
-      @keyframes active-slide {
-        0% { opacity: 0; transform: translateY(-38px); }
-        24% { opacity: 1; transform: translateY(-38px); }
-        56% { opacity: 1; transform: translateY(-19px); }
-        84%, 100% { opacity: 1; transform: translateY(0px); }
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
       @keyframes cursor-blink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
       }
 
-      .c-blob-1 { transform-box: fill-box; transform-origin: center; animation: caustic-1 15s ease-in-out infinite alternate; }
-      .c-blob-2 { transform-box: fill-box; transform-origin: center; animation: caustic-2 19s ease-in-out infinite alternate; }
-      .c-blob-3 { transform-box: fill-box; transform-origin: center; animation: caustic-3 22s ease-in-out infinite alternate; }
-      .c-blob-4 { transform-box: fill-box; transform-origin: center; animation: caustic-4 24s ease-in-out infinite alternate; }
-
-      .rim-sheen {
-        stroke-dasharray: 20 80;
-        animation: fade-in 500ms ease 500ms both, rim-glide 8s ease-in-out 500ms infinite;
+      .ambient-glow {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ambient-breathe 14s ease-in-out infinite alternate;
       }
 
-      .pill-in { animation: fluid-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+      .pill-in { animation: panel-in 650ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
       .curtain-item { transform-box: fill-box; transform-origin: left bottom; }
-      .c-name { animation: curtain-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
-      .c-role { animation: curtain-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both; }
-      .c-tag  { animation: curtain-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both; }
+      .c-name { animation: curtain-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both; }
+      .c-role { animation: curtain-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+      .c-tag  { animation: curtain-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both; }
 
-      .accent-rule {
-        transform-box: fill-box;
-        transform-origin: left center;
-        animation: scale-x-in 750ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
-      }
-      .sheen-sweep { animation: glass-sheen 9s cubic-bezier(0.22, 1, 0.36, 1) 1.05s infinite; }
-
-      .glass-panel { animation: fluid-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
-      .bead-item { transform-box: fill-box; transform-origin: center; }
-      .bd-1 { animation: bead-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
-      .bd-2 { animation: bead-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) 490ms both; }
-      .bd-3 { animation: bead-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both; }
-
+      .window-in { animation: panel-in 650ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both; }
       .sweep-rect { transform-box: fill-box; transform-origin: left center; }
-      .sweep-1 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both; }
-      .sweep-2 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both; }
-      .sweep-3 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 720ms both; }
-      .sweep-4 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 840ms both; }
-      .sweep-5 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 960ms both; }
-      .sweep-6 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms both; }
-
-      .active-pill { animation: active-slide 780ms cubic-bezier(0.22, 1, 0.36, 1) 540ms both; }
-      .status-fill {
-        transform-box: fill-box;
-        transform-origin: left center;
-        animation: scale-x-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) 880ms both;
-      }
-      .status-ready { animation: fade-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 1.65s both; }
-      .cursor-blink { animation: cursor-blink 1.05s steps(1, end) 1.85s infinite; }
+      .sweep-1 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+      .sweep-2 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 370ms both; }
+      .sweep-3 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 440ms both; }
+      .sweep-4 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 510ms both; }
+      .sweep-5 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 580ms both; }
+      .sweep-6 { animation: scale-x-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both; }
+      .focus-band { animation: fade-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both; }
+      .cursor-blink { animation: cursor-blink 1.05s steps(1, end) 800ms infinite; }
 
       @media (prefers-reduced-motion: reduce) {
-        .rim-sheen, .sheen-sweep {
-          animation: none !important;
-          opacity: 0 !important;
-          display: none !important;
-        }
-        .c-blob-1, .c-blob-2, .c-blob-3, .c-blob-4,
-        .pill-in, .c-name, .c-role, .c-tag, .accent-rule,
-        .glass-panel, .bd-1, .bd-2, .bd-3,
+        .ambient-glow, .pill-in, .c-name, .c-role, .c-tag, .window-in,
         .sweep-1, .sweep-2, .sweep-3, .sweep-4, .sweep-5, .sweep-6,
-        .active-pill, .status-fill, .status-ready, .cursor-blink {
+        .focus-band, .cursor-blink {
           animation: none !important;
           opacity: 1 !important;
           transform: none !important;
-          stroke-dasharray: none !important;
-          stroke-dashoffset: 0 !important;
         }
       }
     </style>
 
-    <!-- 2 Static Filters max: backdrop (18) and refracted glass (7) -->
-    <filter id="backdrop-blur-dark" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="18" />
-    </filter>
-    <filter id="refract-blur-dark" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="7" />
-    </filter>
-
-    <!-- Rich Vivid Deep Apple Prism Scene -->
-    <g id="liquid-scene">
-      <ellipse cx="445" cy="52" rx="195" ry="72" fill="#0EA5E9" fill-opacity="0.54" class="c-blob-1" />
-      <ellipse cx="625" cy="170" rx="170" ry="76" fill="#2563EB" fill-opacity="0.62" class="c-blob-2" />
-      <ellipse cx="520" cy="148" rx="145" ry="56" fill="#E11D48" fill-opacity="0.34" class="c-blob-3" />
-      <ellipse cx="360" cy="96" rx="125" ry="38" fill="#E2E8F0" fill-opacity="0.22" class="c-blob-4" />
-      <ellipse cx="110" cy="44" rx="115" ry="44" fill="#0EA5E9" fill-opacity="0.28" class="c-blob-2" />
-    </g>
-
-    <!-- Clear Optical Tint (radial: balanced legibility in center, ultra-clear near edges) -->
-    <radialGradient id="clear-tint-dark" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="#08101E" stop-opacity="0.44" />
-      <stop offset="75%" stop-color="#08101E" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#08101E" stop-opacity="0.26" />
+    <radialGradient id="ambient-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.09" />
+      <stop offset="55%" stop-color="#1E293B" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#111215" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Fresnel Inner Meniscus Glow (thick convex rim illusion) -->
-    <linearGradient id="meniscus-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
-      <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.14" />
-      <stop offset="68%" stop-color="#FB7185" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.24" />
+    <linearGradient id="card-fill-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C1D22" />
+      <stop offset="100%" stop-color="#16171B" />
     </linearGradient>
 
-    <!-- Razor-Sharp 135deg Specular Rim -->
-    <linearGradient id="razor-rim-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90" />
-      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.75" />
+    <linearGradient id="card-border-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
     </linearGradient>
 
-    <linearGradient id="rim-sheen-grad-dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-    </linearGradient>
-
-    <clipPath id="banner-shell-clip">
-      <rect x="0.5" y="0.5" width="739" height="219" rx="28" />
+    <clipPath id="shell-clip">
+      <rect x="0.5" y="0.5" width="739" height="207" rx="24" />
     </clipPath>
-    <clipPath id="pill-clip">
-      <rect x="32.5" y="32.5" width="84" height="26" rx="13" />
-    </clipPath>
-    <clipPath id="panel-clip">
-      <rect x="376.5" y="16.5" width="347" height="187" rx="22" />
-    </clipPath>
-
-    <!-- Generous descender clearance for g, y, p, j -->
-    <clipPath id="curtain-name"><rect x="28" y="68" width="336" height="44" /></clipPath>
-    <clipPath id="curtain-role"><rect x="28" y="120" width="336" height="28" /></clipPath>
-    <clipPath id="curtain-tag"><rect x="28" y="148" width="336" height="28" /></clipPath>
-    <clipPath id="code-sweep-1"><rect class="sweep-rect sweep-1" x="388" y="58" width="326" height="20" /></clipPath>
-    <clipPath id="code-sweep-2"><rect class="sweep-rect sweep-2" x="388" y="77" width="326" height="20" /></clipPath>
-    <clipPath id="code-sweep-3"><rect class="sweep-rect sweep-3" x="388" y="96" width="326" height="20" /></clipPath>
-    <clipPath id="code-sweep-4"><rect class="sweep-rect sweep-4" x="388" y="115" width="326" height="20" /></clipPath>
-    <clipPath id="code-sweep-5"><rect class="sweep-rect sweep-5" x="388" y="134" width="326" height="20" /></clipPath>
-    <clipPath id="code-sweep-6"><rect class="sweep-rect sweep-6" x="388" y="153" width="326" height="20" /></clipPath>
+    <clipPath id="curtain-name"><rect x="32" y="64" width="336" height="40" /></clipPath>
+    <clipPath id="curtain-role"><rect x="32" y="106" width="336" height="26" /></clipPath>
+    <clipPath id="curtain-tag"><rect x="32" y="132" width="336" height="26" /></clipPath>
+    <clipPath id="code-sweep-1"><rect class="sweep-rect sweep-1" x="392" y="60" width="320" height="20" /></clipPath>
+    <clipPath id="code-sweep-2"><rect class="sweep-rect sweep-2" x="392" y="80" width="320" height="20" /></clipPath>
+    <clipPath id="code-sweep-3"><rect class="sweep-rect sweep-3" x="392" y="100" width="320" height="20" /></clipPath>
+    <clipPath id="code-sweep-4"><rect class="sweep-rect sweep-4" x="392" y="120" width="320" height="20" /></clipPath>
+    <clipPath id="code-sweep-5"><rect class="sweep-rect sweep-5" x="392" y="140" width="320" height="20" /></clipPath>
+    <clipPath id="code-sweep-6"><rect class="sweep-rect sweep-6" x="392" y="160" width="320" height="20" /></clipPath>
   </defs>
 
-  <!-- Deep Apple Prism Canvas -->
-  <rect x="0.5" y="0.5" width="739" height="219" rx="28" fill="#071120" />
-  <g clip-path="url(#banner-shell-clip)">
-    <g filter="url(#backdrop-blur-dark)">
-      <use href="#liquid-scene" />
-    </g>
+  <!-- Apple Graphite Shell -->
+  <rect x="0.5" y="0.5" width="739" height="207" rx="24" fill="#111215" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+  <g clip-path="url(#shell-clip)">
+    <circle cx="640" cy="24" r="260" fill="url(#ambient-dark)" class="ambient-glow" />
   </g>
 
-  <!-- True Apple Liquid Glass Pill: Hizhi -->
-  <g opacity="1" class="pill-in">
-    <g clip-path="url(#pill-clip)">
-      <g filter="url(#refract-blur-dark)">
-        <use href="#liquid-scene" transform="translate(74.5, 45.5) scale(1.08) translate(-74.5, -45.5)" />
-      </g>
-      <rect x="32.5" y="32.5" width="84" height="26" rx="13" fill="url(#clear-tint-dark)" />
-      <rect x="32.5" y="32.5" width="84" height="26" rx="13" fill="none" stroke="url(#meniscus-dark)" stroke-width="6" />
-    </g>
-    <rect x="32.5" y="32.5" width="84" height="26" rx="13" fill="none" stroke="url(#razor-rim-dark)" stroke-width="1.3" />
-    <circle cx="47" cy="45.5" r="3" fill="#38BDF8" />
-    <circle cx="46" cy="44.5" r="1.1" fill="#FFFFFF" fill-opacity="0.92" />
-    <text x="58" y="49.5" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12" font-weight="500" fill="#FFFFFF">Hizhi</text>
-  </g>
-
-  <!-- Left Optical Curtain Typography -->
+  <!-- Left Typography -->
   <g clip-path="url(#curtain-name)">
-    <text x="32" y="98" opacity="1" class="curtain-item c-name" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="24" font-weight="600" letter-spacing="-0.3" fill="#FFFFFF">Hizbullah Hasan Ibrahim</text>
-    <polygon points="-24,68 12,68 -6,112 -42,112" fill="#FFFFFF" fill-opacity="0.28" opacity="0" class="sheen-sweep" />
+    <text x="36" y="92" opacity="1" class="curtain-item c-name" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="24" font-weight="600" letter-spacing="-0.48" fill="#F5F5F7">Hizbullah Hasan Ibrahim</text>
   </g>
-  <rect x="32" y="112" width="54" height="2" rx="1" opacity="1" class="accent-rule" fill="#38BDF8" />
   <g clip-path="url(#curtain-role)">
-    <text x="32" y="137" opacity="1" class="curtain-item c-role" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14.5" font-weight="500" fill="#E2E8F0">Frontend developer &amp; UI/UX designer</text>
+    <text x="36" y="122" opacity="1" class="curtain-item c-role" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#A1A1A6">Frontend developer &amp; UI/UX designer</text>
   </g>
   <g clip-path="url(#curtain-tag)">
-    <text x="32" y="163" opacity="1" class="curtain-item c-tag" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#E2E8F0" fill-opacity="0.88">Usable interfaces, clear systems, daily web apps</text>
+    <text x="36" y="146" opacity="1" class="curtain-item c-tag" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#86868B">Usable interfaces, clear systems, daily web apps</text>
   </g>
 
-  <!-- Clear Optical Floating Code Window: hizhi.profile.ts -->
-  <g opacity="1" class="glass-panel">
-    <!-- 4-Layer Optical Glass Stack -->
-    <g clip-path="url(#panel-clip)">
-      <g filter="url(#refract-blur-dark)">
-        <use href="#liquid-scene" transform="translate(550, 110) scale(1.08) translate(-550, -110)" />
-      </g>
-      <rect x="376.5" y="16.5" width="347" height="187" rx="22" fill="url(#clear-tint-dark)" />
-      <rect x="376.5" y="16.5" width="347" height="187" rx="22" fill="none" stroke="url(#meniscus-dark)" stroke-width="9" />
-    </g>
-    <rect x="376.5" y="16.5" width="347" height="187" rx="22" fill="none" stroke="url(#razor-rim-dark)" stroke-width="1.4" />
-    <line x1="382" y1="48" x2="718" y2="48" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
+  <!-- Right macOS Window: hizhi.profile.ts -->
+  <g opacity="1" class="window-in">
+    <rect x="384.5" y="16.5" width="339" height="175" rx="16" fill="url(#card-fill-dark)" fill-opacity="0.88" stroke="url(#card-border-dark)" stroke-width="1" />
+    <line x1="385" y1="48" x2="723" y2="48" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1" />
 
-    <!-- 3 Tinted Glass Beads -->
-    <g opacity="1" class="bead-item bd-1">
-      <circle cx="398" cy="32.5" r="4" fill="#F43F5E" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8" />
-      <circle cx="396.8" cy="31.3" r="1.1" fill="#FFFFFF" fill-opacity="0.92" />
-    </g>
-    <g opacity="1" class="bead-item bd-2">
-      <circle cx="411" cy="32.5" r="4" fill="#F59E0B" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8" />
-      <circle cx="409.8" cy="31.3" r="1.1" fill="#FFFFFF" fill-opacity="0.92" />
-    </g>
-    <g opacity="1" class="bead-item bd-3">
-      <circle cx="424" cy="32.5" r="4" fill="#0EA5E9" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8" />
-      <circle cx="422.8" cy="31.3" r="1.1" fill="#FFFFFF" fill-opacity="0.92" />
+    <circle cx="404" cy="32" r="4.5" fill="#FF5F57" fill-opacity="0.82" />
+    <circle cx="420" cy="32" r="4.5" fill="#FEBC2E" fill-opacity="0.82" />
+    <circle cx="436" cy="32" r="4.5" fill="#28C840" fill-opacity="0.82" />
+    <text x="708" y="36" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="11.5" font-weight="400" fill="#86868B">hizhi.profile.ts</text>
+
+    <rect x="392" y="100" width="322" height="20" rx="5" opacity="1" class="focus-band" fill="#0A84FF" fill-opacity="0.10" />
+
+    <g clip-path="url(#code-sweep-1)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+      <text x="410" y="74" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#86868B">1</text>
+      <text x="424" y="74" fill="#A1A1A6">const</text>
+      <text x="468" y="74" font-weight="500" fill="#F5F5F7">profile = {</text>
     </g>
 
-    <text x="704" y="36.5" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12" font-weight="500" fill="#E2E8F0">hizhi.profile.ts</text>
-
-    <!-- Clear Glass Pill Active Line Highlight (focus) -->
-    <rect x="386" y="96" width="328" height="20" rx="10" opacity="1" class="active-pill" fill="#FFFFFF" fill-opacity="0.12" stroke="url(#razor-rim-dark)" stroke-opacity="0.55" stroke-width="0.9" />
-
-    <g clip-path="url(#code-sweep-1)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500">
-      <text x="402" y="72" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#E2E8F0" fill-opacity="0.72">1</text>
-      <text x="416" y="72" fill="#E2E8F0" fill-opacity="0.82">const</text>
-      <text x="460" y="72" font-weight="600" fill="#FFFFFF">profile = {</text>
+    <g clip-path="url(#code-sweep-2)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+      <text x="410" y="94" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#86868B">2</text>
+      <text x="440" y="94" fill="#0A84FF">alias:</text>
+      <text x="514" y="94" fill="#F5F5F7">'Hizhi',</text>
     </g>
 
-    <g clip-path="url(#code-sweep-2)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500">
-      <text x="402" y="91" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#E2E8F0" fill-opacity="0.72">2</text>
-      <text x="432" y="91" fill="#BAE6FD">alias:</text>
-      <text x="506" y="91" fill="#FFFFFF">'Hizhi',</text>
+    <g clip-path="url(#code-sweep-3)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+      <text x="410" y="114" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#86868B">3</text>
+      <text x="440" y="114" fill="#0A84FF">focus:</text>
+      <text x="514" y="114" fill="#F5F5F7">'Design systems &amp; UI',</text>
     </g>
 
-    <g clip-path="url(#code-sweep-3)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500">
-      <text x="402" y="110" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#E2E8F0" fill-opacity="0.72">3</text>
-      <text x="432" y="110" fill="#BAE6FD">focus:</text>
-      <text x="506" y="110" fill="#FFFFFF">'Design systems &amp; UI',</text>
+    <g clip-path="url(#code-sweep-4)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+      <text x="410" y="134" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#86868B">4</text>
+      <text x="440" y="134" fill="#0A84FF">stack:</text>
+      <text x="514" y="134" fill="#F5F5F7">['TS', 'React', 'PHP'],</text>
     </g>
 
-    <g clip-path="url(#code-sweep-4)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500">
-      <text x="402" y="129" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#E2E8F0" fill-opacity="0.72">4</text>
-      <text x="432" y="129" fill="#BAE6FD">stack:</text>
-      <text x="506" y="129" fill="#FFFFFF">['TS', 'React', 'PHP'],</text>
+    <g clip-path="url(#code-sweep-5)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+      <text x="410" y="154" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#86868B">5</text>
+      <text x="440" y="154" fill="#0A84FF">location:</text>
+      <text x="514" y="154" fill="#F5F5F7">'Yogyakarta'</text>
     </g>
 
-    <g clip-path="url(#code-sweep-5)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500">
-      <text x="402" y="148" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#E2E8F0" fill-opacity="0.72">5</text>
-      <text x="432" y="148" fill="#BAE6FD">location:</text>
-      <text x="506" y="148" fill="#FFFFFF">'Yogyakarta'</text>
-    </g>
-
-    <g clip-path="url(#code-sweep-6)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500">
-      <text x="402" y="167" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#E2E8F0" fill-opacity="0.72">6</text>
-      <text x="416" y="167" fill="#E2E8F0" fill-opacity="0.82">};</text>
-    </g>
-
-    <!-- Glass Status Bar -->
-    <line x1="382" y1="178" x2="718" y2="178" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
-    <rect x="392" y="189" width="124" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.18" />
-    <rect x="392" y="189" width="124" height="4" rx="2" opacity="1" class="status-fill" fill="#7DD3FC" />
-    <g opacity="1" class="status-ready">
-      <text x="694" y="194" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="10.5" font-weight="500" fill="#E2E8F0">ready · 60fps</text>
-      <rect x="700" y="185" width="5.5" height="10" rx="1.5" opacity="1" class="cursor-blink" fill="#FFFFFF" />
+    <g clip-path="url(#code-sweep-6)" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400">
+      <text x="410" y="174" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" fill="#86868B">6</text>
+      <text x="424" y="174" fill="#A1A1A6">};</text>
+      <rect x="443" y="163" width="6" height="13" rx="1.5" opacity="1" class="cursor-blink" fill="#0A84FF" />
     </g>
   </g>
-
-  <!-- Outer Shell Razor Specular Rim + Rim Sheen -->
-  <rect x="0.5" y="0.5" width="739" height="219" rx="28" fill="none" stroke="url(#razor-rim-dark)" stroke-width="1.4" />
-  <rect x="0.5" y="0.5" width="739" height="219" rx="28" fill="none" stroke="url(#rim-sheen-grad-dark)" stroke-width="1.6" pathLength="100" stroke-dashoffset="0" opacity="0" class="rim-sheen" />
 </svg>
