@@ -3,102 +3,64 @@
   <defs>
     <style>
       .tabular { font-variant-numeric: tabular-nums; }
-      @keyframes curtain-split-left {
-        0% { opacity: 1; transform: scaleX(1); }
-        92% { opacity: 1; transform: scaleX(0.02); }
-        100% { opacity: 0; transform: scaleX(0); }
-      }
-      @keyframes curtain-split-right {
-        0% { opacity: 1; transform: scaleX(1); }
-        92% { opacity: 1; transform: scaleX(0.02); }
-        100% { opacity: 0; transform: scaleX(0); }
-      }
-      @keyframes frame-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-      @keyframes runner-cw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-      @keyframes runner-ccw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
-      @keyframes bracket-tl { from { opacity: 0; transform: translate(-12px, -12px); } to { opacity: 1; transform: translate(0, 0); } }
-      @keyframes bracket-tr { from { opacity: 0; transform: translate(12px, -12px); } to { opacity: 1; transform: translate(0, 0); } }
-      @keyframes bracket-bl { from { opacity: 0; transform: translate(-12px, 12px); } to { opacity: 1; transform: translate(0, 0); } }
-      @keyframes bracket-br { from { opacity: 0; transform: translate(12px, 12px); } to { opacity: 1; transform: translate(0, 0); } }
+      @keyframes caustic-a { 0% { transform: translate(-45px, -20px) rotate(-6deg) scale(1); } 50% { transform: translate(85px, 32px) rotate(10deg) scale(1.10); } 100% { transform: translate(-20px, 38px) rotate(-4deg) scale(0.95); } }
+      @keyframes caustic-b { 0% { transform: translate(38px, 24px) rotate(8deg) scale(1.04); } 50% { transform: translate(-78px, -28px) rotate(-10deg) scale(0.94); } 100% { transform: translate(48px, -14px) rotate(5deg) scale(1.07); } }
+      @keyframes caustic-c { 0% { transform: translate(-12px, 8px) rotate(0deg) scale(1); } 50% { transform: translate(52px, -26px) rotate(12deg) scale(1.08); } 100% { transform: translate(-38px, 22px) rotate(-8deg) scale(0.96); } }
+      @keyframes caustic-d { 0% { transform: translate(0px, 0px) rotate(-4deg) scale(1); } 50% { transform: translate(-48px, 24px) rotate(8deg) scale(1.06); } 100% { transform: translate(42px, -20px) rotate(-6deg) scale(0.98); } }
+      @keyframes rim-glide { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
       @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-      @keyframes rise-soft { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fluid-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes odo-roll { from { transform: translateY(240px); } to { transform: translateY(0px); } }
       @keyframes freq-rise { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
-      @keyframes freq-breath { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.84); } }
+      @keyframes freq-breath { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.86); } }
       @keyframes spark-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
       @keyframes area-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes status-pulse { 0% { opacity: 0.7; transform: scale(1); } 75% { opacity: 0; transform: scale(2.8); } 100% { opacity: 0; transform: scale(2.8); } }
-      @keyframes peak-pulse { 0%, 100% { opacity: 0.65; transform: scale(1); } 50% { opacity: 0.1; transform: scale(2.2); } }
-      @keyframes orbit-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes status-pulse { 0% { opacity: 0.72; transform: scale(1); } 75% { opacity: 0; transform: scale(2.8); } 100% { opacity: 0; transform: scale(2.8); } }
+      @keyframes water-ripple { 0% { opacity: 0.65; transform: scale(0.8); } 100% { opacity: 0; transform: scale(2.8); } }
       @keyframes gauge-fill { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 4.17; } }
       @keyframes scale-x-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-      @keyframes dot-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+      @keyframes dot-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
       @keyframes legend-rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes dual-glint-sweep { 0% { opacity: 0; transform: translateX(0px); } 4% { opacity: 1; transform: translateX(40px); } 24% { opacity: 1; transform: translateX(790px); } 27%, 100% { opacity: 0; transform: translateX(790px); } }
-      @keyframes iso-enter-1 { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0px); } }
-      @keyframes iso-enter-2 { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0px); } }
-      @keyframes iso-enter-3 { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0px); } }
-      @keyframes iso-float-1 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-      @keyframes iso-float-2 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-      @keyframes iso-float-3 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-      @keyframes sig-h { 0% { stroke-dashoffset: 100; } 35%, 100% { stroke-dashoffset: -100; } }
-      @keyframes sig-v { 0%, 28% { stroke-dashoffset: 100; } 68%, 100% { stroke-dashoffset: -100; } }
+      @keyframes glass-glint { 0% { opacity: 0; transform: translateX(0px); } 5% { opacity: 1; transform: translateX(40px); } 25% { opacity: 1; transform: translateX(790px); } 28%, 100% { opacity: 0; transform: translateX(790px); } }
 
-      .stage-left { transform-box: view-box; transform-origin: 0px 184px; animation: curtain-split-left 880ms cubic-bezier(0.77, 0, 0.175, 1) 40ms both; }
-      .stage-right { transform-box: view-box; transform-origin: 740px 184px; animation: curtain-split-right 880ms cubic-bezier(0.77, 0, 0.175, 1) 40ms both; }
-      .shell-draw { stroke-dasharray: 100; animation: frame-draw 1.05s cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
-      .runner-a { stroke-dasharray: 14 86; animation: fade-in 400ms ease 1.05s both, runner-cw 7s linear 1.05s infinite; }
-      .runner-b { stroke-dasharray: 14 86; animation: fade-in 400ms ease 1.25s both, runner-ccw 9.5s linear 1.25s infinite; }
-      .brk-tl { animation: bracket-tl 620ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
-      .brk-tr { animation: bracket-tr 620ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both; }
-      .brk-bl { animation: bracket-bl 620ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both; }
-      .brk-br { animation: bracket-br 620ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both; }
-      .card-draw-1 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both; }
-      .card-draw-2 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 560ms both; }
-      .card-draw-3 { stroke-dasharray: 100; animation: frame-draw 780ms cubic-bezier(0.16, 1, 0.3, 1) 720ms both; }
-      .card1-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both; }
-      .card2-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both; }
-      .card3-body { animation: rise-soft 500ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both; }
-      .micro-bar { transform-box: fill-box; transform-origin: left center; }
-      .mb-0 { animation: scale-x-in 500ms cubic-bezier(0.16, 1, 0.3, 1) 760ms both; }
-      .mb-1 { animation: scale-x-in 500ms cubic-bezier(0.16, 1, 0.3, 1) 860ms both; }
-      .mb-2 { animation: scale-x-in 500ms cubic-bezier(0.16, 1, 0.3, 1) 960ms both; }
+      .s-blob-1 { transform-box: fill-box; transform-origin: center; animation: caustic-a 15s ease-in-out infinite alternate; }
+      .s-blob-2 { transform-box: fill-box; transform-origin: center; animation: caustic-b 19s ease-in-out infinite alternate; }
+      .s-blob-3 { transform-box: fill-box; transform-origin: center; animation: caustic-c 22s ease-in-out infinite alternate; }
+      .s-blob-4 { transform-box: fill-box; transform-origin: center; animation: caustic-d 24s ease-in-out infinite alternate; }
+      .rim-sheen { stroke-dasharray: 20 80; animation: fade-in 500ms ease 500ms both, rim-glide 8.5s ease-in-out 500ms infinite; }
+      .card1-wrap { animation: fluid-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+      .card2-wrap { animation: fluid-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
+      .card3-wrap { animation: fluid-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both; }
       .freq-bar { transform-box: fill-box; transform-origin: bottom center; }
-      .status-ring { transform-box: fill-box; transform-origin: center; animation: status-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite; }
-      .peak-ring { transform-box: fill-box; transform-origin: center; animation: peak-pulse 2.8s ease-in-out 1.8s infinite; }
-      .spark-line { stroke-dasharray: 100; animation: spark-draw 1.5s cubic-bezier(0.16, 1, 0.3, 1) 820ms both; }
-      .spark-area { animation: area-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) 1.75s both; }
-      .spark-end-dot { animation: fade-in 280ms ease 1.95s both; }
-      .spark-scanner { animation: fade-in 320ms ease 1.8s both; }
-      .gauge-arc { stroke-dasharray: 95.83 100; stroke-dashoffset: 4.17; animation: gauge-fill 1.4s cubic-bezier(0.16, 1, 0.3, 1) 780ms both; }
-      .gauge-scale { transform-box: view-box; transform-origin: 512.0px 134.0px; animation: orbit-cw 28s linear infinite; }
-      .iso-bot { animation: iso-enter-3 700ms cubic-bezier(0.16, 1, 0.3, 1) 760ms both, iso-float-2 6s ease-in-out 1.6s infinite; }
-      .iso-mid { animation: iso-enter-2 720ms cubic-bezier(0.16, 1, 0.3, 1) 880ms both, iso-float-1 5.2s ease-in-out 1.8s infinite; }
-      .iso-top { animation: iso-enter-1 740ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms both, iso-float-3 4.5s ease-in-out 2.0s infinite; }
-      .sig-pulse-h { stroke-dasharray: 28 100; animation: sig-h 4.2s linear 1.2s infinite; }
-      .sig-pulse-v { stroke-dasharray: 28 100; animation: sig-v 4.2s linear 1.2s infinite; }
-      .seg-0 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 850ms cubic-bezier(0.16, 1, 0.3, 1) 940ms both; }
-      .seg-1 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 850ms cubic-bezier(0.16, 1, 0.3, 1) 1040ms both; }
-      .seg-2 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 850ms cubic-bezier(0.16, 1, 0.3, 1) 1140ms both; }
-      .seg-3 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 850ms cubic-bezier(0.16, 1, 0.3, 1) 1240ms both; }
-      .seg-4 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 850ms cubic-bezier(0.16, 1, 0.3, 1) 1340ms both; }
-      .seg-5 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 850ms cubic-bezier(0.16, 1, 0.3, 1) 1440ms both; }
-      .dual-glint { animation: dual-glint-sweep 5s cubic-bezier(0.22, 1, 0.36, 1) 1.9s infinite; }
+      .status-ring { transform-box: fill-box; transform-origin: center; animation: status-pulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite; }
+      .ripple-1 { transform-box: fill-box; transform-origin: center; animation: water-ripple 3.2s cubic-bezier(0.22, 1, 0.36, 1) 1.7s infinite; }
+      .ripple-2 { transform-box: fill-box; transform-origin: center; animation: water-ripple 3.2s cubic-bezier(0.22, 1, 0.36, 1) 2.5s infinite; }
+      .spark-line { stroke-dasharray: 100; animation: spark-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 520ms both; }
+      .spark-lip { stroke-dasharray: 100; animation: spark-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 560ms both; }
+      .spark-area { animation: area-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 1.45s both; }
+      .spark-end-dot { animation: fade-in 300ms ease 1.65s both; }
+      .pearl-bead { animation: fade-in 320ms ease 1.7s both; }
+      .gauge-arc { stroke-dasharray: 95.83 100; stroke-dashoffset: 4.17; animation: gauge-fill 1.4s cubic-bezier(0.16, 1, 0.3, 1) 520ms both; }
+      .gauge-tip { animation: fade-in 320ms ease 1.75s both; }
+      .seg-0 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 820ms cubic-bezier(0.22, 1, 0.36, 1) 640ms both; }
+      .seg-1 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 820ms cubic-bezier(0.22, 1, 0.36, 1) 735ms both; }
+      .seg-2 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 820ms cubic-bezier(0.22, 1, 0.36, 1) 830ms both; }
+      .seg-3 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 820ms cubic-bezier(0.22, 1, 0.36, 1) 925ms both; }
+      .seg-4 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 820ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms both; }
+      .seg-5 { transform-box: fill-box; transform-origin: left center; animation: scale-x-in 820ms cubic-bezier(0.22, 1, 0.36, 1) 1115ms both; }
+      .dual-glint { animation: glass-glint 6s cubic-bezier(0.22, 1, 0.36, 1) 1.6s infinite; }
       .leg-dot { transform-box: fill-box; transform-origin: center; }
       .mini-bar { transform-box: fill-box; transform-origin: left center; }
       @media (prefers-reduced-motion: reduce) {
-        .stage-left, .stage-right, .runner-a, .runner-b, .status-ring,
-        .peak-ring, .spark-scanner, .dual-glint, .sig-pulse-h, .sig-pulse-v, .iso-flow {
+        .rim-sheen, .status-ring, .ripple-1, .ripple-2, .pearl-bead, .dual-glint {
           animation: none !important;
           opacity: 0 !important;
           display: none !important;
         }
-        .shell-draw, .card-draw-1, .card-draw-2, .card-draw-3,
-        .card1-body, .card2-body, .card3-body, .odo-col, .freq-bar,
-        .micro-bar, .spark-line, .spark-area, .spark-end-dot,
-        .gauge-arc, .gauge-scale, .iso-bot, .iso-mid, .iso-top,
-        .seg-item, .leg-item, .leg-dot, .mini-bar,
-        .brk-tl, .brk-tr, .brk-bl, .brk-br {
+        .s-blob-1, .s-blob-2, .s-blob-3, .s-blob-4,
+        .card1-wrap, .card2-wrap, .card3-wrap, .odo-col, .freq-bar,
+        .spark-line, .spark-lip, .spark-area, .spark-end-dot,
+        .gauge-arc, .gauge-tip, .seg-item, .leg-item, .leg-dot, .mini-bar {
           animation: none !important;
           opacity: 1 !important;
           transform: none !important;
@@ -107,313 +69,351 @@
         }
       }
     </style>
-    <pattern id="bp-grid-light" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.8" fill="#5E6977" fill-opacity="0.16" />
-    </pattern>
-    <linearGradient id="spark-area-grad-light" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0969DA" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#0969DA" stop-opacity="0" />
+
+    <!-- Max 2 Static Blur Filters: Backdrop (18) + Refracted Lens (7) -->
+    <filter id="backdrop-blur-light" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="refract-blur-light" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="7" />
+    </filter>
+
+    <!-- Shared Vivid Liquid Caustic Scene -->
+    <g id="liquid-scene">
+      <ellipse cx="165" cy="105" rx="220" ry="96" fill="#38BDF8" fill-opacity="0.56" class="s-blob-1" />
+      <ellipse cx="575" cy="115" rx="205" ry="92" fill="#3B82F6" fill-opacity="0.45" class="s-blob-2" />
+      <ellipse cx="425" cy="245" rx="210" ry="86" fill="#FB7185" fill-opacity="0.34" class="s-blob-3" />
+      <ellipse cx="320" cy="175" rx="160" ry="58" fill="#FFFFFF" fill-opacity="0.80" class="s-blob-4" />
+      <ellipse cx="640" cy="300" rx="155" ry="64" fill="#38BDF8" fill-opacity="0.56" class="s-blob-2" />
+    </g>
+
+    <radialGradient id="clear-tint-light" cx="50%" cy="50%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.44" />
+      <stop offset="75%" stop-color="#FFFFFF" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.24" />
+    </radialGradient>
+    <linearGradient id="meniscus-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.32" />
+      <stop offset="68%" stop-color="#FB7185" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.55" />
     </linearGradient>
-    <clipPath id="stats-shell-clip-light">
-      <rect x="0.5" y="0.5" width="739" height="367" rx="16" />
-    </clipPath>
-    <clipPath id="odo-c-light-clip-0"><rect x="31.0" y="54.0" width="23.0" height="40.0" /></clipPath>
-    <clipPath id="odo-c-light-clip-1"><rect x="52.0" y="54.0" width="23.0" height="40.0" /></clipPath>
-    <clipPath id="odo-c-light-clip-2"><rect x="73.0" y="54.0" width="23.0" height="40.0" /></clipPath>
+    <linearGradient id="razor-rim-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.82" />
+    </linearGradient>
+    <linearGradient id="rim-sheen-grad-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.90" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="spark-area-grad-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="tube-highlight-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.56" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <clipPath id="stats-shell-clip-light"><rect x="0.5" y="0.5" width="739" height="367" rx="28" /></clipPath>
+    <clipPath id="card1-clip-light"><rect x="12.5" y="12.5" width="423" height="189" rx="24" /></clipPath>
+    <clipPath id="card2-clip-light"><rect x="450.5" y="12.5" width="277" height="189" rx="24" /></clipPath>
+    <clipPath id="card3-clip-light"><rect x="12.5" y="216.5" width="715" height="139" rx="24" /></clipPath>
+    <clipPath id="cc-circle-clip-light"><circle cx="658.0" cy="136.0" r="44.0" /></clipPath>
+    <clipPath id="odo-c-light-clip-0"><rect x="29.0" y="54.0" width="23.0" height="40.0" /></clipPath>
+    <clipPath id="odo-c-light-clip-1"><rect x="50.0" y="54.0" width="23.0" height="40.0" /></clipPath>
+    <clipPath id="odo-c-light-clip-2"><rect x="71.0" y="54.0" width="23.0" height="40.0" /></clipPath>
     <clipPath id="odo-r-light-clip-0"><rect x="469.0" y="54.0" width="23.0" height="40.0" /></clipPath>
     <clipPath id="odo-r-light-clip-1"><rect x="490.0" y="54.0" width="23.0" height="40.0" /></clipPath>
     <clipPath id="lang-bar-clip-light">
-      <rect x="32" y="250.0" width="676" height="12.0" rx="4" />
+      <rect x="32" y="252.0" width="676" height="14.0" rx="7" />
     </clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="739" height="367" rx="16" fill="#F4F6F9" />
-
-  <line x1="434.5" y1="105.5" x2="450.5" y2="105.5" stroke="#D4DCE6" stroke-width="1" />
-  <line x1="434.5" y1="105.5" x2="450.5" y2="105.5" stroke="#0969DA" stroke-opacity="0.85" stroke-width="1.5" pathLength="100" stroke-dashoffset="0" opacity="1" class="sig-pulse-h" />
-  <path d="M 442.5 105.5 L 442.5 214.5" fill="none" stroke="#D4DCE6" stroke-width="1" />
-  <path d="M 442.5 105.5 L 442.5 214.5" fill="none" stroke="#0969DA" stroke-opacity="0.85" stroke-width="1.5" pathLength="100" stroke-dashoffset="0" opacity="1" class="sig-pulse-v" />
-
-  <rect x="12.5" y="12.5" width="422" height="186" rx="12" fill="#FFFFFF" />
-  <rect x="12.5" y="12.5" width="422" height="186" rx="12" fill="url(#bp-grid-light)" />
-  <rect x="12.5" y="12.5" width="422" height="186" rx="12" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-1" />
-  <g opacity="1" class="card1-body">
-    <circle cx="36" cy="32" r="2.5" fill="#0969DA" />
-    <circle cx="36" cy="32" r="2.5" fill="none" stroke="#0969DA" stroke-width="1" opacity="0" class="status-ring" />
-    <text x="48" y="36" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Activity, last 12 months</text>
-    <text x="102.0" y="86" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="400" fill="#4A5565">contributions</text>
-
-    <!-- 3 Micro Metric Blocks -->
-    <rect x="32" y="124" width="22" height="2" rx="1" class="micro-bar mb-0" fill="#0969DA" />
-    <text x="32" y="144" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#18202A">166</text>
-    <text x="32" y="160" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#5E6977">commits</text>
-    <rect x="96" y="124" width="22" height="2" rx="1" class="micro-bar mb-1" fill="#4A5565" />
-    <text x="96" y="144" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#18202A">11</text>
-    <text x="96" y="160" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#5E6977">PRs</text>
-    <rect x="142" y="124" width="22" height="2" rx="1" class="micro-bar mb-2" fill="#4A5565" />
-    <text x="142" y="144" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#18202A">19</text>
-    <text x="142" y="160" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#5E6977">active repos</text>
-
-    <!-- 52-Week Telemetry Stage (height=94px) -->
-    <line x1="222.0" y1="50.0" x2="414.0" y2="50.0" stroke="#D4DCE6" stroke-opacity="0.55" stroke-width="1" />
-    <line x1="222.0" y1="81.3" x2="414.0" y2="81.3" stroke="#D4DCE6" stroke-opacity="0.55" stroke-width="1" />
-    <line x1="222.0" y1="112.7" x2="414.0" y2="112.7" stroke="#D4DCE6" stroke-opacity="0.55" stroke-width="1" />
-    <line x1="222.0" y1="144.0" x2="414.0" y2="144.0" stroke="#D4DCE6" stroke-width="1" />
-    <rect x="222.50" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 560ms both, freq-breath 4.4s ease-in-out 2.10s infinite;" />
-    <rect x="226.19" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 578ms both, freq-breath 4.4s ease-in-out 2.24s infinite;" />
-    <rect x="229.88" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 596ms both, freq-breath 4.4s ease-in-out 2.38s infinite;" />
-    <rect x="233.58" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 614ms both, freq-breath 4.4s ease-in-out 2.52s infinite;" />
-    <rect x="237.27" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 632ms both, freq-breath 4.4s ease-in-out 2.66s infinite;" />
-    <rect x="240.96" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 650ms both, freq-breath 4.4s ease-in-out 2.80s infinite;" />
-    <rect x="244.65" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 668ms both, freq-breath 4.4s ease-in-out 2.94s infinite;" />
-    <rect x="248.35" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 686ms both, freq-breath 4.4s ease-in-out 3.08s infinite;" />
-    <rect x="252.04" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 704ms both, freq-breath 4.4s ease-in-out 3.22s infinite;" />
-    <rect x="255.73" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 722ms both, freq-breath 4.4s ease-in-out 3.36s infinite;" />
-    <rect x="259.42" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 740ms both, freq-breath 4.4s ease-in-out 3.50s infinite;" />
-    <rect x="263.12" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 758ms both, freq-breath 4.4s ease-in-out 3.64s infinite;" />
-    <rect x="266.81" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 776ms both, freq-breath 4.4s ease-in-out 3.78s infinite;" />
-    <rect x="270.50" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 794ms both, freq-breath 4.4s ease-in-out 2.10s infinite;" />
-    <rect x="274.19" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 812ms both, freq-breath 4.4s ease-in-out 2.24s infinite;" />
-    <rect x="277.88" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 830ms both, freq-breath 4.4s ease-in-out 2.38s infinite;" />
-    <rect x="281.58" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 848ms both, freq-breath 4.4s ease-in-out 2.52s infinite;" />
-    <rect x="285.27" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 866ms both, freq-breath 4.4s ease-in-out 2.66s infinite;" />
-    <rect x="288.96" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 884ms both, freq-breath 4.4s ease-in-out 2.80s infinite;" />
-    <rect x="292.65" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 902ms both, freq-breath 4.4s ease-in-out 2.94s infinite;" />
-    <rect x="296.35" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 920ms both, freq-breath 4.4s ease-in-out 3.08s infinite;" />
-    <rect x="300.04" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 938ms both, freq-breath 4.4s ease-in-out 3.22s infinite;" />
-    <rect x="303.73" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 956ms both, freq-breath 4.4s ease-in-out 3.36s infinite;" />
-    <rect x="307.42" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 974ms both, freq-breath 4.4s ease-in-out 3.50s infinite;" />
-    <rect x="311.12" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 992ms both, freq-breath 4.4s ease-in-out 3.64s infinite;" />
-    <rect x="314.81" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1010ms both, freq-breath 4.4s ease-in-out 3.78s infinite;" />
-    <rect x="318.50" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1028ms both, freq-breath 4.4s ease-in-out 2.10s infinite;" />
-    <rect x="322.19" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1046ms both, freq-breath 4.4s ease-in-out 2.24s infinite;" />
-    <rect x="325.88" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1064ms both, freq-breath 4.4s ease-in-out 2.38s infinite;" />
-    <rect x="329.58" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1082ms both, freq-breath 4.4s ease-in-out 2.52s infinite;" />
-    <rect x="333.27" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms both, freq-breath 4.4s ease-in-out 2.66s infinite;" />
-    <rect x="336.96" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1118ms both, freq-breath 4.4s ease-in-out 2.80s infinite;" />
-    <rect x="340.65" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1136ms both, freq-breath 4.4s ease-in-out 2.94s infinite;" />
-    <rect x="344.35" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1154ms both, freq-breath 4.4s ease-in-out 3.08s infinite;" />
-    <rect x="348.04" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1172ms both, freq-breath 4.4s ease-in-out 3.22s infinite;" />
-    <rect x="351.73" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1190ms both, freq-breath 4.4s ease-in-out 3.36s infinite;" />
-    <rect x="355.42" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1208ms both, freq-breath 4.4s ease-in-out 3.50s infinite;" />
-    <rect x="359.12" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1226ms both, freq-breath 4.4s ease-in-out 3.64s infinite;" />
-    <rect x="362.81" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1244ms both, freq-breath 4.4s ease-in-out 3.78s infinite;" />
-    <rect x="366.50" y="140.70" width="2.2" height="3.30" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1262ms both, freq-breath 4.4s ease-in-out 2.10s infinite;" />
-    <rect x="370.19" y="120.91" width="2.2" height="23.09" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1280ms both, freq-breath 4.4s ease-in-out 2.24s infinite;" />
-    <rect x="373.88" y="135.75" width="2.2" height="8.25" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1298ms both, freq-breath 4.4s ease-in-out 2.38s infinite;" />
-    <rect x="377.58" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1316ms both, freq-breath 4.4s ease-in-out 2.52s infinite;" />
-    <rect x="381.27" y="109.37" width="2.2" height="34.63" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1334ms both, freq-breath 4.4s ease-in-out 2.66s infinite;" />
-    <rect x="384.96" y="139.05" width="2.2" height="4.95" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1352ms both, freq-breath 4.4s ease-in-out 2.80s infinite;" />
-    <rect x="388.65" y="50.00" width="2.2" height="94.00" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1370ms both, freq-breath 4.4s ease-in-out 2.94s infinite;" />
-    <rect x="392.35" y="87.93" width="2.2" height="56.07" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1388ms both, freq-breath 4.4s ease-in-out 3.08s infinite;" />
-    <rect x="396.04" y="119.26" width="2.2" height="24.74" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1406ms both, freq-breath 4.4s ease-in-out 3.22s infinite;" />
-    <rect x="399.73" y="92.88" width="2.2" height="51.12" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1424ms both, freq-breath 4.4s ease-in-out 3.36s infinite;" />
-    <rect x="403.42" y="139.05" width="2.2" height="4.95" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1442ms both, freq-breath 4.4s ease-in-out 3.50s infinite;" />
-    <rect x="407.12" y="127.51" width="2.2" height="16.49" rx="0.8" fill="#0969DA" fill-opacity="0.32" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1460ms both, freq-breath 4.4s ease-in-out 3.64s infinite;" />
-    <rect x="410.81" y="142.50" width="2.2" height="1.50" rx="0.8" fill="#0969DA" fill-opacity="0.12" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) 1478ms both, freq-breath 4.4s ease-in-out 3.78s infinite;" />
-    <path d="M 222.00,144.00 Q 225.76,144.00 227.65,144.00 Q 229.53,144.00 231.41,144.00 Q 233.29,144.00 235.18,144.00 Q 237.06,144.00 238.94,144.00 Q 240.82,144.00 242.71,144.00 Q 244.59,144.00 246.47,144.00 Q 248.35,144.00 250.24,144.00 Q 252.12,144.00 254.00,144.00 Q 255.88,144.00 257.76,144.00 Q 259.65,144.00 261.53,144.00 Q 263.41,144.00 265.29,144.00 Q 267.18,144.00 269.06,144.00 Q 270.94,144.00 272.82,144.00 Q 274.71,144.00 276.59,144.00 Q 278.47,144.00 280.35,144.00 Q 282.24,144.00 284.12,144.00 Q 286.00,144.00 287.88,144.00 Q 289.76,144.00 291.65,144.00 Q 293.53,144.00 295.41,144.00 Q 297.29,144.00 299.18,144.00 Q 301.06,144.00 302.94,144.00 Q 304.82,144.00 306.71,144.00 Q 308.59,144.00 310.47,144.00 Q 312.35,144.00 314.24,144.00 Q 316.12,144.00 318.00,144.00 Q 319.88,144.00 321.76,144.00 Q 323.65,144.00 325.53,144.00 Q 327.41,144.00 329.29,144.00 Q 331.18,144.00 333.06,144.00 Q 334.94,144.00 336.82,144.00 Q 338.71,144.00 340.59,144.00 Q 342.47,144.00 344.35,144.00 Q 346.24,144.00 348.12,144.00 Q 350.00,144.00 351.88,144.00 Q 353.76,144.00 355.65,144.00 Q 357.53,144.00 359.41,144.00 Q 361.29,144.00 363.18,144.00 Q 365.06,144.00 366.94,142.35 Q 368.82,140.70 370.71,130.81 Q 372.59,120.91 374.47,128.33 Q 376.35,135.75 378.24,139.88 Q 380.12,144.00 382.00,126.68 Q 383.88,109.37 385.76,124.21 Q 387.65,139.05 389.53,94.53 Q 391.41,50.00 393.29,68.96 Q 395.18,87.93 397.06,103.60 Q 398.94,119.26 400.82,106.07 Q 402.71,92.88 404.59,115.96 Q 406.47,139.05 408.35,133.28 Q 410.24,127.51 412.12,135.75 L 414.00,144.00 L 414.00,144.00 L 222.00,144.00 Z" opacity="1" class="spark-area" fill="url(#spark-area-grad-light)" />
-    <path d="M 222.00,144.00 Q 225.76,144.00 227.65,144.00 Q 229.53,144.00 231.41,144.00 Q 233.29,144.00 235.18,144.00 Q 237.06,144.00 238.94,144.00 Q 240.82,144.00 242.71,144.00 Q 244.59,144.00 246.47,144.00 Q 248.35,144.00 250.24,144.00 Q 252.12,144.00 254.00,144.00 Q 255.88,144.00 257.76,144.00 Q 259.65,144.00 261.53,144.00 Q 263.41,144.00 265.29,144.00 Q 267.18,144.00 269.06,144.00 Q 270.94,144.00 272.82,144.00 Q 274.71,144.00 276.59,144.00 Q 278.47,144.00 280.35,144.00 Q 282.24,144.00 284.12,144.00 Q 286.00,144.00 287.88,144.00 Q 289.76,144.00 291.65,144.00 Q 293.53,144.00 295.41,144.00 Q 297.29,144.00 299.18,144.00 Q 301.06,144.00 302.94,144.00 Q 304.82,144.00 306.71,144.00 Q 308.59,144.00 310.47,144.00 Q 312.35,144.00 314.24,144.00 Q 316.12,144.00 318.00,144.00 Q 319.88,144.00 321.76,144.00 Q 323.65,144.00 325.53,144.00 Q 327.41,144.00 329.29,144.00 Q 331.18,144.00 333.06,144.00 Q 334.94,144.00 336.82,144.00 Q 338.71,144.00 340.59,144.00 Q 342.47,144.00 344.35,144.00 Q 346.24,144.00 348.12,144.00 Q 350.00,144.00 351.88,144.00 Q 353.76,144.00 355.65,144.00 Q 357.53,144.00 359.41,144.00 Q 361.29,144.00 363.18,144.00 Q 365.06,144.00 366.94,142.35 Q 368.82,140.70 370.71,130.81 Q 372.59,120.91 374.47,128.33 Q 376.35,135.75 378.24,139.88 Q 380.12,144.00 382.00,126.68 Q 383.88,109.37 385.76,124.21 Q 387.65,139.05 389.53,94.53 Q 391.41,50.00 393.29,68.96 Q 395.18,87.93 397.06,103.60 Q 398.94,119.26 400.82,106.07 Q 402.71,92.88 404.59,115.96 Q 406.47,139.05 408.35,133.28 Q 410.24,127.51 412.12,135.75 L 414.00,144.00" pathLength="100" stroke-dashoffset="0" class="spark-line" stroke="#0969DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <circle cx="391.41" cy="50.00" r="3" fill="none" stroke="#0969DA" stroke-width="1.2" />
-    <circle cx="391.41" cy="50.00" r="4" fill="none" stroke="#0969DA" stroke-width="1" opacity="0" class="peak-ring" />
-    <text x="383.4" y="60.0" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" font-weight="500" fill="#0969DA">peak 57/wk</text>
-    <circle cx="414.00" cy="144.00" r="2.5" opacity="1" class="spark-end-dot" fill="#0969DA" />
-    <g opacity="0" class="spark-scanner">
-      <line x1="0" y1="48.0" x2="0" y2="146.0" stroke="#0969DA" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 2">
-        <animateTransform attributeName="transform" type="translate" from="222.0 0" to="414.0 0" dur="5.5s" begin="1.8s" repeatCount="indefinite" />
-      </line>
+  <rect x="0.5" y="0.5" width="739" height="367" rx="28" fill="#DCEEFF" />
+  <g clip-path="url(#stats-shell-clip-light)">
+    <g filter="url(#backdrop-blur-light)">
+      <use href="#liquid-scene" />
     </g>
-    <g opacity="0" class="spark-scanner">
-      <circle cx="0" cy="0" r="6.5" fill="none" stroke="#0969DA" stroke-opacity="0.55" stroke-width="1" />
-      <line x1="-9" y1="0" x2="-5" y2="0" stroke="#0969DA" stroke-opacity="0.6" stroke-width="1" />
-      <line x1="5" y1="0" x2="9" y2="0" stroke="#0969DA" stroke-opacity="0.6" stroke-width="1" />
-      <circle cx="0" cy="0" r="2.5" fill="#0969DA" />
-      <animateMotion path="M 222.00,144.00 Q 225.76,144.00 227.65,144.00 Q 229.53,144.00 231.41,144.00 Q 233.29,144.00 235.18,144.00 Q 237.06,144.00 238.94,144.00 Q 240.82,144.00 242.71,144.00 Q 244.59,144.00 246.47,144.00 Q 248.35,144.00 250.24,144.00 Q 252.12,144.00 254.00,144.00 Q 255.88,144.00 257.76,144.00 Q 259.65,144.00 261.53,144.00 Q 263.41,144.00 265.29,144.00 Q 267.18,144.00 269.06,144.00 Q 270.94,144.00 272.82,144.00 Q 274.71,144.00 276.59,144.00 Q 278.47,144.00 280.35,144.00 Q 282.24,144.00 284.12,144.00 Q 286.00,144.00 287.88,144.00 Q 289.76,144.00 291.65,144.00 Q 293.53,144.00 295.41,144.00 Q 297.29,144.00 299.18,144.00 Q 301.06,144.00 302.94,144.00 Q 304.82,144.00 306.71,144.00 Q 308.59,144.00 310.47,144.00 Q 312.35,144.00 314.24,144.00 Q 316.12,144.00 318.00,144.00 Q 319.88,144.00 321.76,144.00 Q 323.65,144.00 325.53,144.00 Q 327.41,144.00 329.29,144.00 Q 331.18,144.00 333.06,144.00 Q 334.94,144.00 336.82,144.00 Q 338.71,144.00 340.59,144.00 Q 342.47,144.00 344.35,144.00 Q 346.24,144.00 348.12,144.00 Q 350.00,144.00 351.88,144.00 Q 353.76,144.00 355.65,144.00 Q 357.53,144.00 359.41,144.00 Q 361.29,144.00 363.18,144.00 Q 365.06,144.00 366.94,142.35 Q 368.82,140.70 370.71,130.81 Q 372.59,120.91 374.47,128.33 Q 376.35,135.75 378.24,139.88 Q 380.12,144.00 382.00,126.68 Q 383.88,109.37 385.76,124.21 Q 387.65,139.05 389.53,94.53 Q 391.41,50.00 393.29,68.96 Q 395.18,87.93 397.06,103.60 Q 398.94,119.26 400.82,106.07 Q 402.71,92.88 404.59,115.96 Q 406.47,139.05 408.35,133.28 Q 410.24,127.51 412.12,135.75 L 414.00,144.00" dur="5.5s" begin="1.8s" repeatCount="indefinite" />
-    </g>
-    <text x="222.0" y="160" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" fill="#5E6977">Q1</text>
-    <text x="285.4" y="160" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" fill="#5E6977">Q2</text>
-    <text x="348.7" y="160" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" fill="#5E6977">Q3</text>
-    <text x="414.0" y="160" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" fill="#5E6977">Q4</text>
   </g>
+
+  <g opacity="1" class="card1-wrap">
+    <rect x="12.5" y="16.5" width="424.0" height="190.0" rx="24.0" fill="#0B1324" fill-opacity="0.05" />
+    <rect x="12.5" y="14.0" width="424.0" height="190.0" rx="24.0" fill="#0B1324" fill-opacity="0.05" />
+    <g clip-path="url(#card1-clip-light)">
+      <g filter="url(#refract-blur-light)">
+        <use href="#liquid-scene" transform="translate(224.0, 107.0) scale(1.08) translate(-224.0, -107.0)" />
+      </g>
+      <rect x="12.5" y="12.5" width="423.0" height="189.0" rx="24.0" fill="url(#clear-tint-light)" />
+      <rect x="12.5" y="12.5" width="423.0" height="189.0" rx="24.0" fill="none" stroke="url(#meniscus-light)" stroke-width="9" />
+    </g>
+    <rect x="12.5" y="12.5" width="423.0" height="189.0" rx="24.0" fill="none" stroke="#0B1324" stroke-opacity="0.08" stroke-width="1" />
+    <rect x="12.5" y="12.5" width="423.0" height="189.0" rx="24.0" fill="none" stroke="url(#razor-rim-light)" stroke-width="1.4" />
+    <circle cx="34" cy="34" r="3" fill="#0284C7" />
+    <circle cx="33" cy="33" r="1.1" fill="#FFFFFF" fill-opacity="0.92" />
+    <circle cx="34" cy="34" r="3" fill="none" stroke="#0284C7" stroke-width="1" opacity="0" class="status-ring" />
+    <text x="46" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#1E293B">Activity, last 12 months</text>
+    <text x="100.0" y="86" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="500" fill="#1E293B">contributions</text>
+
+    <!-- 3 Clear Glass Capsule Chips -->
+    <rect x="28.5" y="124.5" width="62" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.42" stroke="url(#razor-rim-light)" stroke-width="1.1" />
+    <text x="38" y="149" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#0B1324">166</text>
+    <text x="38" y="166" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11" font-weight="500" fill="#334155" fill-opacity="1">commits</text>
+    <rect x="96.5" y="124.5" width="46" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.42" stroke="url(#razor-rim-light)" stroke-width="1.1" />
+    <text x="106" y="149" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#0B1324">11</text>
+    <text x="106" y="166" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11" font-weight="500" fill="#334155" fill-opacity="1">PRs</text>
+    <rect x="148.5" y="124.5" width="82" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.42" stroke="url(#razor-rim-light)" stroke-width="1.1" />
+    <text x="158" y="149" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#0B1324">19</text>
+    <text x="158" y="166" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11" font-weight="500" fill="#334155" fill-opacity="1">active repos</text>
+
+    <!-- 52-Week Smooth Cubic Bezier Wave -->
+    <line x1="244.0" y1="54.0" x2="418.0" y2="54.0" stroke="#0B1324" stroke-opacity="0.10" stroke-width="1" />
+    <line x1="244.0" y1="87.3" x2="418.0" y2="87.3" stroke="#0B1324" stroke-opacity="0.10" stroke-width="1" />
+    <line x1="244.0" y1="120.7" x2="418.0" y2="120.7" stroke="#0B1324" stroke-opacity="0.10" stroke-width="1" />
+    <line x1="244.0" y1="154.0" x2="418.0" y2="154.0" stroke="#0B1324" stroke-opacity="0.22" stroke-width="1" />
+    <rect x="244.40" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both, freq-breath 4.6s ease-in-out 1.80s infinite;" />
+    <rect x="247.75" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 356ms both, freq-breath 4.6s ease-in-out 1.96s infinite;" />
+    <rect x="251.09" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 372ms both, freq-breath 4.6s ease-in-out 2.12s infinite;" />
+    <rect x="254.44" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 388ms both, freq-breath 4.6s ease-in-out 2.28s infinite;" />
+    <rect x="257.78" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 404ms both, freq-breath 4.6s ease-in-out 2.44s infinite;" />
+    <rect x="261.13" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both, freq-breath 4.6s ease-in-out 2.60s infinite;" />
+    <rect x="264.48" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 436ms both, freq-breath 4.6s ease-in-out 2.76s infinite;" />
+    <rect x="267.82" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 452ms both, freq-breath 4.6s ease-in-out 2.92s infinite;" />
+    <rect x="271.17" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 468ms both, freq-breath 4.6s ease-in-out 3.08s infinite;" />
+    <rect x="274.52" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 484ms both, freq-breath 4.6s ease-in-out 3.24s infinite;" />
+    <rect x="277.86" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both, freq-breath 4.6s ease-in-out 3.40s infinite;" />
+    <rect x="281.21" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 516ms both, freq-breath 4.6s ease-in-out 3.56s infinite;" />
+    <rect x="284.55" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 532ms both, freq-breath 4.6s ease-in-out 1.80s infinite;" />
+    <rect x="287.90" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 548ms both, freq-breath 4.6s ease-in-out 1.96s infinite;" />
+    <rect x="291.25" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 564ms both, freq-breath 4.6s ease-in-out 2.12s infinite;" />
+    <rect x="294.59" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 580ms both, freq-breath 4.6s ease-in-out 2.28s infinite;" />
+    <rect x="297.94" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 596ms both, freq-breath 4.6s ease-in-out 2.44s infinite;" />
+    <rect x="301.28" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 612ms both, freq-breath 4.6s ease-in-out 2.60s infinite;" />
+    <rect x="304.63" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 628ms both, freq-breath 4.6s ease-in-out 2.76s infinite;" />
+    <rect x="307.98" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 644ms both, freq-breath 4.6s ease-in-out 2.92s infinite;" />
+    <rect x="311.32" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both, freq-breath 4.6s ease-in-out 3.08s infinite;" />
+    <rect x="314.67" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 676ms both, freq-breath 4.6s ease-in-out 3.24s infinite;" />
+    <rect x="318.02" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 692ms both, freq-breath 4.6s ease-in-out 3.40s infinite;" />
+    <rect x="321.36" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 708ms both, freq-breath 4.6s ease-in-out 3.56s infinite;" />
+    <rect x="324.71" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 724ms both, freq-breath 4.6s ease-in-out 1.80s infinite;" />
+    <rect x="328.05" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 740ms both, freq-breath 4.6s ease-in-out 1.96s infinite;" />
+    <rect x="331.40" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 756ms both, freq-breath 4.6s ease-in-out 2.12s infinite;" />
+    <rect x="334.75" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 772ms both, freq-breath 4.6s ease-in-out 2.28s infinite;" />
+    <rect x="338.09" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 788ms both, freq-breath 4.6s ease-in-out 2.44s infinite;" />
+    <rect x="341.44" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 804ms both, freq-breath 4.6s ease-in-out 2.60s infinite;" />
+    <rect x="344.78" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 820ms both, freq-breath 4.6s ease-in-out 2.76s infinite;" />
+    <rect x="348.13" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 836ms both, freq-breath 4.6s ease-in-out 2.92s infinite;" />
+    <rect x="351.48" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 852ms both, freq-breath 4.6s ease-in-out 3.08s infinite;" />
+    <rect x="354.82" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 868ms both, freq-breath 4.6s ease-in-out 3.24s infinite;" />
+    <rect x="358.17" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 884ms both, freq-breath 4.6s ease-in-out 3.40s infinite;" />
+    <rect x="361.52" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both, freq-breath 4.6s ease-in-out 3.56s infinite;" />
+    <rect x="364.86" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 916ms both, freq-breath 4.6s ease-in-out 1.80s infinite;" />
+    <rect x="368.21" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 932ms both, freq-breath 4.6s ease-in-out 1.96s infinite;" />
+    <rect x="371.55" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 948ms both, freq-breath 4.6s ease-in-out 2.12s infinite;" />
+    <rect x="374.90" y="150.00" width="2.4" height="4.00" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 964ms both, freq-breath 4.6s ease-in-out 2.28s infinite;" />
+    <rect x="378.25" y="129.44" width="2.4" height="24.56" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 980ms both, freq-breath 4.6s ease-in-out 2.44s infinite;" />
+    <rect x="381.59" y="145.23" width="2.4" height="8.77" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 996ms both, freq-breath 4.6s ease-in-out 2.60s infinite;" />
+    <rect x="384.94" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1012ms both, freq-breath 4.6s ease-in-out 2.76s infinite;" />
+    <rect x="388.28" y="117.16" width="2.4" height="36.84" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1028ms both, freq-breath 4.6s ease-in-out 2.92s infinite;" />
+    <rect x="391.63" y="148.74" width="2.4" height="5.26" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1044ms both, freq-breath 4.6s ease-in-out 3.08s infinite;" />
+    <rect x="394.98" y="54.00" width="2.4" height="100.00" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1060ms both, freq-breath 4.6s ease-in-out 3.24s infinite;" />
+    <rect x="398.32" y="94.35" width="2.4" height="59.65" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1076ms both, freq-breath 4.6s ease-in-out 3.40s infinite;" />
+    <rect x="401.67" y="127.68" width="2.4" height="26.32" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1092ms both, freq-breath 4.6s ease-in-out 3.56s infinite;" />
+    <rect x="405.02" y="99.61" width="2.4" height="54.39" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1108ms both, freq-breath 4.6s ease-in-out 1.80s infinite;" />
+    <rect x="408.36" y="148.74" width="2.4" height="5.26" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1124ms both, freq-breath 4.6s ease-in-out 1.96s infinite;" />
+    <rect x="411.71" y="136.46" width="2.4" height="17.54" rx="1.2" fill="#0284C7" fill-opacity="0.28" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1140ms both, freq-breath 4.6s ease-in-out 2.12s infinite;" />
+    <rect x="415.05" y="151.80" width="2.4" height="2.20" rx="1.2" fill="#0284C7" fill-opacity="0.10" class="freq-bar" style="animation: freq-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1156ms both, freq-breath 4.6s ease-in-out 2.28s infinite;" />
+    <path d="M 244.00,154.00 C 245.14,154.00 246.27,154.00 247.41,154.00 C 248.55,154.00 249.69,154.00 250.82,154.00 C 251.96,154.00 253.10,154.00 254.24,154.00 C 255.37,154.00 256.51,154.00 257.65,154.00 C 258.78,154.00 259.92,154.00 261.06,154.00 C 262.20,154.00 263.33,154.00 264.47,154.00 C 265.61,154.00 266.75,154.00 267.88,154.00 C 269.02,154.00 270.16,154.00 271.29,154.00 C 272.43,154.00 273.57,154.00 274.71,154.00 C 275.84,154.00 276.98,154.00 278.12,154.00 C 279.25,154.00 280.39,154.00 281.53,154.00 C 282.67,154.00 283.80,154.00 284.94,154.00 C 286.08,154.00 287.22,154.00 288.35,154.00 C 289.49,154.00 290.63,154.00 291.76,154.00 C 292.90,154.00 294.04,154.00 295.18,154.00 C 296.31,154.00 297.45,154.00 298.59,154.00 C 299.73,154.00 300.86,154.00 302.00,154.00 C 303.14,154.00 304.27,154.00 305.41,154.00 C 306.55,154.00 307.69,154.00 308.82,154.00 C 309.96,154.00 311.10,154.00 312.24,154.00 C 313.37,154.00 314.51,154.00 315.65,154.00 C 316.78,154.00 317.92,154.00 319.06,154.00 C 320.20,154.00 321.33,154.00 322.47,154.00 C 323.61,154.00 324.75,154.00 325.88,154.00 C 327.02,154.00 328.16,154.00 329.29,154.00 C 330.43,154.00 331.57,154.00 332.71,154.00 C 333.84,154.00 334.98,154.00 336.12,154.00 C 337.25,154.00 338.39,154.00 339.53,154.00 C 340.67,154.00 341.80,154.00 342.94,154.00 C 344.08,154.00 345.22,154.00 346.35,154.00 C 347.49,154.00 348.63,154.00 349.76,154.00 C 350.90,154.00 352.04,154.00 353.18,154.00 C 354.31,154.00 355.45,154.00 356.59,154.00 C 357.73,154.00 358.86,154.00 360.00,154.00 C 361.14,154.00 362.27,154.00 363.41,154.00 C 364.55,154.00 365.69,154.00 366.82,154.00 C 367.96,154.00 369.10,154.00 370.24,154.00 C 371.37,154.00 372.51,154.00 373.65,154.00 C 374.78,154.00 375.92,152.50 377.06,150.49 C 378.20,148.49 379.33,129.44 380.47,129.44 C 381.61,129.44 382.75,141.47 383.88,145.23 C 385.02,148.99 386.16,154.00 387.29,154.00 C 388.43,154.00 389.57,117.16 390.71,117.16 C 391.84,117.16 392.98,148.74 394.12,148.74 C 395.25,148.74 396.39,54.00 397.53,54.00 C 398.67,54.00 399.80,82.18 400.94,94.35 C 402.08,106.52 403.22,127.68 404.35,127.68 C 405.49,127.68 406.63,99.61 407.76,99.61 C 408.90,99.61 410.04,148.74 411.18,148.74 C 412.31,148.74 413.45,136.46 414.59,136.46 C 415.73,136.46 416.86,148.15 418.00,154.00 L 418.00,154.00 L 244.00,154.00 Z" opacity="1" class="spark-area" fill="url(#spark-area-grad-light)" />
+    <path d="M 244.00,154.00 C 245.14,154.00 246.27,154.00 247.41,154.00 C 248.55,154.00 249.69,154.00 250.82,154.00 C 251.96,154.00 253.10,154.00 254.24,154.00 C 255.37,154.00 256.51,154.00 257.65,154.00 C 258.78,154.00 259.92,154.00 261.06,154.00 C 262.20,154.00 263.33,154.00 264.47,154.00 C 265.61,154.00 266.75,154.00 267.88,154.00 C 269.02,154.00 270.16,154.00 271.29,154.00 C 272.43,154.00 273.57,154.00 274.71,154.00 C 275.84,154.00 276.98,154.00 278.12,154.00 C 279.25,154.00 280.39,154.00 281.53,154.00 C 282.67,154.00 283.80,154.00 284.94,154.00 C 286.08,154.00 287.22,154.00 288.35,154.00 C 289.49,154.00 290.63,154.00 291.76,154.00 C 292.90,154.00 294.04,154.00 295.18,154.00 C 296.31,154.00 297.45,154.00 298.59,154.00 C 299.73,154.00 300.86,154.00 302.00,154.00 C 303.14,154.00 304.27,154.00 305.41,154.00 C 306.55,154.00 307.69,154.00 308.82,154.00 C 309.96,154.00 311.10,154.00 312.24,154.00 C 313.37,154.00 314.51,154.00 315.65,154.00 C 316.78,154.00 317.92,154.00 319.06,154.00 C 320.20,154.00 321.33,154.00 322.47,154.00 C 323.61,154.00 324.75,154.00 325.88,154.00 C 327.02,154.00 328.16,154.00 329.29,154.00 C 330.43,154.00 331.57,154.00 332.71,154.00 C 333.84,154.00 334.98,154.00 336.12,154.00 C 337.25,154.00 338.39,154.00 339.53,154.00 C 340.67,154.00 341.80,154.00 342.94,154.00 C 344.08,154.00 345.22,154.00 346.35,154.00 C 347.49,154.00 348.63,154.00 349.76,154.00 C 350.90,154.00 352.04,154.00 353.18,154.00 C 354.31,154.00 355.45,154.00 356.59,154.00 C 357.73,154.00 358.86,154.00 360.00,154.00 C 361.14,154.00 362.27,154.00 363.41,154.00 C 364.55,154.00 365.69,154.00 366.82,154.00 C 367.96,154.00 369.10,154.00 370.24,154.00 C 371.37,154.00 372.51,154.00 373.65,154.00 C 374.78,154.00 375.92,152.50 377.06,150.49 C 378.20,148.49 379.33,129.44 380.47,129.44 C 381.61,129.44 382.75,141.47 383.88,145.23 C 385.02,148.99 386.16,154.00 387.29,154.00 C 388.43,154.00 389.57,117.16 390.71,117.16 C 391.84,117.16 392.98,148.74 394.12,148.74 C 395.25,148.74 396.39,54.00 397.53,54.00 C 398.67,54.00 399.80,82.18 400.94,94.35 C 402.08,106.52 403.22,127.68 404.35,127.68 C 405.49,127.68 406.63,99.61 407.76,99.61 C 408.90,99.61 410.04,148.74 411.18,148.74 C 412.31,148.74 413.45,136.46 414.59,136.46 C 415.73,136.46 416.86,148.15 418.00,154.00" pathLength="100" stroke-dashoffset="0" class="spark-line" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <path d="M 244.00,154.00 C 245.14,154.00 246.27,154.00 247.41,154.00 C 248.55,154.00 249.69,154.00 250.82,154.00 C 251.96,154.00 253.10,154.00 254.24,154.00 C 255.37,154.00 256.51,154.00 257.65,154.00 C 258.78,154.00 259.92,154.00 261.06,154.00 C 262.20,154.00 263.33,154.00 264.47,154.00 C 265.61,154.00 266.75,154.00 267.88,154.00 C 269.02,154.00 270.16,154.00 271.29,154.00 C 272.43,154.00 273.57,154.00 274.71,154.00 C 275.84,154.00 276.98,154.00 278.12,154.00 C 279.25,154.00 280.39,154.00 281.53,154.00 C 282.67,154.00 283.80,154.00 284.94,154.00 C 286.08,154.00 287.22,154.00 288.35,154.00 C 289.49,154.00 290.63,154.00 291.76,154.00 C 292.90,154.00 294.04,154.00 295.18,154.00 C 296.31,154.00 297.45,154.00 298.59,154.00 C 299.73,154.00 300.86,154.00 302.00,154.00 C 303.14,154.00 304.27,154.00 305.41,154.00 C 306.55,154.00 307.69,154.00 308.82,154.00 C 309.96,154.00 311.10,154.00 312.24,154.00 C 313.37,154.00 314.51,154.00 315.65,154.00 C 316.78,154.00 317.92,154.00 319.06,154.00 C 320.20,154.00 321.33,154.00 322.47,154.00 C 323.61,154.00 324.75,154.00 325.88,154.00 C 327.02,154.00 328.16,154.00 329.29,154.00 C 330.43,154.00 331.57,154.00 332.71,154.00 C 333.84,154.00 334.98,154.00 336.12,154.00 C 337.25,154.00 338.39,154.00 339.53,154.00 C 340.67,154.00 341.80,154.00 342.94,154.00 C 344.08,154.00 345.22,154.00 346.35,154.00 C 347.49,154.00 348.63,154.00 349.76,154.00 C 350.90,154.00 352.04,154.00 353.18,154.00 C 354.31,154.00 355.45,154.00 356.59,154.00 C 357.73,154.00 358.86,154.00 360.00,154.00 C 361.14,154.00 362.27,154.00 363.41,154.00 C 364.55,154.00 365.69,154.00 366.82,154.00 C 367.96,154.00 369.10,154.00 370.24,154.00 C 371.37,154.00 372.51,154.00 373.65,154.00 C 374.78,154.00 375.92,152.50 377.06,150.49 C 378.20,148.49 379.33,129.44 380.47,129.44 C 381.61,129.44 382.75,141.47 383.88,145.23 C 385.02,148.99 386.16,154.00 387.29,154.00 C 388.43,154.00 389.57,117.16 390.71,117.16 C 391.84,117.16 392.98,148.74 394.12,148.74 C 395.25,148.74 396.39,54.00 397.53,54.00 C 398.67,54.00 399.80,82.18 400.94,94.35 C 402.08,106.52 403.22,127.68 404.35,127.68 C 405.49,127.68 406.63,99.61 407.76,99.61 C 408.90,99.61 410.04,148.74 411.18,148.74 C 412.31,148.74 413.45,136.46 414.59,136.46 C 415.73,136.46 416.86,148.15 418.00,154.00" transform="translate(0, -1)" pathLength="100" stroke-dashoffset="0" class="spark-lip" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1" stroke-linecap="round" fill="none" />
+    <circle cx="397.53" cy="54.00" r="3.5" fill="none" stroke="#0284C7" stroke-width="1.1" opacity="0" class="ripple-1" />
+    <circle cx="397.53" cy="54.00" r="3.5" fill="none" stroke="#0284C7" stroke-width="1.1" opacity="0" class="ripple-2" />
+    <circle cx="397.53" cy="54.00" r="2.8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4" />
+    <text x="389.5" y="64.0" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" font-weight="600" fill="#075985">peak 57/wk</text>
+    <circle cx="418.00" cy="154.00" r="2.6" opacity="1" class="spark-end-dot" fill="#0284C7" />
+    <g opacity="0" class="pearl-bead">
+      <circle cx="0" cy="0" r="6.8" fill="#FFFFFF" fill-opacity="0.20" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.1" />
+      <circle cx="0" cy="0" r="2.8" fill="#0284C7" />
+      <circle cx="-1" cy="-1" r="1.1" fill="#FFFFFF" fill-opacity="0.95" />
+      <animateMotion path="M 244.00,154.00 C 245.14,154.00 246.27,154.00 247.41,154.00 C 248.55,154.00 249.69,154.00 250.82,154.00 C 251.96,154.00 253.10,154.00 254.24,154.00 C 255.37,154.00 256.51,154.00 257.65,154.00 C 258.78,154.00 259.92,154.00 261.06,154.00 C 262.20,154.00 263.33,154.00 264.47,154.00 C 265.61,154.00 266.75,154.00 267.88,154.00 C 269.02,154.00 270.16,154.00 271.29,154.00 C 272.43,154.00 273.57,154.00 274.71,154.00 C 275.84,154.00 276.98,154.00 278.12,154.00 C 279.25,154.00 280.39,154.00 281.53,154.00 C 282.67,154.00 283.80,154.00 284.94,154.00 C 286.08,154.00 287.22,154.00 288.35,154.00 C 289.49,154.00 290.63,154.00 291.76,154.00 C 292.90,154.00 294.04,154.00 295.18,154.00 C 296.31,154.00 297.45,154.00 298.59,154.00 C 299.73,154.00 300.86,154.00 302.00,154.00 C 303.14,154.00 304.27,154.00 305.41,154.00 C 306.55,154.00 307.69,154.00 308.82,154.00 C 309.96,154.00 311.10,154.00 312.24,154.00 C 313.37,154.00 314.51,154.00 315.65,154.00 C 316.78,154.00 317.92,154.00 319.06,154.00 C 320.20,154.00 321.33,154.00 322.47,154.00 C 323.61,154.00 324.75,154.00 325.88,154.00 C 327.02,154.00 328.16,154.00 329.29,154.00 C 330.43,154.00 331.57,154.00 332.71,154.00 C 333.84,154.00 334.98,154.00 336.12,154.00 C 337.25,154.00 338.39,154.00 339.53,154.00 C 340.67,154.00 341.80,154.00 342.94,154.00 C 344.08,154.00 345.22,154.00 346.35,154.00 C 347.49,154.00 348.63,154.00 349.76,154.00 C 350.90,154.00 352.04,154.00 353.18,154.00 C 354.31,154.00 355.45,154.00 356.59,154.00 C 357.73,154.00 358.86,154.00 360.00,154.00 C 361.14,154.00 362.27,154.00 363.41,154.00 C 364.55,154.00 365.69,154.00 366.82,154.00 C 367.96,154.00 369.10,154.00 370.24,154.00 C 371.37,154.00 372.51,154.00 373.65,154.00 C 374.78,154.00 375.92,152.50 377.06,150.49 C 378.20,148.49 379.33,129.44 380.47,129.44 C 381.61,129.44 382.75,141.47 383.88,145.23 C 385.02,148.99 386.16,154.00 387.29,154.00 C 388.43,154.00 389.57,117.16 390.71,117.16 C 391.84,117.16 392.98,148.74 394.12,148.74 C 395.25,148.74 396.39,54.00 397.53,54.00 C 398.67,54.00 399.80,82.18 400.94,94.35 C 402.08,106.52 403.22,127.68 404.35,127.68 C 405.49,127.68 406.63,99.61 407.76,99.61 C 408.90,99.61 410.04,148.74 411.18,148.74 C 412.31,148.74 413.45,136.46 414.59,136.46 C 415.73,136.46 416.86,148.15 418.00,154.00" dur="6s" begin="1.7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1" />
+    </g>
+    <text x="244.0" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" font-weight="500" fill="#334155" fill-opacity="1">Q1</text>
+    <text x="301.4" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" font-weight="500" fill="#334155" fill-opacity="1">Q2</text>
+    <text x="358.8" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" font-weight="500" fill="#334155" fill-opacity="1">Q3</text>
+    <text x="418.0" y="172" text-anchor="end" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" font-weight="500" fill="#334155" fill-opacity="1">Q4</text>
   <g clip-path="url(#odo-c-light-clip-0)">
-    <g class="odo-col" style="animation: odo-roll 1320ms cubic-bezier(0.16, 1, 0.3, 1) 540ms both;">
-      <text x="42.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">5</text>
-      <text x="42.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">6</text>
-      <text x="42.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">7</text>
-      <text x="42.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">8</text>
-      <text x="42.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">9</text>
-      <text x="42.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">0</text>
-      <text x="42.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">1</text>
+    <g class="odo-col" style="animation: odo-roll 1360ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;">
+      <text x="40.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">5</text>
+      <text x="40.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">6</text>
+      <text x="40.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">7</text>
+      <text x="40.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">8</text>
+      <text x="40.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">9</text>
+      <text x="40.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">0</text>
+      <text x="40.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">1</text>
     </g>
   </g>
   <g clip-path="url(#odo-c-light-clip-1)">
-    <g class="odo-col" style="animation: odo-roll 1450ms cubic-bezier(0.16, 1, 0.3, 1) 660ms both;">
-      <text x="63.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">3</text>
-      <text x="63.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">4</text>
-      <text x="63.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">5</text>
-      <text x="63.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">6</text>
-      <text x="63.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">7</text>
-      <text x="63.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">8</text>
-      <text x="63.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">9</text>
+    <g class="odo-col" style="animation: odo-roll 1480ms cubic-bezier(0.16, 1, 0.3, 1) 370ms both;">
+      <text x="61.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">3</text>
+      <text x="61.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">4</text>
+      <text x="61.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">5</text>
+      <text x="61.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">6</text>
+      <text x="61.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">7</text>
+      <text x="61.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">8</text>
+      <text x="61.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">9</text>
     </g>
   </g>
   <g clip-path="url(#odo-c-light-clip-2)">
-    <g class="odo-col" style="animation: odo-roll 1580ms cubic-bezier(0.16, 1, 0.3, 1) 780ms both;">
-      <text x="84.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">9</text>
-      <text x="84.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">0</text>
-      <text x="84.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">1</text>
-      <text x="84.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">2</text>
-      <text x="84.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">3</text>
-      <text x="84.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">4</text>
-      <text x="84.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">5</text>
+    <g class="odo-col" style="animation: odo-roll 1600ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both;">
+      <text x="82.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">9</text>
+      <text x="82.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">0</text>
+      <text x="82.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">1</text>
+      <text x="82.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">2</text>
+      <text x="82.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">3</text>
+      <text x="82.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">4</text>
+      <text x="82.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">5</text>
     </g>
   </g>
-
-  <rect x="450.5" y="12.5" width="277" height="186" rx="12" fill="#FFFFFF" />
-  <rect x="450.5" y="12.5" width="277" height="186" rx="12" fill="url(#bp-grid-light)" />
-  <rect x="450.5" y="12.5" width="277" height="186" rx="12" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-2" />
-  <g opacity="1" class="card2-body">
-    <text x="470" y="36" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Repositories</text>
-    <text x="519.0" y="86" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="400" fill="#4A5565">public repos</text>
-
-    <!-- Real Data Radial Arc Gauge -->
-    <g class="gauge-scale">
-      <circle cx="512.0" cy="134.0" r="28" fill="none" stroke="#5E6977" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 5" />
-    </g>
-    <circle cx="512.0" cy="134.0" r="22.0" fill="none" stroke="#E4E9F0" stroke-width="4" />
-    <circle cx="512.0" cy="134.0" r="22.0" fill="none" stroke="#0969DA" stroke-width="4" stroke-linecap="round" pathLength="100" transform="rotate(-90 512.0 134.0)" class="gauge-arc" />
-    <text x="512.0" y="138.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="11.5" font-weight="600" fill="#18202A">96%</text>
-    <text x="512.0" y="172" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9.5" font-weight="400" fill="#5E6977">23/24 active</text>
-
-    <!-- Upgraded 3-Layer Isometric Monolith Stack + Vertical Data Flow -->
-    <g opacity="1" class="iso-bot">
-      <polygon points="646,134 688,151 646,168 604,151" fill="#5E6977" fill-opacity="0.11" stroke="#5E6977" stroke-opacity="0.48" stroke-width="1" />
-    </g>
-    <g opacity="1" class="iso-mid">
-      <polygon points="646,118 688,135 646,152 604,135" fill="#4A5565" fill-opacity="0.14" stroke="#4A5565" stroke-opacity="0.62" stroke-width="1" />
-    </g>
-    <g opacity="1" class="iso-top">
-      <polygon points="646,102 688,119 646,136 604,119" fill="#0969DA" fill-opacity="0.22" stroke="#0969DA" stroke-opacity="0.92" stroke-width="1.2" />
-    </g>
-    <line x1="630" y1="104" x2="630" y2="164" stroke="#5E6977" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="2 3" />
-    <line x1="646" y1="98" x2="646" y2="168" stroke="#0969DA" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 3" />
-    <line x1="662" y1="104" x2="662" y2="164" stroke="#5E6977" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="2 3" />
-    <g class="iso-flow">
-      <circle cx="630" cy="160" r="1.8" fill="#4A5565">
-        <animate attributeName="cy" values="162;104" dur="3.4s" begin="1.4s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0;0.9;0.9;0" dur="3.4s" begin="1.4s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="646" cy="164" r="2.2" fill="#0969DA">
-        <animate attributeName="cy" values="166;98" dur="2.9s" begin="1.8s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0;1;1;0" dur="2.9s" begin="1.8s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="662" cy="160" r="1.8" fill="#4A5565">
-        <animate attributeName="cy" values="162;104" dur="3.8s" begin="2.2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0;0.9;0.9;0" dur="3.8s" begin="2.2s" repeatCount="indefinite" />
-      </circle>
-    </g>
-
-    <text x="470" y="187" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#5E6977">3 followers</text>
-    <text x="708" y="187" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="400" fill="#5E6977">24 owned</text>
   </g>
+
+  <g opacity="1" class="card2-wrap">
+    <rect x="450.5" y="16.5" width="278.0" height="190.0" rx="24.0" fill="#0B1324" fill-opacity="0.05" />
+    <rect x="450.5" y="14.0" width="278.0" height="190.0" rx="24.0" fill="#0B1324" fill-opacity="0.05" />
+    <g clip-path="url(#card2-clip-light)">
+      <g filter="url(#refract-blur-light)">
+        <use href="#liquid-scene" transform="translate(589.0, 107.0) scale(1.08) translate(-589.0, -107.0)" />
+      </g>
+      <rect x="450.5" y="12.5" width="277.0" height="189.0" rx="24.0" fill="url(#clear-tint-light)" />
+      <rect x="450.5" y="12.5" width="277.0" height="189.0" rx="24.0" fill="none" stroke="url(#meniscus-light)" stroke-width="9" />
+    </g>
+    <rect x="450.5" y="12.5" width="277.0" height="189.0" rx="24.0" fill="none" stroke="#0B1324" stroke-opacity="0.08" stroke-width="1" />
+    <rect x="450.5" y="12.5" width="277.0" height="189.0" rx="24.0" fill="none" stroke="url(#razor-rim-light)" stroke-width="1.4" />
+    <text x="470" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#1E293B">Repositories</text>
+    <text x="519.0" y="86" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13.5" font-weight="500" fill="#1E293B">public repos</text>
+
+    <!-- iOS Control Center Circular Liquid Glass Dial -->
+    <g clip-path="url(#cc-circle-clip-light)">
+      <g filter="url(#refract-blur-light)">
+        <use href="#liquid-scene" transform="translate(658.0, 136.0) scale(1.12) translate(-658.0, -136.0)" />
+      </g>
+      <circle cx="658.0" cy="136.0" r="44.0" fill="url(#clear-tint-light)" />
+      <circle cx="658.0" cy="136.0" r="44.0" fill="none" stroke="url(#meniscus-light)" stroke-width="8" />
+    </g>
+    <circle cx="658.0" cy="136.0" r="44.0" fill="none" stroke="url(#razor-rim-light)" stroke-width="1.4" />
+    <circle cx="658.0" cy="136.0" r="32.0" fill="none" stroke="#0B1324" stroke-opacity="0.10" stroke-width="6" />
+    <circle cx="658.0" cy="136.0" r="32.0" fill="none" stroke="#0284C7" stroke-width="5.5" stroke-linecap="round" pathLength="100" transform="rotate(-90 658.0 136.0)" class="gauge-arc" />
+    <circle cx="649.72" cy="105.09" r="1.8" fill="#FFFFFF" fill-opacity="0.95" opacity="1" class="gauge-tip" />
+    <text x="658.0" y="137.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="13" font-weight="600" fill="#0B1324">96%</text>
+    <text x="658.0" y="151.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="9" font-weight="500" fill="#334155" fill-opacity="1">23/24</text>
+
+    <rect x="470.5" y="122.5" width="116" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.42" stroke="url(#razor-rim-light)" stroke-width="1.1" />
+    <text x="482" y="144" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#0B1324">3 followers</text>
+    <text x="482" y="163" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#334155" fill-opacity="1">24 owned</text>
   <g clip-path="url(#odo-r-light-clip-0)">
-    <g class="odo-col" style="animation: odo-roll 1320ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;">
-      <text x="480.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">6</text>
-      <text x="480.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">7</text>
-      <text x="480.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">8</text>
-      <text x="480.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">9</text>
-      <text x="480.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">0</text>
-      <text x="480.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">1</text>
-      <text x="480.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">2</text>
+    <g class="odo-col" style="animation: odo-roll 1360ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;">
+      <text x="480.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">6</text>
+      <text x="480.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">7</text>
+      <text x="480.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">8</text>
+      <text x="480.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">9</text>
+      <text x="480.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">0</text>
+      <text x="480.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">1</text>
+      <text x="480.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">2</text>
     </g>
   </g>
   <g clip-path="url(#odo-r-light-clip-1)">
-    <g class="odo-col" style="animation: odo-roll 1450ms cubic-bezier(0.16, 1, 0.3, 1) 820ms both;">
-      <text x="501.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">8</text>
-      <text x="501.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">9</text>
-      <text x="501.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">0</text>
-      <text x="501.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">1</text>
-      <text x="501.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">2</text>
-      <text x="501.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">3</text>
-      <text x="501.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#18202A">4</text>
+    <g class="odo-col" style="animation: odo-roll 1480ms cubic-bezier(0.16, 1, 0.3, 1) 490ms both;">
+      <text x="501.5" y="-154.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">8</text>
+      <text x="501.5" y="-114.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">9</text>
+      <text x="501.5" y="-74.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">0</text>
+      <text x="501.5" y="-34.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">1</text>
+      <text x="501.5" y="6.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">2</text>
+      <text x="501.5" y="46.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">3</text>
+      <text x="501.5" y="86.0" text-anchor="middle" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="34" font-weight="600" fill="#0B1324">4</text>
     </g>
   </g>
+  </g>
 
-  <rect x="12.5" y="214.5" width="715" height="141" rx="12" fill="#FFFFFF" />
-  <rect x="12.5" y="214.5" width="715" height="141" rx="12" fill="url(#bp-grid-light)" />
-  <rect x="12.5" y="214.5" width="715" height="141" rx="12" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="card-draw-3" />
-  <g opacity="1" class="card3-body">
-    <text x="32" y="238" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#4A5565">Top languages</text>
-    <text x="708" y="238" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12" font-weight="400" fill="#5E6977">23 active codebases</text>
-    <rect x="32" y="250.0" width="676" height="12.0" rx="4" fill="#E4E9F0" />
+  <g opacity="1" class="card3-wrap">
+    <rect x="12.5" y="220.5" width="716.0" height="140.0" rx="24.0" fill="#0B1324" fill-opacity="0.05" />
+    <rect x="12.5" y="218.0" width="716.0" height="140.0" rx="24.0" fill="#0B1324" fill-opacity="0.05" />
+    <g clip-path="url(#card3-clip-light)">
+      <g filter="url(#refract-blur-light)">
+        <use href="#liquid-scene" transform="translate(370.0, 286.0) scale(1.08) translate(-370.0, -286.0)" />
+      </g>
+      <rect x="12.5" y="216.5" width="715.0" height="139.0" rx="24.0" fill="url(#clear-tint-light)" />
+      <rect x="12.5" y="216.5" width="715.0" height="139.0" rx="24.0" fill="none" stroke="url(#meniscus-light)" stroke-width="9" />
+    </g>
+    <rect x="12.5" y="216.5" width="715.0" height="139.0" rx="24.0" fill="none" stroke="#0B1324" stroke-opacity="0.08" stroke-width="1" />
+    <rect x="12.5" y="216.5" width="715.0" height="139.0" rx="24.0" fill="none" stroke="url(#razor-rim-light)" stroke-width="1.4" />
+    <text x="32" y="240" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#1E293B">Top languages</text>
+    <text x="708" y="240" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="12" font-weight="500" fill="#334155" fill-opacity="1">23 active codebases</text>
+    <rect x="32" y="252.0" width="676" height="14.0" rx="7" fill="#0B1324" fill-opacity="0.10" stroke="url(#razor-rim-light)" stroke-width="1" />
     <g clip-path="url(#lang-bar-clip-light)">
-        <rect x="32.00" y="250.0" width="215.11" height="12.0" class="seg-item seg-0" fill="#2B6CB0" />
-        <rect x="248.61" y="250.0" width="173.73" height="12.0" class="seg-item seg-1" fill="#546196" />
-        <rect x="423.84" y="250.0" width="91.79" height="12.0" class="seg-item seg-2" fill="#B78916" />
-        <rect x="517.13" y="250.0" width="45.57" height="12.0" class="seg-item seg-3" fill="#C54B43" />
-        <rect x="564.20" y="250.0" width="40.87" height="12.0" class="seg-item seg-4" fill="#6D4AA8" />
-        <rect x="606.57" y="250.0" width="101.43" height="12.0" class="seg-item seg-5" fill="#5E6977" />
+        <rect x="32.00" y="252.0" width="215.11" height="14.0" class="seg-item seg-0" fill="#0284C7" />
+        <rect x="248.61" y="252.0" width="173.73" height="14.0" class="seg-item seg-1" fill="#4F46E5" />
+        <rect x="423.84" y="252.0" width="91.79" height="14.0" class="seg-item seg-2" fill="#D97706" />
+        <rect x="517.13" y="252.0" width="45.57" height="14.0" class="seg-item seg-3" fill="#E11D48" />
+        <rect x="564.20" y="252.0" width="40.87" height="14.0" class="seg-item seg-4" fill="#7C3AED" />
+        <rect x="606.57" y="252.0" width="101.43" height="14.0" class="seg-item seg-5" fill="#64748B" />
+      <rect x="32" y="252.0" width="676" height="7" fill="url(#tube-highlight-light)" />
       <g opacity="0" class="dual-glint">
-        <polygon points="-28,246 -10,246 -22,266 -40,266" fill="#FFFFFF" fill-opacity="0.25" />
-        <polygon points="-50,246 -42,246 -54,266 -62,266" fill="#FFFFFF" fill-opacity="0.25" />
+        <polygon points="-28,248 -10,248 -22,270 -40,270" fill="#FFFFFF" fill-opacity="0.55" />
+        <polygon points="-50,248 -42,248 -54,270 -62,270" fill="#FFFFFF" fill-opacity="0.55" />
       </g>
     </g>
-    <g opacity="1" class="leg-item" style="animation: legend-rise 400ms cubic-bezier(0.16, 1, 0.3, 1) 1160ms both;">
-      <rect x="25" y="281" width="2" height="22" rx="1" fill="#0969DA" />
-      <circle cx="37" cy="288" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 1160ms both;" fill="#2B6CB0" />
-      <text x="48" y="292" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#18202A">TypeScript</text>
-      <text x="236" y="292" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">32.2%</text>
-      <rect x="32" y="300" width="204" height="3" rx="1.5" fill="#E4E9F0" />
-      <rect x="32" y="300" width="65.64" height="3" rx="1.5" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.16, 1, 0.3, 1) 1220ms both;" fill="#2B6CB0" />
+    <g opacity="1" class="leg-item" style="animation: legend-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 880ms both;">
+      <rect x="26" y="279.5" width="112" height="21" rx="10.5" fill="#FFFFFF" fill-opacity="0.42" stroke="url(#razor-rim-light)" stroke-width="1" />
+      <circle cx="38" cy="290" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 880ms both;" fill="#0284C7" />
+      <circle cx="36.9" cy="288.9" r="1.1" fill="#FFFFFF" fill-opacity="0.88" />
+      <text x="49" y="294" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="600" fill="#0B1324">TypeScript</text>
+      <text x="236" y="294" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500" fill="#334155" fill-opacity="1">32.2%</text>
+      <rect x="32" y="302" width="204" height="4" rx="2" fill="#0B1324" fill-opacity="0.10" />
+      <rect x="32" y="302" width="65.64" height="4" rx="2" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 920ms both;" fill="#0284C7" />
     </g>
-    <g opacity="1" class="leg-item" style="animation: legend-rise 400ms cubic-bezier(0.16, 1, 0.3, 1) 1230ms both;">
-      <circle cx="273" cy="288" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 1230ms both;" fill="#546196" />
-      <text x="284" y="292" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">PHP</text>
-      <text x="472" y="292" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">26.0%</text>
-      <rect x="268" y="300" width="204" height="3" rx="1.5" fill="#E4E9F0" />
-      <rect x="268" y="300" width="53.02" height="3" rx="1.5" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.16, 1, 0.3, 1) 1310ms both;" fill="#546196" />
+    <g opacity="1" class="leg-item" style="animation: legend-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both;">
+      <circle cx="274" cy="290" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both;" fill="#4F46E5" />
+      <circle cx="272.9" cy="288.9" r="1.1" fill="#FFFFFF" fill-opacity="0.88" />
+      <text x="285" y="294" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#0B1324">PHP</text>
+      <text x="472" y="294" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500" fill="#334155" fill-opacity="1">26.0%</text>
+      <rect x="268" y="302" width="204" height="4" rx="2" fill="#0B1324" fill-opacity="0.10" />
+      <rect x="268" y="302" width="53.02" height="4" rx="2" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 1010ms both;" fill="#4F46E5" />
     </g>
-    <g opacity="1" class="leg-item" style="animation: legend-rise 400ms cubic-bezier(0.16, 1, 0.3, 1) 1300ms both;">
-      <circle cx="509" cy="288" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 1300ms both;" fill="#B78916" />
-      <text x="520" y="292" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">JavaScript</text>
-      <text x="708" y="292" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">13.7%</text>
-      <rect x="504" y="300" width="204" height="3" rx="1.5" fill="#E4E9F0" />
-      <rect x="504" y="300" width="28.01" height="3" rx="1.5" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.16, 1, 0.3, 1) 1400ms both;" fill="#B78916" />
+    <g opacity="1" class="leg-item" style="animation: legend-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms both;">
+      <circle cx="510" cy="290" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 1020ms both;" fill="#D97706" />
+      <circle cx="508.9" cy="288.9" r="1.1" fill="#FFFFFF" fill-opacity="0.88" />
+      <text x="521" y="294" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#0B1324">JavaScript</text>
+      <text x="708" y="294" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500" fill="#334155" fill-opacity="1">13.7%</text>
+      <rect x="504" y="302" width="204" height="4" rx="2" fill="#0B1324" fill-opacity="0.10" />
+      <rect x="504" y="302" width="28.01" height="4" rx="2" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms both;" fill="#D97706" />
     </g>
-    <g opacity="1" class="leg-item" style="animation: legend-rise 400ms cubic-bezier(0.16, 1, 0.3, 1) 1370ms both;">
-      <circle cx="37" cy="326" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 1370ms both;" fill="#C54B43" />
-      <text x="48" y="330" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">Blade</text>
-      <text x="236" y="330" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">6.8%</text>
-      <rect x="32" y="338" width="204" height="3" rx="1.5" fill="#E4E9F0" />
-      <rect x="32" y="338" width="13.90" height="3" rx="1.5" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.16, 1, 0.3, 1) 1490ms both;" fill="#C54B43" />
+    <g opacity="1" class="leg-item" style="animation: legend-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 1090ms both;">
+      <circle cx="38" cy="326" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 1090ms both;" fill="#E11D48" />
+      <circle cx="36.9" cy="324.9" r="1.1" fill="#FFFFFF" fill-opacity="0.88" />
+      <text x="49" y="330" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#0B1324">Blade</text>
+      <text x="236" y="330" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500" fill="#334155" fill-opacity="1">6.8%</text>
+      <rect x="32" y="338" width="204" height="4" rx="2" fill="#0B1324" fill-opacity="0.10" />
+      <rect x="32" y="338" width="13.90" height="4" rx="2" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 1190ms both;" fill="#E11D48" />
     </g>
-    <g opacity="1" class="leg-item" style="animation: legend-rise 400ms cubic-bezier(0.16, 1, 0.3, 1) 1440ms both;">
-      <circle cx="273" cy="326" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 1440ms both;" fill="#6D4AA8" />
-      <text x="284" y="330" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">CSS</text>
-      <text x="472" y="330" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">6.1%</text>
-      <rect x="268" y="338" width="204" height="3" rx="1.5" fill="#E4E9F0" />
-      <rect x="268" y="338" width="12.47" height="3" rx="1.5" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.16, 1, 0.3, 1) 1580ms both;" fill="#6D4AA8" />
+    <g opacity="1" class="leg-item" style="animation: legend-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 1160ms both;">
+      <circle cx="274" cy="326" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 1160ms both;" fill="#7C3AED" />
+      <circle cx="272.9" cy="324.9" r="1.1" fill="#FFFFFF" fill-opacity="0.88" />
+      <text x="285" y="330" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#0B1324">CSS</text>
+      <text x="472" y="330" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500" fill="#334155" fill-opacity="1">6.1%</text>
+      <rect x="268" y="338" width="204" height="4" rx="2" fill="#0B1324" fill-opacity="0.10" />
+      <rect x="268" y="338" width="12.47" height="4" rx="2" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 1280ms both;" fill="#7C3AED" />
     </g>
-    <g opacity="1" class="leg-item" style="animation: legend-rise 400ms cubic-bezier(0.16, 1, 0.3, 1) 1510ms both;">
-      <circle cx="509" cy="326" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) 1510ms both;" fill="#5E6977" />
-      <text x="520" y="330" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#18202A">Other</text>
-      <text x="708" y="330" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="400" fill="#5E6977">15.2%</text>
-      <rect x="504" y="338" width="204" height="3" rx="1.5" fill="#E4E9F0" />
-      <rect x="504" y="338" width="30.96" height="3" rx="1.5" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.16, 1, 0.3, 1) 1670ms both;" fill="#5E6977" />
+    <g opacity="1" class="leg-item" style="animation: legend-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 1230ms both;">
+      <circle cx="510" cy="326" r="4" class="leg-dot" style="animation: dot-pop 340ms cubic-bezier(0.22, 1, 0.36, 1) 1230ms both;" fill="#64748B" />
+      <circle cx="508.9" cy="324.9" r="1.1" fill="#FFFFFF" fill-opacity="0.88" />
+      <text x="521" y="330" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#0B1324">Other</text>
+      <text x="708" y="330" text-anchor="end" class="tabular" style="font-variant-numeric: tabular-nums;" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="12.5" font-weight="500" fill="#334155" fill-opacity="1">15.2%</text>
+      <rect x="504" y="338" width="204" height="4" rx="2" fill="#0B1324" fill-opacity="0.10" />
+      <rect x="504" y="338" width="30.96" height="4" rx="2" class="mini-bar" style="animation: scale-x-in 680ms cubic-bezier(0.22, 1, 0.36, 1) 1370ms both;" fill="#64748B" />
     </g>
   </g>
 
-  <path d="M 8 20 L 8 8 L 20 8" fill="none" stroke="#5E6977" stroke-opacity="0.7" stroke-width="1.2" opacity="1" class="brk-tl" />
-  <path d="M 720 8 L 732 8 L 732 20" fill="none" stroke="#5E6977" stroke-opacity="0.7" stroke-width="1.2" opacity="1" class="brk-tr" />
-  <path d="M 8 348 L 8 360 L 20 360" fill="none" stroke="#5E6977" stroke-opacity="0.7" stroke-width="1.2" opacity="1" class="brk-bl" />
-  <path d="M 720 360 L 732 360 L 732 348" fill="none" stroke="#5E6977" stroke-opacity="0.7" stroke-width="1.2" opacity="1" class="brk-br" />
-
-  <rect x="0.5" y="0.5" width="739" height="367" rx="16" fill="none" stroke="#D4DCE6" stroke-width="1" pathLength="100" stroke-dashoffset="0" class="shell-draw" />
-  <rect x="0.5" y="0.5" width="739" height="367" rx="16" fill="none" stroke="#0969DA" stroke-opacity="0.78" stroke-width="1.5" pathLength="100" stroke-dashoffset="0" opacity="0" class="runner-a" />
-  <rect x="0.5" y="0.5" width="739" height="367" rx="16" fill="none" stroke="#4A5565" stroke-opacity="0.5" stroke-width="1.3" pathLength="100" stroke-dashoffset="0" opacity="0" class="runner-b" />
-
-  <!-- Stage Curtain Split Panels (inline opacity=0 for safe static fallback) -->
-  <g clip-path="url(#stats-shell-clip-light)">
-    <rect x="0" y="0" width="370" height="368" fill="#F4F6F9" opacity="0" class="stage-left" />
-    <rect x="370" y="0" width="370" height="368" fill="#F4F6F9" opacity="0" class="stage-right" />
-  </g>
+  <rect x="0.5" y="0.5" width="739" height="367" rx="28" fill="none" stroke="url(#razor-rim-light)" stroke-width="1.4" />
+  <rect x="0.5" y="0.5" width="739" height="367" rx="28" fill="none" stroke="url(#rim-sheen-grad-light)" stroke-width="1.6" pathLength="100" stroke-dashoffset="0" opacity="0" class="rim-sheen" />
 </svg>
